@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鯨落潮城</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b29;color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
+</style>
+<canvas id="c"></canvas><header><div><small>THE TIDEKEEPER / 02</small><br>鯨落潮城</div><div id="hud">沉城入口</div></header><div id="hint" hidden></div>
+<div id="touch" hidden><div><button data-k="arrowleft">◀</button><button data-k="arrowright">▶</button><button data-k="arrowup">▲</button><button data-k="arrowdown">▼</button></div><button id="boost">潮燈衝刺</button></div>
+<div class="cover" id="cover"><article><small>潮汐燈港 · 獨立試玩關</small><h1 id="title">鯨落潮城</h1><p id="story">鯨魚的光掠過沉沒的屋頂。追著牠穿過古城，取回燈芯，再趁潮流反轉浮上海面。</p><button id="start">潛入沉城</button></article></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set();
+let x=100,y=250,t=0,run=0,leg=0,hit=0,cool=0,burst=0,inv=0,active=false,last=0,cam=0,audio,flash=0,shortcut=false;
+const core=1880,gates=[590,1120,1500], clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=n=>{const a=Math.sin(n*137.27)*43758.34;return a-Math.floor(a)};
+function phase(i){return ((t+i*1.28+(leg===1?2:0))%5+5)%5}
+function tint(a,b,x0,y0,x1,y1){const d=g.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,a);d.addColorStop(1,b);return d}
+function tone(f,d=.17){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const o=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;o.frequency.value=f;v.gain.setValueAtTime(.055,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(n+d)}catch{}}
+function whale(u,v,s){
+ g.save();g.translate(u,v);g.scale(s,s);
+ g.fillStyle=tint('#2c7180','#0b3046',0,-55,0,52);
+ const tail=16*Math.sin(t*2.1);
+ g.beginPath();g.moveTo(188,-8);g.bezierCurveTo(188,-68,57,-64,-28,-31);g.bezierCurveTo(-101,-12,-146,9,-170,4);g.quadraticCurveTo(-197,-40+tail,-244,-27+tail);g.quadraticCurveTo(-234,-3,-206,10);g.quadraticCurveTo(-233,34+tail,-245,42+tail);g.quadraticCurveTo(-205,51+tail,-170,20);g.bezierCurveTo(-89,17,4,62,105,43);g.bezierCurveTo(166,37,183,24,188,-8);g.fill();
+ g.fillStyle='#3a8690';g.beginPath();g.moveTo(59,19);g.quadraticCurveTo(34,84,-48,73+tail);g.quadraticCurveTo(-4,49,-4,20);g.fill();
+ g.strokeStyle='#a7e6d96b';g.lineWidth=2;for(let i=0;i<6;i++){g.beginPath();g.moveTo(158,17+i*2);g.quadraticCurveTo(79,39+i*3,27,29+i*2);g.stroke()}
+ for(let i=0;i<28;i++){g.fillStyle=i%4?'#87d8c779':'#c3ffe1';g.beginPath();g.arc(30+rnd(i)*140,-32+rnd(i+80)*38,1+rnd(i+9)*2,0,7);g.fill()}
+ g.fillStyle='#defae5';g.beginPath();g.arc(142,-2,3,0,7);g.fill();g.restore();
+}
+function building(i,u,b,s,far){const w=(50+rnd(i+31)*72)*s,h=(70+rnd(i+49)*145)*s;g.save();g.translate(u,b);g.rotate((rnd(i+8)-.5)*.19);g.fillStyle=far?'#123c50':tint('#234d5c','#081c30',0,-h,w,0);g.fillRect(0,-h,w,h+130);g.fillStyle=far?'#16475b':'#174257';g.beginPath();g.moveTo(-8,-h);g.lineTo(w*.26,-h-26*s);g.lineTo(w*.75,-h-26*s);g.lineTo(w+8,-h);g.fill();for(let j=0;j<5;j++){g.fillStyle=!far&&rnd(i*9+j)>.82?'#dcac71':'#091f32';g.fillRect(w*.19+(j%2)*w*.44,-h+16+j*14*s,Math.max(3,w*.15),9*s)}g.restore()}
+function glow(u,v,r,color){let d=g.createRadialGradient(u,v,0,u,v,r);d.addColorStop(0,color);d.addColorStop(1,'#92ffd400');g.fillStyle=d;g.fillRect(u-r,v-r,2*r,2*r)}
+function draw(W,H){
+ g.fillStyle=tint('#28878e','#07192d',0,0,0,H);g.fillRect(0,0,W,H);
+ for(let i=0;i<9;i++){let a=W*(i*.15-.12)+Math.sin(t*.4+i)*28;g.fillStyle='#a7f9d80d';g.beginPath();g.moveTo(a,0);g.lineTo(a+22,0);g.lineTo(a+210,H);g.lineTo(a+110,H);g.fill()}
+ for(let i=0;i<34;i++)building(i,i*105-cam*.29,H*.92,.72,true);
+ for(let i=0;i<26;i++)building(i+61,i*125-cam*.67,H*1.08,1,false);
+ const wu=active?W*.55+Math.sin(t*.69)*W*.17:W*.61+Math.sin(t*.65)*W*.16,wv=H*.29+Math.sin(t)*12;
+ glow(wu+35,wv+56,168,'#8be5c739');whale(wu,wv,Math.min(W/480,1.05));
+ for(let i=0;i<67;i++){let u=((rnd(i+50)*W-cam*.15+t*(4+i%8))%W+W)%W,v=((rnd(i+11)*H-t*(3+i%13))%H+H)%H;g.fillStyle=i%4?'#b1ead36e':'#e8fbdfb0';g.fillRect(u,v,1+i%3,1+i%2)}
+ if(!active&&leg!==2)return;
+ if(leg===2){g.fillStyle=tint('#233c63','#e08874',0,0,0,H*.65);g.fillRect(0,0,W,H);g.fillStyle='#153b53';g.fillRect(0,H*.63,W,H*.37);g.fillStyle='#e9dcc3';g.fillRect(W*.21,H*.33,24,H*.32);g.fillStyle='#ffd78a';g.fillRect(W*.21-5,H*.31,34,12);g.save();g.translate(W*.21+12,H*.32);g.rotate(.26+Math.sin(t*1.4)*.21);g.fillStyle='#ffe8ac60';g.beginPath();g.moveTo(0,0);g.lineTo(W,-45);g.lineTo(W,65);g.fill();g.restore();let u=Math.max(W*.42,W*.85-(t-end)*W*.06);g.fillStyle='#122138';g.beginPath();g.moveTo(u-31,H*.63);g.lineTo(u+41,H*.63);g.lineTo(u+26,H*.67);g.lineTo(u-20,H*.67);g.fill();g.fillRect(u+2,H*.57,3,H*.06);glow(u+7,H*.57,36,'#ffe4a7ab');return}
+ for(let i=0;i<gates.length;i++){let u=gates[i]-cam;if(u<-120||u>W+120)continue;const calm=phase(i)<1.85;g.fillStyle=calm?'#69e5c12a':'#ffaf7544';g.fillRect(u-33,H*.45,66,H*.55);g.fillStyle=calm?'#b0fbdc':'#ffc18b';for(let j=0;j<16;j++){let v=H*.45+((j*29+t*(leg===1?-123:123))%(H*.55)+H*.55)%(H*.55);g.fillRect(u-33+rnd(j)*58,v,4,calm?7:22)}g.textAlign='center';g.font='bold 14px system-ui';g.fillText(calm?'水流空隙':'急流',u,H*.45-9);}
+ let u=core-cam;if(leg===0&&u>-50&&u<W+50){glow(u,H*.52,60,'#ffd49bbb');g.fillStyle='#ffe3a8';g.save();g.translate(u,H*.52);g.rotate(t);g.fillRect(-8,-8,16,16);g.restore();g.textAlign='center';g.fillText('失落燈芯',u,H*.52-25)}
+ if(leg===1){glow(105-cam,H*.42,85,'#b0ffdb99');g.fillStyle='#e6ffde';g.textAlign='center';g.fillText('浮上海面',105-cam,H*.42-24)}
+ const px=x-cam,py=y*H/500;glow(px,py,burst>0?78:35,'#b4ffddbd');g.fillStyle=inv>0?'#ffb98b':'#dfffee';g.beginPath();g.ellipse(px,py,9,6,.15,0,7);g.fill();g.fillStyle='#123e55';g.fillRect(px+2,py-3,6,4);
+ if(flash>0){g.fillStyle='rgba(255,154,116,'+(flash*.32)+')';g.fillRect(0,0,W,H)}
+}
+let end=0;
+function boost(){if(!active||cool>0)return;burst=.56;cool=3.5;tone(392)}
+function step(dt,W){
+ if(!active)return;run+=dt;cool=Math.max(0,cool-dt);burst=Math.max(0,burst-dt);inv=Math.max(0,inv-dt);flash=Math.max(0,flash-dt*3);
+ const right=keys.has('d')||keys.has('arrowright'),left=keys.has('a')||keys.has('arrowleft'),up=keys.has('w')||keys.has('arrowup'),down=keys.has('s')||keys.has('arrowdown');
+ let dir=Number(right)-Number(left);const flow=leg===0?1:-1;
+ const stream=y>225&&gates.some((gate,i)=>Math.abs(x-gate)<120&&phase(i)<1.85);
+ if(stream&&dir===flow)shortcut=true;
+ x=clamp(x+(dir||(burst>0?flow:0))*dt*(burst>0?410:stream&&dir===flow?235:78),72,1910);y=clamp(y+(Number(down)-Number(up))*dt*145,130,404);
+ for(let i=0;i<gates.length;i++){let d=x-gates[i];if(Math.abs(d)<34&&y>225&&inv===0){if(phase(i)>=1.85){hit++;inv=.85;flash=1;x=gates[i]+(leg===0?-70:70);y=244;tone(130,.4)}else if(Math.abs(d)<12)shortcut=true}}
+ cam=clamp(x-W*.34,0,Math.max(0,2030-W));
+ if(leg===0&&Math.abs(x-core)<32&&Math.abs(y-260)<38){leg=1;tone(660,.48);inv=.65}
+ else if(leg===1&&x<135&&y<244){leg=2;end=t;active=false;tone(660,.8);$('touch').hidden=true;$('hint').hidden=true;$('cover').hidden=false;$('title').textContent='船回來了。';$('story').textContent=Math.round(run)+' 秒返回海面 · '+(hit===0?'無傷領航':hit+' 次被水流推回')+(shortcut?' · 穿越急流捷徑':' · 沿鯨光安全路線');$('start').textContent='再潛一次';}
+ $('hud').textContent=leg===2?'新港點亮':(leg===1?'回航 ←':'前往燈芯 →')+' · '+Math.floor(run)+' 秒';
+ $('hint').textContent=leg===0?(x<330?'上層跟鯨光走，或等下層急流變青再衝刺':'→ 燈芯在沉城深處 · 水流變青時可以穿越'):'← 潮流反轉！游回左側，再向上浮出海面';
+ $('boost').textContent=cool>0?cool.toFixed(1)+' 秒':'潮燈衝刺';
+}
+function loop(ms){const dt=Math.min(.04,(ms-last)/1000);last=ms;t+=dt;let W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,1.7);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);step(dt,W);draw(W,H);requestAnimationFrame(loop)}
+$('start').onclick=()=>{x=100;y=250;run=leg=hit=cool=burst=inv=flash=cam=0;shortcut=false;keys.clear();active=true;$('cover').hidden=true;$('hint').hidden=false;$('touch').hidden=false;tone(220)};
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(active&&['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d',' '].includes(k)){e.preventDefault();keys.add(k);if(k===' '&&!e.repeat)boost()}});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+for(const b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.k)}
+$('boost').onclick=boost;requestAnimationFrame(loop);
+</script></html>
