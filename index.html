@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071b29;color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0e3545 0%,#071b29 38%,#04131e 100%);color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px;box-shadow:0 12px 34px #00000030;backdrop-filter:saturate(120%) blur(8px)}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
 #hud{color:#ffe0ab;align-self:start;font-variant-numeric:tabular-nums}header{top:clamp(12px,3vh,25px);z-index:1}header strong{font-size:clamp(17px,3vw,25px)}article{border:1px solid #a4dbca66;border-radius:20px;background:linear-gradient(145deg,#102e3be8,#081e2ae8);padding:clamp(19px,4vw,36px);box-shadow:0 15px 60px #0008}h1{font-size:clamp(34px,7vw,66px);line-height:1.1;color:#fff2d0}#start{background:#ffe0a6}#hint{width:min(670px,94vw);max-width:none;pointer-events:none;min-height:44px}#note{color:#b8d8cf;font-size:.88rem}#touch{bottom:96px;gap:7px}#touch button{padding:9px;min-height:44px;min-width:36px;background:#183e48;color:#eafff3;border:1px solid #6cb8ae}#touch #boost{background:#7ed1b4;color:#112f39}canvas{touch-action:none}button:focus-visible{outline:2px solid #ffeab6}body{overflow:hidden}.cover{z-index:2}
 #touch #turbo{display:none}#touch[data-sea] #turbo{display:block;position:absolute;right:0;bottom:51px;background:#ffc67d;color:#132735} 
 #touch #scan{display:none}#touch[data-dive] #scan{display:block;position:absolute;left:0;bottom:51px}#hint{line-height:1.4}#note{margin:10px 0 16px}header small{letter-spacing:.12em}.control{color:#a9ded1;font-size:.74rem}
@@ -18,7 +18,7 @@ canvas{height:100vh;height:100dvh}button{border-radius:24px;transition:backgroun
 #story{color:#e9f4f4;max-width:23em;text-wrap:pretty;letter-spacing:.045em;font-size:clamp(15px,1.32vw,18px);line-height:1.85}
 #note{letter-spacing:.025em;font-size:13px;color:#adced4;line-height:1.8;margin:22px 0 24px}
 #start,#mode{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 21px;margin:4px 6px 4px 0}
-#start{background:linear-gradient(110deg,#fff1bd,#ffca7f);color:#182b3a;box-shadow:0 3px 36px #ffb75624}
+#start{background:linear-gradient(110deg,#fff1bd,#ffca7f);color:#182b3a;box-shadow:0 3px 36px #ffb75624,0 0 0 1px #fff7d166 inset}
 #start:after{content:" →";margin-left:18px;font:20px system-ui}
 #mode,#pause,#music,#pilot,#sound,#path{background:#082432d9!important;border:var(--fine);color:#e4fcf8!important}
 #start:hover,#mode:hover,#path:hover{filter:brightness(1.18)}.control{letter-spacing:.12em;font-weight:400;opacity:.8;margin:23px 0 0}
@@ -27,8 +27,8 @@ canvas{height:100vh;height:100dvh}button{border-radius:24px;transition:backgroun
 #cover:not([data-home]) #story{max-width:30em;font-size:16px}
 #cover:not([data-home]) #note{display:none}
 header{left:16px;right:16px;top:14px;align-items:flex-start}header strong{font:700 19px "Noto Serif CJK TC",serif;letter-spacing:.12em}
-#hud,#hint,#actions button{border:var(--fine);background:#031927e8;box-shadow:0 3px 18px #0002}
-#hud{font-size:14px;letter-spacing:.05em;padding:10px 16px;border-radius:24px}#hint{border-radius:12px;width:fit-content;max-width:94vw;padding:12px 22px;letter-spacing:.03em;font-weight:520;bottom:20px}
+#hud,#hint,#actions button{border:var(--fine);background:#031927e8;box-shadow:0 10px 30px #0004, inset 0 1px 0 #ffffff12;backdrop-filter:saturate(120%) blur(4px)}
+#hud{font-size:14px;letter-spacing:.05em;padding:10px 16px;border-radius:24px}#hint{border-radius:14px;width:fit-content;max-width:94vw;padding:12px 22px;letter-spacing:.03em;font-weight:520;bottom:20px}
 #hint[data-ready]{color:#fff1be;border-color:#ffdca17d}
 #actions{position:fixed;z-index:1;top:65px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #actions button{position:static!important;min-width:52px;font-size:12px!important;padding:9px!important}
@@ -77,7 +77,8 @@ header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{f
 @media(pointer:coarse) and (max-width:420px){#touch{left:8px;right:8px;gap:4px}#touch button{padding:5px}#actions{top:65px}}
 @media(pointer:coarse) and (max-width:350px){#touch button{min-width:40px}}
 
-#replay-menu{margin:12px 0;max-width:490px;background:#061e2bdc;border:1px solid #bdebe344;border-radius:14px;padding:12px;color:#e7f8ed;font-size:13px}#replay-menu h2{font-size:15px;margin:0 0 8px;color:#ffe3a4;letter-spacing:.08em}#replay-menu .modes,#replay-menu .chapters{display:flex;flex-wrap:wrap;gap:6px}#replay-menu button,#homeback{background:#173b49;color:#d6f5e9;border:1px solid #9fdbcf55;padding:8px 12px;border-radius:10px;font-size:12px;min-height:38px;touch-action:manipulation}#replay-menu button[aria-pressed=true]{background:#ffe0a6;color:#112c36;border-color:#ffe0a6}#replay-menu p{font-size:12px;line-height:1.45;margin:8px 0;color:#bbdcd7}#replay-menu .chapters button{flex:1 1 28%;text-align:left;min-width:100px}#replay-menu .chapters button span{display:block;color:#a9dbd3;font-size:10px;font-weight:400;margin-top:3px}#homeback{margin:4px}#replay-results{font-size:13px;line-height:1.65;color:#d8f3e9;white-space:pre-line;margin:8px 0}#replay-results:empty{display:none}#replay-menu[hidden]{display:none}#cover{overscroll-behavior:contain;touch-action:pan-y}#cover article{margin:auto 0}#cover[data-home] article{padding:12px 0}#cover[data-home] #title{font-size:clamp(35px,6vw,72px);margin:8px 0}#cover[data-home] #note{margin:8px 0}#cover[data-home] .control{margin:8px 0}#cover[data-home] #story{margin:8px 0}#replay-menu button:focus-visible,#homeback:focus-visible{outline:2px solid #ffe3a4}@media(max-height:510px){#cover{align-items:start}#replay-menu{padding:8px;margin:6px 0}#replay-menu button{min-height:34px;padding:5px 9px}#replay-menu .chapters button{flex:1 1 28%}#cover[data-home] #title{font-size:32px}#cover[data-home] #note{font-size:10px;margin:4px 0;line-height:1.2}#replay-menu h2:after{content:" · 向下滑動選擇章節";font-size:10px;color:#a9dbd3;font-weight:400}}
+#replay-menu{backdrop-filter:saturate(120%) blur(6px);margin:12px 0;max-width:490px;background:#061e2bdc;border:1px solid #bdebe344;border-radius:14px;padding:12px;color:#e7f8ed;font-size:13px}#replay-menu h2{font-size:15px;margin:0 0 8px;color:#ffe3a4;letter-spacing:.08em}#replay-menu .modes,#replay-menu .chapters{display:flex;flex-wrap:wrap;gap:6px}#replay-menu button,#homeback{background:#173b49;color:#d6f5e9;border:1px solid #9fdbcf55;padding:8px 12px;border-radius:10px;font-size:12px;min-height:38px;touch-action:manipulation}#replay-menu button[aria-pressed=true]{background:#ffe0a6;color:#112c36;border-color:#ffe0a6}#replay-menu p{font-size:12px;line-height:1.45;margin:8px 0;color:#bbdcd7}#replay-menu .chapters button{flex:1 1 28%;text-align:left;min-width:100px}#replay-menu .chapters button span{display:block;color:#a9dbd3;font-size:10px;font-weight:400;margin-top:3px}#homeback{margin:4px}#replay-results{font-size:13px;line-height:1.65;color:#d8f3e9;white-space:pre-line;margin:8px 0}#replay-results:empty{display:none}#replay-menu[hidden]{display:none}#cover{overscroll-behavior:contain;touch-action:pan-y}#cover article{margin:auto 0}#cover[data-home] article{padding:12px 0}#cover[data-home] #title{font-size:clamp(35px,6vw,72px);margin:8px 0}#cover[data-home] #note{margin:8px 0}#cover[data-home] .control{margin:8px 0}#cover[data-home] #story{margin:8px 0}#replay-menu button:focus-visible,#homeback:focus-visible{outline:2px solid #ffe3a4}@media(max-height:510px){#cover{align-items:start}#replay-menu{backdrop-filter:saturate(120%) blur(6px);padding:8px;margin:6px 0}#replay-menu button{min-height:34px;padding:5px 9px}#replay-menu .chapters button{flex:1 1 28%}#cover[data-home] #title{font-size:32px}#cover[data-home] #note{font-size:10px;margin:4px 0;line-height:1.2}#replay-menu h2:after{content:" · 向下滑動選擇章節";font-size:10px;color:#a9dbd3;font-weight:400}}
+@media(pointer:coarse){#hud,#hint,#actions button,#replay-menu{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 <canvas id="c" aria-label="潮汐燈港遊戲畫面"></canvas><header id="header" hidden><div><small>THE TIDEKEEPER</small><br><strong>潮汐燈港</strong></div><div id="hud" hidden>序章 · 霧港</div></header><div id="hint" hidden></div>
 <div id="touch" hidden><div><button class="sidestep" data-k="strafel">左移</button><button class="sidestep" data-k="strafer">右移</button><button data-k="arrowleft" aria-label="左">◀</button><button data-k="arrowright" aria-label="右">▶</button><button data-k="arrowup" aria-label="上">▲</button><button data-k="arrowdown" aria-label="下">▼</button></div><div><button id="scan">聲納</button><button data-k="shift" id="turbo">按住衝刺</button><button id="use">互動</button><button id="boost">潮燈</button></div></div>
@@ -155,9 +156,9 @@ function beaconTower(x0,y0,s,now){
 function poster(w,h){
  const small=w<h,base=h*(small?.36:.59),sx=w*(small?.76:.79),s=Math.min(w/605,h/570)*(small?1.25:1);
  dusk(w,h,base/h);
- g.fillStyle=tint('#386d82','#001226',0,base,0,h);g.fillRect(0,base,w,h-base);
+ g.fillStyle=tint('#386d82','#001226',0,base,0,h);g.fillRect(0,base,w,h-base);for(let i=0;i<4;i++){g.save();g.translate((rnd(i+400)*1.4*w+t*(i+1.3))%(w*1.4)-w*.2,base+10+Math.sin(t*.3+i)*10);g.scale(1,.11);glow(0,0,w*.18,'#d7effa20');g.restore();}
  const bottom=base+23*s,ly=bottom-172*s;
- const beam=g.createLinearGradient(sx,ly,0,ly);beam.addColorStop(0,'#ffe388b0');beam.addColorStop(.65,'#ffd29905');beam.addColorStop(1,'transparent');
+ const beam=g.createLinearGradient(sx,ly,0,ly);beam.addColorStop(0,'#fff0c4c8');beam.addColorStop(.45,'#ffe0a035');beam.addColorStop(.78,'#ffd29909');beam.addColorStop(1,'transparent');
  const y2=ly+Math.sin(t*.44)*h*.12;
  poly2(beam,[sx,ly],[0,y2-h*.16],[0,y2+h*.14]);
  for(let j=0;j<72;j++){
@@ -181,6 +182,7 @@ function poster(w,h){
  glow(sx,ly,74*s,'#ffa83977');
  if(!small){g.save();g.globalAlpha=.82;whale(w*.69+Math.sin(t*.23)*w*.06,h*.835,Math.min(w/990,h/800));g.restore()}
  for(let i=0;i<46;i++){const a=rnd(i+177)*w,b=h*(1-((t*.03+rnd(i+43))%1)*.52);dot(a,b,.6+rnd(i)*1.55,'#97ffde9b')}
+ emberField(w,h,18,'#ffd7a030','#8feada2c',.55);vignette(w,h,.18,'4,16,25');
 }
 
 function ruins(w,h){
@@ -290,12 +292,12 @@ function startChapter(id){
  lamp=1;whalePath=true;portLights.clear();['lamp1','lamp2','lamp3'].forEach(k=>portLights.add(k));letter=true;
  if(id==='sea'){dive(true);lamp=0;whalePath=false;return}
  found=new Set([0,1,2]);secret=true;tookCore=true;surveySave=[core,260];
- if(id==='ship'){if(immersive){firstPerson(1)}else{dive(false);x=core;y=260;ox=100;rest=t;cam=Math.max(0,x-c.clientWidth*.43)}return}
+ if(id==='ship'){if(immersive){firstPerson(1)}else{dive(false);stageCard('沉船救援','橫向探索',2.2);x=core;y=260;ox=100;rest=t;cam=Math.max(0,x-c.clientWidth*.43)}return}
  rescued=freed=wreckOpen=true;entryRoute='章節練習';which='貨艙';
- if(id==='return'){act='sea';x=3500;y=185;escortX=x;escortY=y;ox=90;cam=Math.max(0,x-c.clientWidth*.43);armReturn(true);resume();return}
+ if(id==='return'){act='sea';stageCard('逆潮撤離','帶船員返回港口',2.2);x=3500;y=185;escortX=x;escortY=y;ox=90;cam=Math.max(0,x-c.clientWidth*.43);armReturn(true);resume();return}
  if(id==='tower'){lightTower();resume()}
 }
-function homeMenu(){clearControls();active=false;paused=false;challengeChapter='';replayResult=false;act='port';$('cover').toggleAttribute('data-home',true);panel('第三聲鐘','「第三聲鐘以前，別點亮燈塔。」 落款是你。海面之下，有人正等著你。','開始領航',reset);$('cover').toggleAttribute('data-home',true);$('mode').hidden=false;$('replay-menu').hidden=false;$('homeback').hidden=true;$('medals').innerHTML='';$('log').hidden=false;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';renderReplay();summary();}
+function homeMenu(){clearControls();active=false;paused=false;challengeChapter='';replayResult=false;act='port';stageCard('第三聲鐘','潮汐燈港 / THE TIDEKEEPER',2.2);$('cover').toggleAttribute('data-home',true);panel('第三聲鐘','「第三聲鐘以前，別點亮燈塔。」 落款是你。海面之下，有人正等著你。','開始領航',reset);$('cover').toggleAttribute('data-home',true);$('mode').hidden=false;$('replay-menu').hidden=false;$('homeback').hidden=true;$('medals').innerHTML='';$('log').hidden=false;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';renderReplay();summary();}
 function summary(){
  $('log').textContent=logbook.wins?'已護送 '+logbook.wins+' 次  ·  最快 '+Math.floor(logbook.best/60)+' 分 '+logbook.best%60+' 秒  ·  徽章 '+logbook.badges.length+'／7':'';
 }
@@ -342,6 +344,41 @@ function checkWake(lastX){
  steps|=1<<i;currentBonus++;surge=1.15;boostTime=Math.max(.68,boostTime);ox=Math.min(100,ox+6);tone(490+currentBonus*55,.34);ping(x,y,'#beffea')
  }
  if(burst>0&&x>1570&&x<1740&&y<263&&!clearPass){clearPass=true;ping(x,y,'#ffde99');tone(810)}
+}
+let sceneCard={title:'',subtitle:'',start:-99,duration:0};
+function stageCard(title,subtitle='',duration=2.6){sceneCard={title,subtitle,start:t,duration}}
+function drawStageCard(w,h){
+ const age=t-sceneCard.start;if(age<0||age>sceneCard.duration||!sceneCard.title)return;
+ let p=age/sceneCard.duration,alpha=p<.16?p/.16:p>.82?(1-p)/.18:1;alpha=clamp(alpha,0,1);
+ const y=h*(w<h?.35:.25), bw=Math.min(480,w*(w<h?.82:.60)), bh=Math.min(86,Math.max(66,h*.16)), x0=w*.5-bw/2;
+ g.save();g.globalAlpha=alpha;
+ glow(w*.5,y,bw*.22,'rgba(108,231,216,.18)');
+ const bg=tint('rgba(6,25,36,.18)','rgba(6,25,36,.62)',x0,y-bh*.65,x0+bw,y+bh*.35);
+ g.fillStyle=bg;g.fillRect(x0,y-bh*.62,bw,bh);
+ g.strokeStyle='rgba(182,239,222,'+(.55*alpha)+')';g.lineWidth=1.1;g.strokeRect(x0+.5,y-bh*.62+.5,bw-1,bh-1);
+ const line=Math.min(w*.12,95),label=sceneCard.subtitle||'';
+ g.strokeStyle='rgba(167,232,216,'+(.48*alpha)+')';g.lineWidth=1.2;
+ g.beginPath();g.moveTo(w*.5-line,y-1);g.lineTo(w*.5+line,y-1);g.stroke();
+ g.textAlign='center';g.fillStyle='rgba(151,220,210,'+(.96*alpha)+')';g.font='600 '+Math.max(11,Math.min(13,w*.022))+'px system-ui';
+ if(label)g.fillText(label,w*.5,y-18,bw-22);
+ g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=16;
+ g.fillStyle='rgba(255,238,198,'+alpha+')';g.font='700 '+Math.min(32,Math.max(21,w*.055))+'px "Noto Serif CJK TC",serif';
+ g.fillText(sceneCard.title,w*.5,y+20,bw-22);
+ g.restore();
+}
+function vignette(w,h,power=.22,hue='4,18,28'){
+ const vg=g.createRadialGradient(w*.5,h*.46,Math.min(w,h)*.16,w*.5,h*.52,Math.max(w,h)*.78);
+ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.68,'rgba('+hue+',0)');vg.addColorStop(1,'rgba('+hue+','+power+')');
+ g.fillStyle=vg;g.fillRect(0,0,w,h)
+}
+function cinematicBars(w,h,amt=.068,alpha=.22){
+ const bh=Math.round(h*amt);g.fillStyle='rgba(1,9,15,'+alpha+')';g.fillRect(0,0,w,bh);g.fillRect(0,h-bh,w,bh)
+}
+function emberField(w,h,count=24,colA='#ffd38c33',colB='#9ef0e833',speed=1){
+ for(let i=0;i<count;i++){
+  const u=((rnd(900+i)*w+t*(speed+(i%5)*.3)*9)%w+ w)%w,v=((rnd(1200+i)*h-t*(speed+(i%7)*.2)*5)%h+h)%h;
+  dot(u,v,.6+rnd(i)*1.8,i%3?colA:colB)
+ }
 }
 function fade(w,h){
  if(oldScene!==act){oldScene=act;curtain=t}
@@ -633,11 +670,11 @@ $('mode').onclick=()=>{immersive=!immersive;$('mode').textContent='沉船：'+(i
 function clearControls(){keys.clear();flight.drag=null;flight.axisX=flight.axisY=0;fp.clearDrag()}
 function pauseGame(){clearControls();if(paused){paused=false;resume()}else if(active&&act!=='ending'){paused=true;panel('航程暫停','按 P 或點下方按鈕繼續。','繼續航程',pauseGame)}}
 $('pause').onclick=pauseGame;
-function firstPerson(n){if(n===4&&endChapter('return'))return;if(n===1&&endChapter('sea'))return;clearControls();$('pilot').hidden=true;act='fp';noteUntil=0;fp.enter(n);resume()}
-function launch(){if(endChapter('port'))return;clearControls();act='gate';entered=t;keys.clear();tone(155,1)}
-function lightTower(){clearControls();act='helm';keys.clear();portZ=15;heading=0;helm=1;say('舊魚市已沉沒。哪枚刻印能帶船進入新港？ 選對航線，再拖動光圈跟住船。',3);tone(440)}
+function firstPerson(n){if(n===4&&endChapter('return'))return;if(n===1&&endChapter('sea'))return;clearControls();$('pilot').hidden=true;act='fp';if(n===0)stageCard('霧港尋燈','港口探索',2.2);else if(n===1)stageCard('沉船救援','艙內探索',2.2);else if(n===4)stageCard('逆潮返航','帶船員離開',2.2);noteUntil=0;fp.enter(n);resume()}
+function launch(){if(endChapter('port'))return;clearControls();act='gate';entered=t;keys.clear();stageCard('下潛','沉城初見',2.2);tone(155,1)}
+function lightTower(){clearControls();act='helm';keys.clear();portZ=15;heading=0;helm=1;stageCard('燈塔引航','選對航線，照亮回家的路',2.4);say('舊魚市已沉沒。哪枚刻印能帶船進入新港？ 選對航線，再拖動光圈跟住船。',3);tone(440)}
 function failShip(saved,retry){retries++;panel('沉船遇險',saved?'從觀景艙重新撤離，船員已獲救。':'從沉船入口繼續，燈芯和刻印都已保留。','重試',()=>{resume();retry()})}
-function leaveShip(route,way,air){if(endChapter('ship'))return;act='sea';rescued=wreckOpen=freed=true;entryRoute=route==='power'?'配電盤':'旁通閥';which=way==='cargo'?'貨艙':'漏電捷徑';ox=Math.max(65,air);escortX=x=3500;escortY=y=185;armReturn(true);keys.clear()}
+function leaveShip(route,way,air){if(endChapter('ship'))return;act='sea';stageCard('逆潮撤離','燈芯已取回，帶人上浮',2.2);rescued=wreckOpen=freed=true;entryRoute=route==='power'?'配電盤':'旁通閥';which=way==='cargo'?'貨艙':'漏電捷徑';ox=Math.max(65,air);escortX=x=3500;escortY=y=185;armReturn(true);keys.clear()}
 
 const fp=(()=>{
 const sound=tone;
@@ -968,6 +1005,8 @@ function render(){
  if(at.length>1)stroke2('#9afaff',ratio*2,...at)}
  }
  if(stage===5){const p=camera(P(0,7.09,24));if(p[2]>.5){const [u,v]=proj(p),dy=Math.sin(clock*1.3)*h*.27;g.save();g.globalCompositeOperation='screen';const ray=g.createLinearGradient(u,v,w,v+dy);ray.addColorStop(0,'#ffd59ab0');ray.addColorStop(1,'#ffd59a00');g.fillStyle=ray;g.beginPath();g.moveTo(u,v);g.lineTo(w,v+dy-h*.12);g.lineTo(w,v+dy+h*.11);g.closePath();g.fill();g.restore();}}
+ // Low-opacity atmospheric depth; leave interaction markers and HUD above it.
+ g.save();const atmosphere=g.createLinearGradient(0,0,0,h);atmosphere.addColorStop(0,water?'#8bc7d509':'#d4af8b0a');atmosphere.addColorStop(.55,'transparent');atmosphere.addColorStop(1,water?'#001c2d18':'#2c18230e');g.fillStyle=atmosphere;g.fillRect(0,0,w,h);g.restore();
  g.font='600 '+Math.round(15*ratio)+'px system-ui';g.textAlign='center';
  for(const [a,b,d,label,k] of tags){const p=camera(P(a,b,d));if(p[2]>.52&&distance(points[k])<(k==='chart'?9:11)){const [u,v]=proj(p);g.fillStyle='#071820e8';const zz=g.measureText(label).width+18*ratio;g.fillRect(u-zz/2,v-20*ratio,zz,25*ratio);g.fillStyle='#ffedcc';g.fillText(label,u,v-3*ratio);}}
  g.restore();
@@ -996,7 +1035,7 @@ function tint(a,b,x0,y0,x1,y1){const d=g.createLinearGradient(x0,y0,x1,y1);d.add
 function tone(f,d=.17,wave='sine'){if(!sfx&&!musicOn)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});if(!sfx)return;const o=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;o.type=wave;o.frequency.value=f;v.gain.setValueAtTime(.055,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(n+d)}catch{}}
 function scan(){if(!active||act!=='sea'||leg||t-scanAt<5)return;scanAt=t;
  if(lamp&&!echo&&x<1550){echo=true;callAt=t;ox=Math.min(100,ox+15);ping(x,y,'#acfff6');tone(108,1.9);tone(163,1.2);say('巨鯨回應了！補氧 15% · 海獸也正在靠近。',2.4);scanX=x;scanY=y;return}scanX=x;scanY=y;say('聲納已標出任務方向；附近的深海生物正在靠近。',3);tone(580,.32)}
-function dive(fresh){clearControls();resetSeaAssist();flight.vx=flight.vy=0;flight.goalKey='';routeKey='';rest=t+(fresh?1.25:0);act='sea';leg=0;[x,y]=fresh?[100,252]:(surveySave||[100,252]);cam=Math.max(0,x-c.clientWidth*.43);entered=fresh?t:t-8;splash=1;ox=100;scanAt=-99;inv=2;resetCritters();resume();say(fresh?'巨鯨正在掠過沉城屋頂。跟著牠照亮的上層路線往右。':'回到最近的安全點，已找到的線索仍在。',4);tone(196,.6)}
+function dive(fresh){clearControls();resetSeaAssist();flight.vx=flight.vy=0;flight.goalKey='';routeKey='';rest=t+(fresh?1.25:0);act='sea';if(fresh)stageCard('沉城之下','跟著巨鯨的光前進',2.4);leg=0;[x,y]=fresh?[100,252]:(surveySave||[100,252]);cam=Math.max(0,x-c.clientWidth*.43);entered=fresh?t:t-8;splash=1;ox=100;scanAt=-99;inv=2;resetCritters();resume();say(fresh?'巨鯨正在掠過沉城屋頂。跟著牠照亮的上層路線往右。':'回到最近的安全點，已找到的線索仍在。',4);tone(196,.6)}
 function whale(u,v,s){
  g.save();g.translate(u,v);g.scale(s,s);
  const skin=tint('#58c4b7','#081c36',0,-61,12,41);skin.addColorStop(.26,'#205674');skin.addColorStop(.65,'#0b3453');g.fillStyle=skin;
@@ -1084,6 +1123,7 @@ function horizonPort(w,h){
  const far=1.09*w,tip=lightY+(target-lightY)*(far-tx)/(bx-tx);
  poly2(beam,[tx,lightY],[far,tip-h*.11],[far,tip+h*.11]);
  stroke2('#fff6b36b',1,[tx,lightY],[far,tip-h*.11]);
+ if(finish){g.save();g.globalAlpha=.22;poly2('rgba(255,226,165,.25)',[tx,base+8],[far,base+h*.12],[far,base+h*.18],[tx,base+20]);g.restore();}
  if(finish){
   glow(bx,by,72*s,'#fff3bd58');
   for(let i=0;i<85;i++){
@@ -1125,6 +1165,8 @@ function horizonPort(w,h){
   }
   g.restore()
  }
+ const refl=g.createLinearGradient(0,base,w,h);refl.addColorStop(0,'rgba(255,213,144,.02)');refl.addColorStop(.5,'rgba(255,232,180,'+(finish?.12:.06)+')');refl.addColorStop(1,'rgba(120,210,255,.03)');g.fillStyle=refl;g.fillRect(0,base,w,h-base);
+ emberField(w,h,finish?26:14,'#ffd98a30','#9fe7f022',.8);vignette(w,h,finish?.24:.16,'4,15,26');if(finish||act==='helm')cinematicBars(w,h,finish?.07:.055,finish?.26:.16);
  if(finish&&age>.64){
   g.save();g.globalAlpha=clamp((age-.64)*8,0,1);g.textAlign='center';g.fillStyle='#ffedba';g.font='600 '+Math.min(27,w*.044)+'px system-ui';
   g.shadowColor='#06162a';g.shadowBlur=8;g.fillStyle='#031d30c9';g.fillRect(w*.5-Math.min(179,w*.35),h*.18-29,Math.min(358,w*.70),40);g.fillStyle='#ffeac4';g.fillText('「看到了，是回家的燈。」',w*.5,h*.18);g.restore()
@@ -1179,14 +1221,15 @@ function draw(W,H){if(act==='room'||act==='gate'){inset(W,H);return}if(act==='fp
  streets(W,H);cityDetail(W,H);const elapsedDive=t-entered,wu=elapsedDive<2?W*(.18+.096*elapsedDive):x-cam+W*.20+Math.sin(t*.8)*22,wv=lamp&&!leg?whaleDepth(x)*H/500-H*.16:H*.219+Math.sin(t)*10;
  const ws=Math.min(W/555,H/278,2.85);
  if(!leg)rearGate(W,H);
- glow(wu+35,wv+20,166*ws,'#8be5c739');
+ glow(wu+35,wv+20,166*ws,'#8be5c739');glow(wu+55,wv+34,220*ws,leg?'#ffbd8a12':'#9effef14');
  if(!leg&&x<1050){
    const a=wu+ws*118,blue=tint('#88ffd1aa','#6feeed00',a,wv,a,H*.52);
    poly2(blue,[a-12,wv],[a+14,wv],[1040-cam,H*.45],[610-cam,H*.43]);
  }
- whale(wu,wv,ws);
+ whale(wu,wv,ws);g.save();g.globalCompositeOperation='screen';const fg=g.createLinearGradient(wu-ws*60,0,wu+ws*180,H);fg.addColorStop(0,'#a7ffe018');fg.addColorStop(.5,'#e9ffd61c');fg.addColorStop(1,'transparent');g.fillStyle=fg;g.beginPath();g.moveTo(wu+ws*15,wv-ws*28);g.lineTo(wu+ws*55,wv-ws*28);g.lineTo(wu+ws*230,H*.9);g.lineTo(wu+ws*110,H*.88);g.fill();g.restore();
  for(let i=0;i<38;i++){const p=i%19,j=i<19?0:1,u=((W*(j*.52+.24)+p*7+t*(j?16:10))%(W+170))-45,v=H*(j?.36:.19)+Math.sin(p*.78+t*2)*9+(rnd(i)*20);g.fillStyle=j?'#abe2c568':'#c2eac887';g.beginPath();g.ellipse(u,v,3.5+rnd(i)*3,1.8,.1,0,7);g.moveTo(u-3,v);g.lineTo(u-8,v-3);g.lineTo(u-8,v+3);g.fill()}
  for(let i=0;i<67;i++){let u=((rnd(i+50)*W-cam*.15+t*(4+i%8))%W+W)%W,v=((rnd(i+11)*H-t*(3+i%13))%H+H)%H;g.fillStyle=i%4?'#b1ead36e':'#e8fbdfb0';g.fillRect(u,v,1+i%3,1+i%2)}
+ emberField(W,H,22,leg?'#ffca8d24':'#b8fff026',leg?'#8ec6ff18':'#e8fddc2a',.75);
  
  if(leg===2){g.fillStyle=tint('#233c63','#e08874',0,0,0,H*.65);g.fillRect(0,0,W,H);g.fillStyle='#153b53';g.fillRect(0,H*.63,W,H*.37);g.fillStyle='#e9dcc3';g.fillRect(W*.21,H*.33,24,H*.32);g.fillStyle='#ffd78a';g.fillRect(W*.21-5,H*.31,34,12);g.save();g.translate(W*.21+12,H*.32);g.rotate(.26+Math.sin(t*1.4)*.21);g.fillStyle='#ffe8ac60';g.beginPath();g.moveTo(0,0);g.lineTo(W,-45);g.lineTo(W,65);g.fill();g.restore();let u=Math.max(W*.42,W*.85-(t-end)*W*.06);g.fillStyle='#122138';g.beginPath();g.moveTo(u-31,H*.63);g.lineTo(u+41,H*.63);g.lineTo(u+26,H*.67);g.lineTo(u-20,H*.67);g.fill();g.fillRect(u+2,H*.57,3,H*.06);glow(u+7,H*.57,36,'#ffe4a7ab');return}
  for(let i=0;i<gates.length;i++){let u=gates[i]-cam;if(u<-120||u>W+120)continue;const calm=phase(i)<1.85;g.fillStyle=calm?'#69e5c12a':'#ffaf7544';g.fillRect(u-33,H*.45,66,H*.55);g.fillStyle=calm?'#b0fbdc':'#ffc18b';for(let j=0;j<16;j++){let v=H*.45+((j*29+t*(tookCore?-123:123))%(H*.55)+H*.55)%(H*.55);g.fillRect(u-33+rnd(j)*58,v,4,calm?7:22)}g.textAlign='center';g.font='bold 14px system-ui';g.fillText((tookCore?'‹‹ ':'')+(calm?'水流空隙':'急流')+(tookCore?'':' ››'),u,H*.45-9);
@@ -1496,7 +1539,7 @@ function stepCore(dt,W){
  $('scan').textContent=t-scanAt<5?'聲納 '+Math.ceil(5-t+scanAt):'聲納';
  $('boost').textContent=act==='helm'?'換航線':burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F';
 }
-function loop(ms){const dt=Math.min(.04,(ms-last)/1000);last=ms;if(active||act==='port')t+=dt;let W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H)));if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);step(dt,W);scoreMusic();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();fade(W,H);requestAnimationFrame(loop)}
+function loop(ms){const dt=Math.min(.04,(ms-last)/1000);last=ms;if(active||act==='port')t+=dt;let W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H)));if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);step(dt,W);scoreMusic();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();drawStageCard(W,H);fade(W,H);requestAnimationFrame(loop)}
 function showHud(a,b){$('use').hidden=act==='helm'||(act==='room'&&!burst)||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive);if(act==='sea'&&guide&&(guide.startsWith('E ')||guide.startsWith('F '))){noteUntil=0;b=guide}else if(act==='sea'&&guide)b=guide;
  if(act==='sea'&&!leg&&guide.startsWith('E ')&&lamp&&x<1550&&!echo)b+='　·　Q 呼喚鯨魚';
  if(act==='sea'&&guide.startsWith('E ')&&x>1000&&x<1250&&!leg)b+='　·　F 開暗道';$('boost').textContent=act==='fp'?'回正':act==='helm'?'換航線':'潮燈';$('touch').toggleAttribute('data-fp',act==='fp');$('touch').toggleAttribute?.('data-sea',act==='sea');$('touch').toggleAttribute?.('data-dive',act==='sea'&&!leg);$('hud').textContent=(difficulty==='normal'?'':rules().name+' · ')+a;$('hint').toggleAttribute('data-ready',/^(E |F |按 E)/.test(b));const line=t<noteUntil?message:b;if($('hint').textContent!==line)$('hint').textContent=line}
@@ -1519,14 +1562,14 @@ function interact(){
   if(i>=0){portLights.add(i);if(i===0){letter=true;say('信上寫：「第三聲鐘前，不要點亮燈塔。」署名是你。',4)}else say(portStops[i].name+'的港燈已亮。'+(portLights.size===3?'再按 E，啟動堤岸絞盤。':''),2.5);tone(330+i*95);return}
   if(portLights.size===3&&portZ>14){dive(true);return}
   say('先點亮魚市、茶屋和堤岸的三盞港燈。',2);return}
- if(act==='helm'){if(helm!==2){wrong++;say('光照向了錯的地方。再轉一次，找堤岸入口。');tone(160);return}if(!lightRun.done){say('把光圈照在船上 · 上下鍵或拖動光束');return}act='ending';ending=t;[293.66,369.99,440,587.33,880].forEach((n,i)=>harmony(n,2,.021,i*.23));earned=retries===0&&diveFailures===0;tone(660,1.4);return}
+ if(act==='helm'){if(helm!==2){wrong++;say('光照向了錯的地方。再轉一次，找堤岸入口。');tone(160);return}if(!lightRun.done){say('把光圈照在船上 · 上下鍵或拖動光束');return}stageCard('看到了，是回家的燈。','引航成功',2.8);act='ending';ending=t;[293.66,369.99,440,587.33,880].forEach((n,i)=>harmony(n,2,.021,i*.23));earned=retries===0&&diveFailures===0;tone(660,1.4);return}
  if(act!=='sea')return;
  if(stuck&&near(snagX,snagY,63)){stuck=false;freed=true;say('安全繩解開了。船員跟上，繼續往左。',3);tone(465);return}
  if(leg&&near(tea,153,62)){if(stuck){say('不能把船員留在沉船。先回貨艙救他。');return}firstPerson(4);return}
  if(leg)return;
  if(!lamp&&near(410,252,63)){lamp=1;forkSince=Math.max(t,entered+1.9);lane='';rest=t+.75;surveySave=[410,252];tone(392);say('跟鯨尾流補氧，或向下衝刺穿過潮眼！');return}
  const i=marks.findIndex((a,i)=>!found.has(i)&&near(a.x,a.y,56));
- if(i===1){clearControls();flight.hold=0;voyage.teaChoice=0;voyage.teaTarget=2;voyage.teaMistakes=0;voyage.teaHeld=false;act='room';burst=cool=noteUntil=0;keys.clear();tone(295);return}
+ if(i===1){clearControls();flight.hold=0;voyage.teaChoice=0;voyage.teaTarget=2;voyage.teaMistakes=0;voyage.teaHeld=false;act='room';stageCard('茶屋記憶','辨認仍亮著的窗',2.2);burst=cool=noteUntil=0;keys.clear();tone(295);return}
  if(i>=0){found.add(i);rest=t+.15;surveySave=[x,y];tone(350+i*95,.5);say(['魚市刻印：舊魚市已沉沒，不是入口。','茶屋刻印：回程可從茶屋後門上浮。','堤岸刻印：返航船隻從 C 航線進港。'][i],4);return}
  if(!tookCore&&near(core,260,58)&&found.size===3){tookCore=true;surveySave=[core,260];if(endChapter('sea'))return;if(immersive){firstPerson(1);return}say('拿到燈芯！沉船有人求救，先打開觀景艙的門。',4);tone(523);return}
  if(tookCore&&!wreckOpen){
