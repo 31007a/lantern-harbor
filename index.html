@@ -76,10 +76,12 @@ header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{f
 @media(pointer:coarse) and (max-height:510px){#touch{bottom:max(48px,calc(env(safe-area-inset-bottom) + 38px))}#actions{max-width:66vw;top:42px}#actions button{min-height:32px}}
 @media(pointer:coarse) and (max-width:420px){#touch{left:8px;right:8px;gap:4px}#touch button{padding:5px}#actions{top:65px}}
 @media(pointer:coarse) and (max-width:350px){#touch button{min-width:40px}}
+
+#replay-menu{margin:12px 0;max-width:490px;background:#061e2bdc;border:1px solid #bdebe344;border-radius:14px;padding:12px;color:#e7f8ed;font-size:13px}#replay-menu h2{font-size:15px;margin:0 0 8px;color:#ffe3a4;letter-spacing:.08em}#replay-menu .modes,#replay-menu .chapters{display:flex;flex-wrap:wrap;gap:6px}#replay-menu button,#homeback{background:#173b49;color:#d6f5e9;border:1px solid #9fdbcf55;padding:8px 12px;border-radius:10px;font-size:12px;min-height:38px;touch-action:manipulation}#replay-menu button[aria-pressed=true]{background:#ffe0a6;color:#112c36;border-color:#ffe0a6}#replay-menu p{font-size:12px;line-height:1.45;margin:8px 0;color:#bbdcd7}#replay-menu .chapters button{flex:1 1 28%;text-align:left;min-width:100px}#replay-menu .chapters button span{display:block;color:#a9dbd3;font-size:10px;font-weight:400;margin-top:3px}#homeback{margin:4px}#replay-results{font-size:13px;line-height:1.65;color:#d8f3e9;white-space:pre-line;margin:8px 0}#replay-results:empty{display:none}#replay-menu[hidden]{display:none}#cover{overscroll-behavior:contain;touch-action:pan-y}#cover article{margin:auto 0}#cover[data-home] article{padding:12px 0}#cover[data-home] #title{font-size:clamp(35px,6vw,72px);margin:8px 0}#cover[data-home] #note{margin:8px 0}#cover[data-home] .control{margin:8px 0}#cover[data-home] #story{margin:8px 0}#replay-menu button:focus-visible,#homeback:focus-visible{outline:2px solid #ffe3a4}@media(max-height:510px){#cover{align-items:start}#replay-menu{padding:8px;margin:6px 0}#replay-menu button{min-height:34px;padding:5px 9px}#replay-menu .chapters button{flex:1 1 28%}#cover[data-home] #title{font-size:32px}#cover[data-home] #note{font-size:10px;margin:4px 0;line-height:1.2}#replay-menu h2:after{content:" · 向下滑動選擇章節";font-size:10px;color:#a9dbd3;font-weight:400}}
 </style>
 <canvas id="c" aria-label="潮汐燈港遊戲畫面"></canvas><header id="header" hidden><div><small>THE TIDEKEEPER</small><br><strong>潮汐燈港</strong></div><div id="hud" hidden>序章 · 霧港</div></header><div id="hint" hidden></div>
 <div id="touch" hidden><div><button class="sidestep" data-k="strafel">左移</button><button class="sidestep" data-k="strafer">右移</button><button data-k="arrowleft" aria-label="左">◀</button><button data-k="arrowright" aria-label="右">▶</button><button data-k="arrowup" aria-label="上">▲</button><button data-k="arrowdown" aria-label="下">▼</button></div><div><button id="scan">聲納</button><button data-k="shift" id="turbo">按住衝刺</button><button id="use">互動</button><button id="boost">潮燈</button></div></div>
-<div class="cover" id="cover" data-home><article><small id="chapter">潮汐燈港　 /　THE TIDEKEEPER</small><h1 id="title">第三聲鐘</h1><p id="story">「第三聲鐘以前，別點亮燈塔。」<br>落款是你。海面之下，有人正等著你。</p><div id="medals"></div><p id="note">WASD 移動　← → 轉向　E 互動　F 回正／潮燈<br>G 開關引路　Shift 衝刺　Q 聲納／艙內選路　P 暫停<br>預設輔助前進；主動閃避可省氧，茶屋按 F（潮燈），燈塔拖光束追船。</p><div id="runtime-status" role="status">若按鈕沒有反應，這可能是檔案預覽（不執行 JavaScript）。請用 Chrome／Edge 開啟 HTML，或透過 ZIP 內的本機網頁伺服器，在手機 Safari 開啟網址。</div><button id="start">開始領航</button> <button id="mode">沉船：第一人稱</button><div id="log"></div><p class="control">製作：潮汐燈港專題組</p></article></div>
+<div class="cover" id="cover" data-home><article><small id="chapter">潮汐燈港　 /　THE TIDEKEEPER</small><h1 id="title">第三聲鐘</h1><p id="story">「第三聲鐘以前，別點亮燈塔。」<br>落款是你。海面之下，有人正等著你。</p><div id="medals"></div><p id="note">WASD 移動　← → 轉向　E 互動　F 回正／潮燈<br>G 開關引路　Shift 衝刺　Q 聲納／艙內選路　P 暫停<br>港口、沉船手動；海底順流輔助。茶屋 F 顯影後選亮窗，燈塔拖光束追船。</p><div id="runtime-status" role="status">若按鈕沒有反應，這可能是檔案預覽（不執行 JavaScript）。請用 Chrome／Edge 開啟 HTML，或透過 ZIP 內的本機網頁伺服器，在手機 Safari 開啟網址。</div><button id="start">開始領航</button> <button id="mode">沉船：第一人稱</button><button id="homeback" hidden>返回航海選單</button><div id="replay-results" aria-live="polite"></div><section id="replay-menu"><h2>航海挑戰</h2><div class="modes" aria-label="難度"><button data-difficulty="story" aria-pressed="false">故事</button><button data-difficulty="normal" aria-pressed="true">標準</button><button data-difficulty="challenge" aria-pressed="false">挑戰</button></div><p id="difficulty-info"></p><div id="replay-record"></div><p>章節練習 · 獨立計分，不影響完整航程紀錄。S 級需要低失誤、快速完成與足夠技巧分。</p><div class="chapters" id="chapter-buttons"></div></section><div id="log"></div><p class="control">製作：潮汐燈港專題組</p></article></div>
 <div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>引路 G</button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set();
@@ -253,19 +255,62 @@ function cabin(w,h,past){
 let sfx=true,logbook={},sweep=false,echo=false,rings=[],callAt=-99,clearPass=false,currentBonus=0,steps=0,surge=0,oldScene='',curtain=0,seaTime=0;
 const emptyRecord=()=>({wins:0,best:0,badges:[]});
 try{logbook=JSON.parse(window.localStorage.getItem('tidebook-v1'))||emptyRecord();if(!Array.isArray(logbook.badges))logbook=emptyRecord()}catch{logbook=emptyRecord()}
+const difficulties={story:{name:'故事',drain:.68,damage:.65,seconds:1.35,aim:.065},normal:{name:'標準',drain:1,damage:1,seconds:1,aim:.048},challenge:{name:'挑戰',drain:1.28,damage:1.4,seconds:.86,aim:.038}};
+const chapters={port:{name:'港口探索',par:45,score:0},sea:{name:'巨鯨・沉城',par:60,score:500},ship:{name:'沉船救援',par:65,score:0},return:{name:'逆潮逃亡',par:38,score:300},tower:{name:'燈塔引航',par:35,score:130}};
+const voyage={chart:false,teaChoice:0,teaTarget:1,teaSeen:false,teaMistakes:0,teaHeld:false,streamTime:0,stream:false,returnStream:false,valveClean:false,escortWait:false};
+function resetVoyage(){Object.assign(voyage,{chart:false,teaChoice:0,teaTarget:1,teaSeen:false,teaMistakes:0,teaHeld:false,streamTime:0,stream:false,returnStream:false,valveClean:false,escortWait:false})}
+let difficulty='normal',challengeChapter='',replayResult=false,stats={loss:0,collisions:0,fpHits:0};
+let replayBook={},recordStorage=true;try{const v=JSON.parse(localStorage.getItem('tide-replay-v1'));if(v&&typeof v==='object'&&!Array.isArray(v))replayBook=v}catch{recordStorage=false}
+const rules=()=>difficulties[difficulty];
+function saveReplay(){try{localStorage.setItem('tide-replay-v1',JSON.stringify(replayBook));recordStorage=true}catch{recordStorage=false}}
+function timeText(n){return Math.floor(n/60)+' 分 '+Math.floor(n%60)+' 秒'}
+function recordKey(id=challengeChapter||'full'){return difficulty+':'+id+(id==='ship'||id==='full'||id==='return'?':'+(immersive?'fp':'side'):'')}
+function replayRecord(id){return replayBook[recordKey(id)]||null}
+function renderReplay(){
+ for(const b of document.querySelectorAll('[data-difficulty]'))b.setAttribute('aria-pressed',String(b.dataset.difficulty===difficulty));
+ $('difficulty-info').textContent=({story:'氧氣消耗與碰撞懲罰較低，撤離時間較充裕。',normal:'原版平衡：維持既有操作與難度。',challenge:'氧氣消耗與碰撞代價提高，撤離時間縮短。'})[difficulty];
+ const r=replayRecord('full');$('replay-record').textContent=r?'完整航程最佳 '+r.grade+' 級 · '+r.score+' 分 · 最快 '+timeText(r.time)+' · 通關 '+r.wins+' 次 · 最低記錄耗氧 '+r.loss+'%':'完整航程尚無此難度紀錄';if(!recordStorage)$('replay-record').textContent+=' · 此瀏覽環境不支援保存紀錄';
+ for(const b of $('chapter-buttons').querySelectorAll('button')){const r=replayRecord(b.dataset.chapter);b.querySelector('span').textContent=r?r.grade+' 級 · '+r.score+' 分 · '+timeText(r.time):'尚未挑戰'}
+}
+function gradeFor(id,score,sec,errors){const cfg=chapters[id]||{par:210,score:700};const pace=sec<=cfg.par*(difficulty==='story'?1.25:1);const skilled=cfg.score===0||score>=cfg.score;return errors===0&&pace&&skilled?'S':errors<=2&&(pace||skilled)?'A':errors<=6?'B':'C'}
+function finishReplay(id){
+ if(replayResult)return;replayResult=true;
+ const sec=Math.max(1,Math.floor(run)),errors=stats.collisions+stats.fpHits+wrong+3*(retries+diveFailures),score=Math.max(0,flight.points+Math.max(0,200-Math.floor(sec)*2)-errors*15),grade=gradeFor(id,flight.points,sec,errors),key=recordKey(id),old=replayBook[key],rank={S:4,A:3,B:2,C:1};
+ const best={wins:(old?.wins||0)+1,time:Math.min(sec,old?.time??Infinity),score:Math.max(score,old?.score||0),grade:!old||rank[grade]>rank[old.grade]?grade:old.grade,loss:Math.min(Math.round(stats.loss),old?.loss??Infinity),errors:Math.min(errors,old?.errors??Infinity)};
+ replayBook[key]=best;saveReplay();
+ const highlights=[voyage.chart?'港口潮圖':'',voyage.stream?'青潮航道':'',voyage.returnStream?'借回流':'',voyage.valveClean?'低壓開閥':'',flight.passes.has('tea-memory')?'一次讀懂舊窗':'',flight.passes.has('steady-beam')?'穩定引航':''].filter(Boolean);
+ const result=rules().name+'難度 · '+grade+' 級 · '+score+' 分\n用時 '+timeText(sec)+' · 失誤 '+errors+' · 記錄耗氧 '+Math.round(stats.loss)+'%\n'+(!old||sec<old.time?'✦ 最快紀錄！ ':'')+(!old||score>old.score?'✦ 最高分！ ':'')+(!old||rank[grade]>rank[old.grade]?'✦ 最佳評級！':'')+'\n個人最佳 '+best.grade+' 級 / '+best.score+' 分 / '+timeText(best.time)+'\n'+(errors===0?'✦ 零失誤通過！': '下次目標：減少碰撞、錯誤航線與重試。')+(grade==='S'?' 試著刷新最快紀錄！':'')+(highlights.length?'\n本次航程：'+highlights.join(' · '):'');
+ if(id!=='full'){const name=chapters[id].name;panel(name+'・完成','本次挑戰已結束。可以再次挑戰自己的紀錄，或返回選單選擇其他章節。','再挑戰一次',()=>startChapter(id));$('chapter').textContent='章節挑戰 ／ '+rules().name;$('medals').innerHTML='';}
+ $('replay-results').textContent=result;$('homeback').hidden=false;renderReplay();
+}
+function endChapter(id){if(challengeChapter===id){finishReplay(id);return true}return false}
+function startChapter(id){
+ challengeChapter=id;reset(true);
+ if(id==='port')return;
+ lamp=1;whalePath=true;portLights.clear();['lamp1','lamp2','lamp3'].forEach(k=>portLights.add(k));letter=true;
+ if(id==='sea'){dive(true);lamp=0;whalePath=false;return}
+ found=new Set([0,1,2]);secret=true;tookCore=true;surveySave=[core,260];
+ if(id==='ship'){if(immersive){firstPerson(1)}else{dive(false);x=core;y=260;ox=100;rest=t;cam=Math.max(0,x-c.clientWidth*.43)}return}
+ rescued=freed=wreckOpen=true;entryRoute='章節練習';which='貨艙';
+ if(id==='return'){act='sea';x=3500;y=185;escortX=x;escortY=y;ox=90;cam=Math.max(0,x-c.clientWidth*.43);armReturn(true);resume();return}
+ if(id==='tower'){lightTower();resume()}
+}
+function homeMenu(){clearControls();active=false;paused=false;challengeChapter='';replayResult=false;act='port';$('cover').toggleAttribute('data-home',true);panel('第三聲鐘','「第三聲鐘以前，別點亮燈塔。」 落款是你。海面之下，有人正等著你。','開始領航',reset);$('cover').toggleAttribute('data-home',true);$('mode').hidden=false;$('replay-menu').hidden=false;$('homeback').hidden=true;$('medals').innerHTML='';$('log').hidden=false;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';renderReplay();summary();}
 function summary(){
  $('log').textContent=logbook.wins?'已護送 '+logbook.wins+' 次  ·  最快 '+Math.floor(logbook.best/60)+' 分 '+logbook.best%60+' 秒  ·  徽章 '+logbook.badges.length+'／7':'';
 }
 function debrief(){
+ if(replayResult)return;
+ if(challengeChapter==='tower'){finishReplay('tower');return;}
  let badges=['救援英雄'];if(earned)badges.push('一命領航者');if(secret&&found.size===3)badges.push('深海探索者');
  if(echo)badges.push('鯨語者');if(clearPass)badges.push('穿越舊城');if(currentBonus>=2)badges.push('逐浪者');
  if(which==='貨艙')badges.push('不離不棄');
  const sec=Math.floor(run);flight.scoreBest=Math.max(flight.points,flight.scoreBest);try{window.localStorage.setItem('tide-flight-best',String(flight.scoreBest))}catch{};
  logbook.wins++;logbook.best=Math.min(sec,logbook.best||Infinity);logbook.badges=[...new Set([...logbook.badges,...badges])];
  try{window.localStorage.setItem('tidebook-v1',JSON.stringify(logbook))}catch{}
- panel('船回來了。','船員在新港向你揮手。你把信寄回了第三聲鐘以前，提醒過去的自己：別再照向沉沒的魚市。'+(echo?' 海面傳來了熟悉的鯨歌。':'')+'　技巧評價 '+(flight.points>=620?'S':flight.points>=360?'A':'B')+' · '+flight.points+' 分 · 最長連段 '+flight.best+'　'+(discovery.route?discovery.route+' · ':'')+(discovery.pocket?'舊城氣室 · ':'')+entryRoute+' → '+which+' ｜ '+(wrong?'重新校正航線':'一次定向')+' ｜ '+Math.floor(sec/60)+' 分 '+sec%60+' 秒 ｜ 重試 '+(retries+diveFailures)+' 次。','再玩一次',reset);
+ panel('船回來了。','船員在新港向你揮手。你把信寄回了第三聲鐘以前，提醒過去的自己：別再照向沉沒的魚市。'+(echo?' 海面傳來了熟悉的鯨歌。':'')+'　原版技巧評價 '+(flight.points>=620?'S':flight.points>=360?'A':'B')+' · '+flight.points+' 分 · 最長連段 '+flight.best+'　'+(discovery.route?discovery.route+' · ':'')+(discovery.pocket?'舊城氣室 · ':'')+(voyage.chart?'港口潮圖 · ':'')+(voyage.stream?'借流返航 · ':'')+(voyage.valveClean?'低壓開閥 · ':'')+entryRoute+' → '+which+' ｜ '+(wrong?'重新校正航線':'一次定向')+' ｜ '+Math.floor(sec/60)+' 分 '+sec%60+' 秒 ｜ 重試 '+(retries+diveFailures)+' 次。','再玩一次',reset);
  $('chapter').textContent='航海日誌　／　堤岸 C　·　技巧最高 '+flight.scoreBest;
- $('medals').innerHTML=badges.map(b=>'<span>✦ '+b+'</span>').join('');summary()
+ $('medals').innerHTML=badges.map(b=>'<span>✦ '+b+'</span>').join('');summary();finishReplay('full')
 }
 function ping(a,b,col){rings.push({a,b,col,start:t});if(rings.length>10)rings.shift()}
 function ripple(W,H){
@@ -396,6 +441,16 @@ function navigate(dt,manual){
  if(leg&&x<1580&&x>780&&y>225)guide=phase(0)<1.85?'青光！按住 Shift 駛入反向急流':'沿下層撤退 · 變青時按住 Shift'
  return true
 }
+function teaGeometry(W,H){return {mid:W*.5,cy:H*.43,spacing:Math.min(W*.24,150),radius:Math.min(W*.105,H*.15,47)}}
+function teaSelect(i,confirm=false){if(act!=='room'||!burst)return;voyage.teaChoice=clamp(i,0,2);if(confirm)interact()}
+function teaPaint(W,H){
+ const q=teaGeometry(W,H);g.save();g.textAlign='center';g.font='600 '+Math.max(12,Math.min(18,W*.036))+'px system-ui';g.fillStyle='#071b2bea';const label=burst?'哪一處港口仍然亮著？':'使用潮燈，看看過去';const tw=g.measureText(label).width+22;g.fillRect(q.mid-tw/2,q.cy-q.radius-35,tw,25);g.fillStyle='#ffedc4';g.fillText(label,q.mid,q.cy-q.radius-17);
+ for(let i=0;i<3;i++){const u=q.mid+(i-1)*q.spacing,v=q.cy,r=q.radius,lit=!!burst,correct=i===voyage.teaTarget,hot=lit&&correct;
+ g.save();g.beginPath();g.moveTo(u-r,v+r);g.lineTo(u-r,v-r*.18);g.quadraticCurveTo(u-r,v-r,u,v-r);g.quadraticCurveTo(u+r,v-r,u+r,v-r*.18);g.lineTo(u+r,v+r);g.closePath();g.fillStyle=hot?tint('#f5bb67','#473c42',u,v-r,u,v+r):'#0a2638';g.fill();g.clip();if(hot)glow(u,v-r*.1,r*1.5,'#ffe2a095');
+ g.fillStyle=hot?'#694b40':'#173b4a';for(let j=0;j<5;j++){const a=u-r+j*r*.42,k=r*(.22+.2*rnd(j+i*8));g.fillRect(a,v+r-k,r*.38,k);if(hot&&j%2===0){g.fillStyle='#ffe5a2';g.fillRect(a+r*.11,v+r-k+r*.09,r*.12,r*.1);g.fillStyle='#694b40'}}
+ g.restore();g.strokeStyle=hot?'#ffe3a1':'#62858a';g.lineWidth=2;g.stroke();g.fillStyle=hot?'#fff8cf':'#9eb9bf';g.font='bold '+Math.max(16,r*.63)+'px system-ui';g.fillText(['A','B','C'][i],u,v+2);
+ if(lit&&i===voyage.teaChoice){g.strokeStyle='#e7ffed';g.lineWidth=2;g.strokeRect(u-r-4,v-r-4,r*2+8,r*2+8)}g.font='600 '+Math.max(11,Math.min(14,W*.033))+'px system-ui';g.fillText(['魚市','茶屋','堤岸'][i],u,v+r+16)}g.restore()
+}
 function inset(W,H){
  const teaRoom=act==='room',past=burst>0;
  g.save();g.fillStyle=tint(teaRoom?'#392539':'#254b62','#061829',0,0,0,H);g.fillRect(0,0,W,H);
@@ -409,8 +464,8 @@ function inset(W,H){
  glow(mid,base-50,220,past?'#ef9c5299':'#78dedf77');g.fillStyle='#854e34';g.fillRect(mid-W*.3,base,W*.6,18);
  for(let i=-1;i<=1;i+=2)g.fillRect(mid+i*W*.25,base,14,H*.21);
  g.fillStyle='#172334';g.fillRect(mid-22,base-66,44,66);g.fillStyle=past?'#ffcf79':'#729f9f';g.fillRect(mid-16,base-57,32,45);
- g.fillStyle='#061a29df';g.fillRect(mid-123,base-114,246,33);g.fillStyle='#ffedc4';g.font='bold 18px system-ui';g.textAlign='center';g.fillText(past?'堤岸 C · 船從新港回來':'一盞剛熄滅的燈',mid,base-91);
- cabin(W,H,past);
+ 
+ cabin(W,H,past);teaPaint(W,H);
  }else{
  const n=clamp((t-entered)/1.8,0,1),line=H*(.30+.68*n);
  g.fillStyle=tint('#061c34','#026c7e',0,0,0,H);g.fillRect(0,0,W,H);glow(mid,H*.31,H*.45,'#87fffbbb');
@@ -574,15 +629,15 @@ function scoreMusic(){
  try{const s=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;s.frequency.value=seq[beat++%seq.length];v.gain.setValueAtTime(.0001,n);v.gain.linearRampToValueAtTime(.022,n+.05);v.gain.exponentialRampToValueAtTime(.0001,n+1.55);s.connect(v);v.connect(audio.destination);s.start();s.stop(n+1.6)}catch{}
 }
 let immersive=true,paused=false;
-$('mode').onclick=()=>{immersive=!immersive;$('mode').textContent='沉船：'+(immersive?'第一人稱':'橫向潛水')};
+$('mode').onclick=()=>{immersive=!immersive;$('mode').textContent='沉船：'+(immersive?'第一人稱':'橫向潛水');renderReplay()};
 function clearControls(){keys.clear();flight.drag=null;flight.axisX=flight.axisY=0;fp.clearDrag()}
 function pauseGame(){clearControls();if(paused){paused=false;resume()}else if(active&&act!=='ending'){paused=true;panel('航程暫停','按 P 或點下方按鈕繼續。','繼續航程',pauseGame)}}
 $('pause').onclick=pauseGame;
-function firstPerson(n){clearControls();$('pilot').hidden=true;act='fp';noteUntil=0;fp.enter(n);resume()}
-function launch(){clearControls();act='gate';entered=t;keys.clear();tone(155,1)}
+function firstPerson(n){if(n===4&&endChapter('return'))return;if(n===1&&endChapter('sea'))return;clearControls();$('pilot').hidden=true;act='fp';noteUntil=0;fp.enter(n);resume()}
+function launch(){if(endChapter('port'))return;clearControls();act='gate';entered=t;keys.clear();tone(155,1)}
 function lightTower(){clearControls();act='helm';keys.clear();portZ=15;heading=0;helm=1;say('舊魚市已沉沒。哪枚刻印能帶船進入新港？ 選對航線，再拖動光圈跟住船。',3);tone(440)}
 function failShip(saved,retry){retries++;panel('沉船遇險',saved?'從觀景艙重新撤離，船員已獲救。':'從沉船入口繼續，燈芯和刻印都已保留。','重試',()=>{resume();retry()})}
-function leaveShip(route,way,air){act='sea';rescued=wreckOpen=freed=true;entryRoute=route==='power'?'配電盤':'旁通閥';which=way==='cargo'?'貨艙':'漏電捷徑';ox=Math.max(65,air);escortX=x=3500;escortY=y=185;armReturn(true);keys.clear()}
+function leaveShip(route,way,air){if(endChapter('ship'))return;act='sea';rescued=wreckOpen=freed=true;entryRoute=route==='power'?'配電盤':'旁通閥';which=way==='cargo'?'貨艙':'漏電捷徑';ox=Math.max(65,air);escortX=x=3500;escortY=y=185;armReturn(true);keys.clear()}
 
 const fp=(()=>{
 const sound=tone;
@@ -695,6 +750,10 @@ const points={dive:[0,11.9],chart:[0,13.95],fuse:[-4.52,17.15],shortcut:[4.45,11
 const glowSpecs={dive:['絞盤','255,183,108'],chart:['觀景艙窗／逃生圖','255,183,108'],fuse:['機房備用電池','108,255,222'],shortcut:['緊急旁通閥','255,138,101'],panel:['艙門配電盤','108,255,222'],crew:['受困船員','255,193,112'],lock:['船尾緊急閘門','255,151,93'],exit:['浮標／上岸','148,255,225'],light:['點亮燈塔','255,190,105']};
 const portLights=new Set();
 let cargoStuck=false,cargoHelped=false,escapeRoute='',finishAt=0,hits=0;
+let crewTrail=[],crewPos=[0,19.4];
+function resetEscort(){crewPos=[x,z];crewTrail=[];voyage.escortWait=false}
+function followCrew(dt){if(stage!==3||cargoStuck)return;const last=crewTrail.at(-1)||crewPos;if(Math.hypot(x-last[0],z-last[1])>.32)crewTrail.push([x,z]);let distanceLeft=4.9*dt;while(crewTrail.length&&distanceLeft>0){if(crewTrail.length===1&&escortGap()<.72)break;const p=crewTrail[0],d=Math.hypot(p[0]-crewPos[0],p[1]-crewPos[1]);if(crewTrail.length===1)distanceLeft=Math.min(distanceLeft,Math.max(0,d-.65));if(distanceLeft<.001)break;if(d<.001||d<=distanceLeft){crewPos=crewTrail.shift();distanceLeft-=d}else{crewPos=[crewPos[0]+(p[0]-crewPos[0])*distanceLeft/d,crewPos[1]+(p[1]-crewPos[1])*distanceLeft/d];distanceLeft=0}}}
+function escortGap(){return Math.hypot(x-crewPos[0],z-crewPos[1])}
 Object.assign(glowSpecs,{cargo:['解開安全繩','117,255,188'],cargoLock:['貨艙閘門','117,255,188'],cargoExit:['貨艙浮標','117,255,188']});
 points.dive=[0,12.5];
 for(let i=1;i<=3;i++)glowSpecs['lamp'+i]=[['魚市・信','茶屋','堤岸'][i-1]+'港燈','255,196,111'];
@@ -713,7 +772,7 @@ function pickRoute(){
  if(!active||!mayChoose())return;
  const pair=stage===2?['fuse','shortcut']:['cargoLock','lock'];
  preferred=pair[Number(choose()===pair[0])];nextPath=0;
- report(({shortcut:'旁通閥 · 耗氧 16%',fuse:'機房電池 · 補氧',lock:'漏電走廊 · 藍光熄滅再過',cargoLock:'綠燈貨艙 · 留意安全繩'})[preferred],2)
+ report(({shortcut:'旁通閥 · 青燈低壓，橘燈高壓',fuse:'機房電池 · 補氧',lock:'漏電走廊 · 藍光熄滅再過',cargoLock:'綠燈貨艙 · 留意安全繩'})[preferred],2)
 }
 let path=[],destinationKey='',nextPath=0,assist=false,manualWalkUntil=0,focusKey='',focusSince=0;
 function choose(){
@@ -786,17 +845,17 @@ function interact(){
  if(k.startsWith('lamp')){if(k==='lamp1')letter=true;portLights.add(k);report(k==='lamp1'?'信上寫著：「第三聲鐘前，不要點亮燈塔。」署名是你。':k==='lamp2'?'茶屋後門上鎖了。門縫裡滲出海水。':'堤岸的港燈亮了。',3);return}
  if(k==='dive'){active=false;launch();return}
  if(k==='light'){active=false;lightTower();return}
- if(k==='exit'||k==='cargoExit'){active=false;leaveShip(route,escapeRoute,air);return}
+ if(k==='exit'||k==='cargoExit'){if(escortGap()>2.2||crewTrail.length>9){voyage.escortWait=true;report('船員正在跟上，等一下再上岸。',1);return}active=false;leaveShip(route,escapeRoute,air);return}
  if(k==='cargoLock'&&!cargoHelped){cargoStuck=true;report('安全繩卡住了！回頭到綠點幫忙。',3);return}
-  if(k==='chart'){preferred='';stage=2;air=Math.min(100,air+17);report('船員：「我在這裡！」先恢復艙門電力，或從右側轉旁通閥。',5);}
+  if(k==='chart'){preferred='';stage=2;air=Math.min(100,air+17+(voyage.chart?12:0));report((voyage.chart?'依潮圖找到緊急氣瓶。':'')+'船員：「我在這裡！」先恢復艙門電力，或從右側轉旁通閥。',5);}
  if(k==='fuse'){preferred='';hasFuse=true;air=Math.min(100,air+25);report('取得電池並補氧。繞到觀景艙後方，接上配電盤。',5);}
  if(k==='panel'){route='power';report('艙門已開。回頭進觀景艙，把船員帶出來。',5);}
- if(k==='shortcut'){if(air<=20){report('氧氣不夠開旁通閥。改去左側機房找電池。');return;}route='bypass';air-=16;report('閥門開啟，壓差消耗 16% 氧氣。繞到觀景艙後方進門。',5);}
+ if(k==='shortcut'){const cost=valveCost();if(air<=cost+4){report('氧氣不夠開旁通閥。等青燈或去左側機房找電池。');return;}voyage.valveClean=valveCalm();route='bypass';air-=cost;stats.loss+=cost;if(voyage.valveClean)flightAward('calm-valve','低壓開閥',65);report('閥門開啟，壓差消耗 '+cost+'% 氧氣。繞到觀景艙後方進門。',4);}
  if(k==='crew'){evacuate();yaw=0;pitch=0;return;}
- if(k==='cargo'){preferred='';cargoStuck=false;cargoHelped=true;report('船員跟上了。沿綠燈走到貨艙最裡面，打開出口。',4);}
+ if(k==='cargo'){preferred='';cargoStuck=false;cargoHelped=true;resetEscort();report('船員跟上了。沿綠燈走到貨艙最裡面，打開出口。',4);}
  if(k==='lock'||k==='cargoLock'){if(cargoStuck){report('船員還卡在貨架旁。先回去扶他。');return;}gateOpen=true;escapeRoute=k==='cargoLock'?'cargo':'electric';sound(224,.5);report('閘門已開。穿過去，靠近浮標按 E／互動上岸。',4);}
 }
-function evacuate(){preferred='';stage=3;escape=55;air=Math.max(air,85);wet=0;impact=0;hits=0;gateOpen=false;cargoStuck=false;cargoHelped=false;escapeRoute='';active=true;keys.clear();sound(107,.7,'triangle');report('船體傾斜！出後門：左邊綠燈走貨艙，右邊藍燈走漏電捷徑。',6);}
+function evacuate(){preferred='';stage=3;resetEscort();escape=55*rules().seconds;air=Math.min(100,Math.max(air,85)+(voyage.chart?12:0));wet=0;impact=0;hits=0;gateOpen=false;cargoStuck=false;cargoHelped=false;escapeRoute='';active=true;keys.clear();sound(107,.7,'triangle');report('船體傾斜！出後門：左邊綠燈走貨艙，右邊藍燈走漏電捷徑。',6);}
 function retryEscape(){assist=false;manualWalkUntil=0;nextPath=0;path=[];x=0;z=19.4;yaw=0;pitch=0;evacuate();}
 function allowed(nx,nz){
  if(scene==='port')return Math.abs(nx)<2.8&&nz>-.3&&nz<23;
@@ -813,7 +872,9 @@ function allowed(nx,nz){
  if(stage===3&&nz<14.45)return false;
  return true;
 }
-function shock(){return stage===3&&(55-escape)%4>2.55;}
+function valveCalm(){return clock%3.6<1.65}
+function valveCost(){return Math.round((valveCalm()?7:16)*rules().damage)}
+function shock(){return stage===3&&(55*rules().seconds-escape)%4>2.55;}
 function update(dt){
  if(!active)return;elapsed+=dt;
  
@@ -823,9 +884,10 @@ function update(dt){
  let a=down('d','strafer')-down('a','strafel'),b=down('w','arrowup')-down('s','arrowdown'),len=Math.max(1,Math.hypot(a,b));const speed=(scene==='ship'?(stage===3?4.85:4.3):4.6)*(keys.has("shift")?1.38:1)*dt/len;
  const nx=x+(Math.sin(yaw)*b+Math.cos(yaw)*a)*speed,nz=z+(Math.cos(yaw)*b-Math.sin(yaw)*a)*speed;
  if(allowed(nx,z))x=nx;if(allowed(x,nz))z=nz;
- if(scene==='ship'){air-=dt*(stage===3?1.05:.75);if(stage===3){escape-=dt;wet=Math.min(.68,wet+dt*.018);impact=Math.max(0,impact-dt);
+ if(scene==='port'&&stage===0&&!voyage.chart&&Math.hypot(x-2.3,z-6.4)<.85){voyage.chart=true;flightAward('port-chart','發現潮汐圖',35);report('潮圖：青色是順流，堤岸 C 是新港。沉船緊急氣瓶位置也記下了。',4);}
+ if(scene==='ship'){followCrew(dt);air-=dt*(stage===3?1.05:.75)*rules().drain;stats.loss+=dt*(stage===3?1.05:.75)*rules().drain;if(stage===3){escape-=dt;wet=Math.min(.68,wet+dt*.018);impact=Math.max(0,impact-dt);
  if(stage===3&&!gateOpen&&!cargoHelped&&!cargoStuck&&x<-3.4&&z>24){cargoStuck=true;report('船員卡在貨架旁了！靠近綠色標記扶他。',5);}
- if(!impact&&shock()&&x>3.4&&z>24.35&&z<25.72){air-=7;hits++;impact=1.35;sound(125,.23,'triangle');report('碰到漏電！氧氣 −7%。等藍光熄滅再過。',2);}}
+ if(!impact&&shock()&&x>3.4&&z>24.35&&z<25.72){air-=Math.round(7*rules().damage);stats.loss+=Math.round(7*rules().damage);stats.fpHits++;hits++;impact=1.35;sound(125,.23,'triangle');report('碰到漏電！氧氣 −'+Math.round(7*rules().damage)+'%。等藍光熄滅再過。',2);}}
  if(air<=0||(stage===3&&escape<=0)){active=false;failShip(stage===3,()=>{active=true;if(stage===3)retryEscape();else enter(1)})}}
 }
 function frame(dt){
@@ -859,7 +921,7 @@ function render(){
    if(shock())lights.push([5.4,.32,25,'99,222,255',2.4]);
    tags.push([-4.7,1.48,24,'左｜安全貨艙','cargo'],[4.9,1.50,24,'右｜漏電捷徑','lock']);
   }
-  {const cx=cargoStuck?points.cargo[0]:stage===3?x-Math.sin(yaw)*.8:0,cz=cargoStuck?points.cargo[1]:stage===3?z-Math.cos(yaw)*.8:19.4;
+  {const cx=cargoStuck?points.cargo[0]:stage===3?crewPos[0]:0,cz=cargoStuck?points.cargo[1]:stage===3?crewPos[1]:19.4;
    for(let i of [-1,1]){
  box({faces:items},cx+i*.18-.055,cz-.095,.11,.12,0,.67,0x243548);
  box({faces:items},cx+i*.28-.06,cz-.08,.13,.16,.69,1.25,0xe38346)}
@@ -870,6 +932,7 @@ function render(){
  }
  if(stage===5)lights.push([0,7.13,23.9,'255,199,113',12]);
  if(!water)for(let i=0;i<14;i++){const a=i%2?2.84:-2.84,b=2+i*1.28;box({faces:items},a,b,.055,.05,0,2.14,0x3e3033);box({faces:items},a-.11,b-.1,.25,.25,1.76,2.09,0xf59e57);lights.push([a,1.95,b,'255,153,63',1.2])}
+ if(!water&&stage===0&&!voyage.chart){box({faces:items},2.33,6.2,.2,.48,.85,1.45,[0x8c7951,0x8c7951,0xd8bd80]);lights.push([2.4,1.2,6.4,'255,209,132',1.1]);}
  if(!water)for(const k of portLights){const [a,b]=points[k];const u=a<0?-2.7:2.70;box({faces:items},u-.14,b-.12,.31,.3,2.64,2.72,0xffe4a2);lights.push([u,2.48,b,'255,178,70',3.7]);}
  if(water){
   for(let i=0;i<15;i++){
@@ -878,11 +941,11 @@ function render(){
   }
   if(stage===3){
    for(const [a,b,left] of [[0,22.83,true],[-1.75,23.15,true],[-4.1,23.38,true],[-5.55,24.16,true],[-4.15,25.83,true],[-6.35,26.57,true],[1.8,23.3,false],[4.7,24.05,false],[6.35,26.25,false]]){box({faces:items},a-.2,b-.14,.4,.28,0,.04,left?0x73e4a9:0x77b6ff);lights.push([a,.08,b,left?'92,230,160':'110,156,250',.55]);}
-   const drop=clamp((55-escape)*2.3,0,1);
+   const drop=clamp((55*rules().seconds-escape)*2.3,0,1);
    box({faces:items},-7.6,14.55,15.2,.26,3.3-drop*2.15,3.5-drop*2.15,[0x987361,0x58433f,0xb18c70]);
   }
  }
- for(const k of relevant()){const [u,v]=points[k], [label,col]=glowSpecs[k];lights.push([u,.95,v,col,1.55]);tags.push([u,.95,v,label,k]);}
+ for(const k of relevant()){const [u,v]=points[k], [label,col]=k==='shortcut'?[valveCalm()?'青燈 · 低壓旁通閥':'橘燈 · 高壓旁通閥',valveCalm()?'115,255,188':'255,158,91']:glowSpecs[k];lights.push([u,.95,v,col,1.55]);tags.push([u,.95,v,label,k]);}
  const view=[];
  for(const [col,poly] of items){const p=poly.map(camera),out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],A=a[2]>=.13,B=b[2]>=.13;if(A)out.push(a);if(A!==B){const t=(.13-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.13]);}}if(out.length>=3)view.push({col,p:out,sea:!water&&poly.every(a=>a[1]<-.39),d:out.reduce((v,q)=>v+q[2],0)/out.length});}
  view.sort((a,b)=>Number(b.sea)-Number(a.sea)||b.d-a.d);
@@ -910,11 +973,11 @@ function render(){
  g.restore();
  const k=focus();
  const hint=stage===0?(portLights.size===3?'三燈已亮，回到堤岸絞盤下潛':'點亮魚市、茶屋與堤岸的港燈'):stage===1?'從左右任一側門繞過隔牆，找觀景窗逃生圖':stage===2?(route?'繞到觀景艙後方，從中央門進去救人':hasFuse?'沿左側走到觀景艙後方的配電盤':'左側電池補氧，或右側旁通閥耗氧開門'):stage===3?(gateOpen?'穿過閘門，靠近浮標後按 E／互動上岸':cargoStuck?'回綠點扶船員':shock()?'右側通電！稍等或走左側貨艙':'左側貨艙，右側漏電捷徑'):'沿港口到燈塔，選擇航線';
- showHud(water?'氧氣 '+Math.ceil(air)+'%'+(stage===3?' · '+Math.ceil(escape)+' 秒':''):stage===4?'返航 · 燈塔':'港燈 '+portLights.size+'／3',k?((k.startsWith('lamp')||k==='chart'||k==='fuse')?'靠近取得 · ':'E 互動 · ')+glowSpecs[k][0]:clock<until?said:hint+(!assist?' · 按 G 引路':''));
+ showHud(water?'氧氣 '+Math.ceil(air)+'%'+(stage===3?' · '+Math.ceil(escape)+' 秒'+(escortGap()>2.2?' · 船員落後':' · 船員跟隨'):''):stage===4?'返航 · 燈塔':'港燈 '+portLights.size+'／3',k?((k.startsWith('lamp')||k==='chart'||k==='fuse')?'靠近取得 · ':'E 互動 · ')+(k==='shortcut'?'旁通閥 · '+(valveCalm()?'青燈低壓':'橘燈高壓')+' −'+valveCost()+'% 氧氣':glowSpecs[k][0]):clock<until?said:hint+(!assist?' · 按 G 引路':''));
  const scale=Math.min(4,c.clientWidth/105,c.clientHeight/130),X=14+scale*8,Y=83+scale*32;
  g.save();g.translate(X,Y);g.scale(scale,-scale);g.fillStyle='#031828dc';g.fillRect(-8.6,-1,17.2,34);
  g.fillStyle='#73999c';if(water){for(const [a,b,d,e] of wreck.walls)g.fillRect(a,b,Math.max(.32,d-a),Math.max(.32,e-b));if(stage===3){g.fillRect(-3.4,23.85,6.8,3.7);g.fillRect(-7.6,25.55,2.8,.43);g.fillStyle=shock()?'#63bcff':'#42776d';g.fillRect(3.4,24.35,4,1.37)}}else{g.fillRect(-3,0,6,23)}
- if(water||assist)ribbon();for(const id of relevant()){let [a,b]=points[id];g.fillStyle=id==='lock'?'#62c8ff':'#ffd389';g.beginPath();g.arc(a,b,.76,0,7);g.fill()}
+ if(assist)ribbon();for(const id of relevant()){let [a,b]=points[id];g.fillStyle=id==='lock'?'#62c8ff':'#ffd389';g.beginPath();g.arc(a,b,.76,0,7);g.fill()}
  g.translate(x,z);g.rotate(-yaw);g.fillStyle='#8affd3';g.beginPath();g.moveTo(0,1.5);g.lineTo(-.83,-.74);g.lineTo(.83,-.74);g.fill();g.restore();
 }
 let drag=null;c.onpointerdown=e=>{if(!active||act!=="fp")return;drag=[e.pointerId,e.clientX,e.clientY];capturePointer(c,e);};
@@ -1159,7 +1222,7 @@ function draw(W,H){if(act==='room'||act==='gate'){inset(W,H);return}if(act==='fp
  for(let i=0;i<4;i++){const q=u+14+i*(l-19)/4,r=Math.min(l*.085,12),top=v+j*.43;g.fillStyle=i%3?'#061e2a':'#db9b5d';g.beginPath();g.moveTo(q-r,v+j*.76);g.lineTo(q-r,top);g.quadraticCurveTo(q,top-r*1.9,q+r,top);g.lineTo(q+r,v+j*.76);g.fill();if(!(i%3))glow(q,top+j*.15,r*3,'#ffbe7a60')}
  g.strokeStyle='#a1c6a344';g.beginPath();g.moveTo(u,v+j*.28);g.lineTo(u+l,v+j*.28);g.moveTo(u,v+j*.83);g.lineTo(u+l,v+j*.83);g.stroke();
  g.fillStyle='#508786';g.fillRect(u-4,v,l+8,5);bricks(u,v,l,j,a>=3500)}
- memoryStreet(W,H);slipstream(W,H);discoveryPaint(W,H);
+ memoryStreet(W,H);slipstream(W,H);discoveryPaint(W,H);streamPaint(W,H);
  for(let i=0;i<12;i++){const a=110+i*45,u=a-cam,v=H*(.34+.027*Math.sin(i*.6));if(Math.abs(u-wu)<W*.34&&u>0&&u<W){glow(u,v,38,'#88edcc88');g.fillStyle='#cffff0';g.fillRect(u-3,v-1,6,2);}}
  if(splash>0){g.fillStyle='rgba(183,244,239,'+Math.min(.8,splash*.75)+')';for(let i=0;i<31;i++){const r=(1-splash)*Math.max(W,H)*.7;g.beginPath();g.arc(W*.48+Math.cos(i*2.4)*r,H*.45+Math.sin(i*2.4)*r,2+rnd(i)*7,0,7);g.fill();}}
  if(!leg){
@@ -1207,12 +1270,16 @@ function signalPanel(w,h){
  g.restore()
 }
 // Real-time steering. Shared world coordinates/colliders with the original sunken city.
-const flight={vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),last:-9,caption:'',whale:0,wx:0,wy:0,cross:0,hold:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:'',scoreBest:0};
+const flight={vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),skipped:new Set(),last:-9,caption:'',whale:0,wx:0,wy:0,cross:0,hold:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:'',scoreBest:0};
 const discovery={seed:0,eddy:false,pocket:false,returnUsed:false,revealUntil:0,glimpse:false,route:'',surgeUntil:0,impactUntil:0};
 function resetDiscovery(){Object.assign(discovery,{seed:Math.random()*Math.PI*2,eddy:false,pocket:false,returnUsed:false,revealUntil:0,glimpse:false,route:'',surgeUntil:0,impactUntil:0})}
 const pocket={x:1515,y:365};
+function streamZone(){return x>1660&&x<1870&&y>297&&y<383}
+function streamOpen(){return Math.sin(t*1.6+discovery.seed)>-.25}
+function streamPaint(w,h){const a=1660-cam,b=1870-cam;if(!lamp||a>w||b<0||tookCore&&!leg)return;const k=h/500,open=streamOpen()||!!burst;g.save();g.fillStyle=open?'#74f5d81b':'#f7af6d12';g.fillRect(a,297*k,b-a,86*k);g.strokeStyle=open?'#98ffe2a0':'#cfa67880';g.lineWidth=2;for(let j=0;j<9;j++){const u=a+((j*27+t*(leg?-80:80))%210+210)%210,v=(315+Math.sin(j+t)*12+((j%3)*16))*k;g.beginPath();g.moveTo(u-(leg?-1:1)*9,v-5);g.lineTo(u,v);g.lineTo(u-(leg?-1:1)*9,v+5);g.stroke()}g.fillStyle=open?'#baffdf':'#f5c18f';g.font='bold 12px system-ui';g.textAlign='center';g.fillText(leg?(voyage.stream?'熟悉的回流':'回流'):(open?'青潮 · 可借流':'橘潮 · 等待或走上層'),(a+b)/2,291*k);g.restore()}
 function discoveryStep(lastX,dt){
  if(!lamp)return;
+ if(streamZone()&&(streamOpen()||burst)&&(!leg&&!tookCore||leg&&voyage.stream)&&Math.abs(x-lastX)>.05){voyage.streamTime+=dt;if(voyage.streamTime>.32){if(!leg&&!voyage.stream&&(keys.has('shift')||t<seaAssist.manualUntil)){voyage.stream=true;ox=Math.min(100,ox+10);flightAward('cross-stream','借青潮穿城',95);say('記住這股青潮，回程可再借力。',2)}if(leg&&voyage.stream&&!voyage.returnStream){voyage.returnStream=true;timeout=Math.min(limit+10,timeout+4);ox=Math.min(100,ox+12);flightAward('stream-home','借回流撤離',75);say('熟悉的回流 · 補氧並爭取 4 秒。',2)}}}else voyage.streamTime=0;
  if(!leg&&!tookCore&&x>460&&x<860&&!discovery.eddy&&y>253&&keys.has('shift')&&phase(0)<1.85){
   discovery.eddy=true;discovery.route='潮眼捷徑';discovery.surgeUntil=t+1.1;ox=Math.min(100,ox+8);currentBonus++;flightAward('tidal-jet','借潮加速',85);say('青色潮眼 · 借潮加速',1.25);
  }
@@ -1233,11 +1300,11 @@ function discoveryPaint(w,h){
 }
 const seaAssist={contactUntil:-99,clearFor:1,recoverUntil:0,blockedFor:0,bridgeFor:0,manualUntil:0,goal:'',nudge:0};
 function resetSeaAssist(){Object.assign(seaAssist,{contactUntil:-99,clearFor:1,recoverUntil:0,blockedFor:0,bridgeFor:0,manualUntil:0,goal:'',nudge:0})}
-const lightRun={aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false};
+const lightRun={aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false,streak:0};
 function resetFlight(){
  resetSeaAssist();resetDiscovery();
- Object.assign(flight,{vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),last:-9,caption:'',whale:0,cross:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:''});
- Object.assign(lightRun,{lastAim:.32,moved:-99,aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false});
+ Object.assign(flight,{vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),skipped:new Set(),last:-9,caption:'',whale:0,cross:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:''});
+ Object.assign(lightRun,{lastAim:.32,moved:-99,aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false,streak:0});
  try{flight.scoreBest=Number(window.localStorage.getItem('tide-flight-best'))||0}catch{}
 }
 function flightAward(key,label,points){
@@ -1246,7 +1313,7 @@ function flightAward(key,label,points){
  ping(x,y,'#ffe4a9');tone(390+80*Math.min(6,flight.chain),.18)
 }
 function flightDamage(key){
- if(flight.failed.has(key))return;flight.failed.add(key);flight.chain=0;ox=Math.max(0,ox-4);flash=.57;hit++;tone(140,.28);flight.last=t;flight.caption='擦過潮眼 −4%　還能繼續'
+ if(flight.failed.has(key))return;flight.failed.add(key);flight.chain=0;ox=Math.max(0,ox-Math.round(4*rules().damage));flash=.57;hit++;stats.collisions++;tone(140,.28);flight.last=t;flight.caption='擦過潮眼 −'+Math.round(4*rules().damage)+'%　還能繼續'
 }
 function routeNow(){
  if(leg)return stuck?[snagX,snagY,'安全繩']:[tea,153,'茶屋後門'];
@@ -1283,7 +1350,7 @@ function drive(dt){
  // A true story gate still rewards early F; after a short wait the helper uses the same ability, never teleports through it.
  const bridgeAhead=leg?x>=2484&&x<2534:x<=2416&&x>2366;
  if(handsOff&&lamp&&!burst&&bridgeAhead){seaAssist.bridgeFor+=dt;if(seaAssist.bridgeFor>2.2){boost();seaAssist.bridgeFor=0;say('潮燈照亮斷橋 · 下次可提前按 F。',2)}}else seaAssist.bridgeFor=0;
- const tow=(passWake()&&!tookCore?1.24:1)*(t<discovery.surgeUntil?1.38:1);
+ const tow=(passWake()&&!tookCore?1.24:1)*(t<discovery.surgeUntil?1.38:1)*(streamZone()&&(streamOpen()||burst)&&(!leg||voyage.stream)?1.25:1);
  let tx=dx?dx*speed*(boostTime>0?1.14:1)*tow:sail*(turbo?2.2:1)*tow;
  if(flight.kick&&!dx)tx=face*speed;
  if(recoveryX!==null&&!turbo)tx=recoveryX;
@@ -1299,7 +1366,7 @@ function drive(dt){
  if(blocked){
   seaAssist.blockedFor+=dt;
   if(t>=seaAssist.contactUntil&&seaAssist.clearFor>.35&&Math.abs(x-bridge)>47){
-   seaAssist.contactUntil=t+2.2;ox=Math.max(1,ox-3);hit++;flight.chain=0;flight.kick=0;flash=.48;discovery.impactUntil=t+.16;flight.caption='擦撞 −3% · 調整深度';flight.last=t;ping(x,y,'#ffc3a0');tone(140,.18);
+   seaAssist.contactUntil=t+2.2;ox=Math.max(1,ox-Math.round(3*rules().damage));hit++;stats.collisions++;flight.chain=0;flight.kick=0;flash=.48;discovery.impactUntil=t+.16;flight.caption='擦撞 −'+Math.round(3*rules().damage)+'% · 調整深度';flight.last=t;ping(x,y,'#ffc3a0');tone(140,.18);
   }
   seaAssist.clearFor=0;
   if(handsOff&&seaAssist.blockedFor>.28){seaAssist.recoverUntil=t+1.9;seaAssist.nudge=y>250?-1:1;}
@@ -1311,8 +1378,9 @@ function drive(dt){
  !lamp?'↑ ↓ 調深度 · 穿過發光的潮燈':leg?'金色航標 · 回到茶屋':x<840?'上層鯨尾流 / 下層青光急流':'金色航標 · 自由探索';
  flightGuide=goal;
  for(const gate of pulseGates()){
-  if((lastX-gate.a)*(x-gate.a)>0||Math.abs(x-lastX)<.01||flight.passes.has(gate.id)||flight.failed.has(gate.id))continue;
+  if((lastX-gate.a)*(x-gate.a)>0||Math.abs(x-lastX)<.01||flight.passes.has(gate.id)||flight.failed.has(gate.id)||flight.skipped.has(gate.id))continue;
   if(Math.abs(y-gate.b)<39){flightAward(gate.id,'穿過潮眼',80);ox=Math.min(100,ox+5);shortcut=true}
+  else if(Math.abs(y-gate.b)>92){flight.skipped.add(gate.id)}
   else if(burst){flightAward(gate.id,'穿越幻潮',45)}
   else flightDamage(gate.id)
  }
@@ -1340,12 +1408,12 @@ function wakePaint(w,h){
   for(let i=0;i<6;i++){const u=a+((t*82+i*85)%(Math.max(1,b-a)));dot(u-cam,whaleDepth(u)*k,2,'#fff9c9')}
  }
  for(const q of pulseGates()){
-  const a=q.a-cam,v=q.b*k;if(a<-30||a>w+30)continue;const spent=flight.passes.has(q.id)||flight.failed.has(q.id);
+  const a=q.a-cam,v=q.b*k;if(a<-30||a>w+30)continue;const spent=flight.passes.has(q.id)||flight.failed.has(q.id)||flight.skipped.has(q.id);
   g.globalAlpha=spent?.26:1;const col=leg?'#ffd090':'#80ffe1';
   g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.ellipse(a,v,11,36*k,.04,0,7);g.stroke();
   for(const sign of [-1,1]){
    g.strokeStyle=burst?'#baefd74a':'#f7837eb0';g.lineWidth=2;g.beginPath();
-   for(let i=0;i<32;i++){const yy=v+sign*(40*k+i*7);const xx=a+Math.sin(i*.66+t*4)*4;if(!i)g.moveTo(xx,yy);else g.lineTo(xx,yy)}g.stroke()
+   for(let i=0;i<10;i++){const yy=v+sign*((40+i*5.7)*k);const xx=a+Math.sin(i*.66+t*4)*4;if(!i)g.moveTo(xx,yy);else g.lineTo(xx,yy)}g.stroke()
   }
   g.globalAlpha=1
  }
@@ -1360,10 +1428,10 @@ function steerTower(dt){
  const up=keys.has('w')||keys.has('arrowup')||keys.has('arrowleft'),down=keys.has('s')||keys.has('arrowdown')||keys.has('arrowright');
  lightRun.clock+=dt;
  if(down||up){lightRun.engaged=true;lightRun.aim=clamp(lightRun.aim+(+down-+up)*dt*.40,.18,.83)}
- if(Math.abs(lightRun.aim-(lightRun.lastAim??.32))>.008){lightRun.lastAim=lightRun.aim;lightRun.moved=lightRun.clock}const aim=towerTarget(),ok=lightRun.engaged&&helm===2&&lightRun.clock-(lightRun.moved??-99)<1.8&&Math.abs(lightRun.aim-aim)<.048;
- lightRun.correct=ok;if(ok)lightRun.progress=Math.min(1,lightRun.progress+dt*.28);
+ if(Math.abs(lightRun.aim-(lightRun.lastAim??.32))>.008){lightRun.lastAim=lightRun.aim;lightRun.moved=lightRun.clock}const aim=towerTarget(),ok=lightRun.engaged&&helm===2&&lightRun.clock-(lightRun.moved??-99)<1.8&&Math.abs(lightRun.aim-aim)<rules().aim;
+ lightRun.correct=ok;if(ok){lightRun.streak+=dt;lightRun.progress=Math.min(1,lightRun.progress+dt*(lightRun.streak>1.25?.35:.28));if(lightRun.streak>1.25)flightAward('steady-beam','穩定引航',70)}else lightRun.streak=0;
  if(lightRun.progress>=1&&!lightRun.done){lightRun.done=true;flightAward('tower','領航完成',130);interact();return}
- showHud('引航 '+Math.round(lightRun.progress*100)+'%',helm!==2?'F 換航線 · 魚市已沉沒，尋找新港口':'上下鍵或拖動燈光，照住移動的船');
+ showHud('引航 '+Math.round(lightRun.progress*100)+'%',helm!==2?'F 換航線 · 魚市已沉沒，尋找新港口':(lightRun.streak>1.25?'穩定鎖定 · 保持光束可加快引航':'上下鍵或拖動燈光，照住移動的船'));
 }
 function drawLock(w,h){
  const bx=w*(.84-.28*lightRun.progress),v=towerTarget()*h;
@@ -1374,7 +1442,8 @@ function drawLock(w,h){
 }
 
 function boost(){if(!active||act!=='sea')return;if(!lamp){say('先拾起前方的潮燈。');return}if(burst){burst=cool=0;if(!clearAt(x,y)){burst=.15;return}return}ping(x,y,'#ffe5aa');burst=5;cool=5;boostTime=2.2;lampAt=t;tone(392,.45)}
-function step(dt,W){
+function step(dt,W){const before=ox,wasSea=active&&act==='sea';stepCore(dt,W);if(wasSea&&ox<before)stats.loss+=before-ox;}
+function stepCore(dt,W){
  if(!active)return;run+=dt;
  if(act==='sea'&&leg&&bellStage<3){
   $('fork').hidden=$('path').hidden=true;$('pilot').hidden=false;
@@ -1386,7 +1455,7 @@ function step(dt,W){
  $('pilot').toggleAttribute('data-on',auto);
  $('pilot').hidden=act!=='sea';
  if(act==='gate'){showHud('水閘 · 退潮','石階露出，通往水下的另一座燈港。');if(t-entered>2)dive(true);return}
- if(act==='room'){if(burst){flight.hold+=dt;if(flight.hold>.65){interact();return}}showHud('茶屋 · 舊時光',burst?'舊窗亮起 · 線索顯影中':'F 照亮已熄滅的燈');return}
+ if(act==='room'){const left=keys.has('a')||keys.has('arrowleft'),right=keys.has('d')||keys.has('arrowright');if(burst&&(left||right)&&!voyage.teaHeld)teaSelect(voyage.teaChoice+(right?1:-1));voyage.teaHeld=left||right;showHud('茶屋 · 舊時光',burst?(voyage.teaMistakes?'觀察亮著的舊窗，再選一次':'選擇仍有燈光的港口 · ← → ＋ E，或直接點窗'): 'F 潮燈 · 看見過去的窗戶');return}
  if(act==='sea'){surge=Math.max(0,surge-dt);seaTime+=dt;boostTime=Math.max(0,boostTime-dt);if(t-entered>1.9&&!whalePath){whalePath=true;routeKey='';tone(540)}}
  if(act==='fp'){fp.frame(dt);return}splash=Math.max(0,splash-dt);cool=Math.max(0,cool-dt);burst=Math.max(0,burst-dt);inv=Math.max(0,inv-dt);flash=Math.max(0,flash-dt*3);
  const right=keys.has('d')||keys.has('arrowright'),left=keys.has('a')||keys.has('arrowleft'),up=keys.has('w')||keys.has('arrowup'),down=keys.has('s')||keys.has('arrowdown');
@@ -1397,14 +1466,14 @@ function step(dt,W){
  let dir=Number(right)-Number(left);const flow=tookCore?-1:1;
  const lastX=drive(dt);discoveryStep(lastX,dt);gather();if(act!=='sea')return;
  checkWake(lastX);$('touch').toggleAttribute?.('data-sea',true);
- for(let i=0;i<gates.length;i++){let d=x-gates[i];if(Math.abs(d)<34&&y>225&&inv===0){if(phase(i)>=1.85&&!burst){hit++;inv=1.5;flash=.55;ox=Math.max(0,ox-4);flight.vx*=.55;ping(x,y,'#ffc3a0');tone(130,.25)}else if(Math.abs(d)<12)shortcut=true}}
+ for(let i=0;i<gates.length;i++){let d=x-gates[i];if(Math.abs(d)<34&&y>225&&inv===0){if(phase(i)>=1.85&&!burst){hit++;inv=1.5;flash=.55;ox=Math.max(0,ox-Math.round(4*rules().damage));stats.collisions++;flight.vx*=.55;ping(x,y,'#ffc3a0');tone(130,.25)}else if(Math.abs(d)<12)shortcut=true}}
  if(!leg){
-  ox=Math.max(0,ox-dt*(tookCore?.44:.7));
+  ox=Math.max(0,ox-dt*(tookCore?.44:.7)*rules().drain);
   if(airVents.some(a=>Math.hypot(a.x-x,a.y-y)<47))ox=Math.min(100,ox+dt*42);
   for(const a of critters){
    if(hunt()&&Math.hypot(x-a.x,y-a.y)<355){const d=Math.max(1,Math.hypot(x-a.x,y-a.y));a.x+=(x-a.x)/d*92*dt;a.y+=(y-a.y)/d*92*dt}
    else{a.x+=(a.home+Math.sin(t*.9+a.home)*51-a.x)*dt*.7;a.y+=Math.sin(t*1.6+a.home)*21*dt}
-   if(Math.hypot(x-a.x,y-a.y)<22&&!inv){ox=Math.max(0,ox-7);inv=1.8;flash=.65;say('撞上深海生物！氧氣 −7%。',2);tone(130,.3)}
+   if(Math.hypot(x-a.x,y-a.y)<22&&!inv){ox=Math.max(0,ox-Math.round(7*rules().damage));stats.collisions++;inv=1.8;flash=.65;say('撞上深海生物！氧氣 −'+Math.round(7*rules().damage)+'%。',2);tone(130,.3)}
   }
   if(ox<=0){diveFailures++;panel('氧氣耗盡','從最近的安全點繼續，港燈與已取得的線索都會保留。','重試深潛',()=>dive(false));return}
  }
@@ -1412,11 +1481,11 @@ function step(dt,W){
   if(!which&&x<4360&&x>3770&&y>=283)which='貨艙';
   if(!freed&&!stuck&&x<snagX+24&&x>snagX-39&&y>289){stuck=true;which='貨艙';escortX=snagX;escortY=snagY;say('船員的安全繩卡住了！靠近綠標就能扶他。',4);tone(200)}
   if(!which&&x<wireX&&x>3770&&y<229)which='漏電捷徑';
-  if(liveWire()&&inWire()&&inv===0){ox=Math.max(0,ox-8);inv=1.8;flash=.65;say('漏電！氧氣 −8%，等藍光熄滅再游。',2);tone(130,.3)}
+  if(liveWire()&&inWire()&&inv===0){ox=Math.max(0,ox-Math.round(8*rules().damage));stats.collisions++;inv=1.8;flash=.65;say('漏電！氧氣 −'+Math.round(8*rules().damage)+'%，等藍光熄滅再游。',2);tone(130,.3)}
   if(!stuck){const f=1-Math.exp(-5.8*dt);escortX+=(x+(dir||-1)*-22-escortX)*f;escortY+=(y+8-escortY)*f;}
  }
  cam=clamp(x-W*.43,0,Math.max(0,wreckEnd+100-W));
- if(leg){ox=Math.max(0,ox-dt*.45);if(!returnSave&&x<2380&&!stuck){returnSave=[x,y];say('你和船員已越過斷橋。下次可從這裡繼續。',2)}
+ if(leg){if(!immersive&&x<3500&&!stuck&&endChapter('ship'))return;ox=Math.max(0,ox-dt*.45*rules().drain);if(!returnSave&&x<2380&&!stuck){returnSave=[x,y];say('你和船員已越過斷橋。下次可從這裡繼續。',2)}
  breakingWave(dt);timeout-=dt;if(timeout<=0||ox<=0){retries++;panel(ox<=0?'氧氣耗盡':'潮水追上來了',returnSave?'從橋後的安全點繼續，船員、燈芯和刻印都會保留。':'從觀景艙旁重試，船員已獲救，不用重新找燈芯。','重試撤離',()=>{[x,y]=returnSave||(immersive?[3500,185]:[crewX,crewY]);escortX=x;escortY=y;stuck=false;freed=!!returnSave;ox=100;armReturn(false);resume()});return}}
  const m=marks.findIndex((a,i)=>!found.has(i)&&near(a.x,a.y));
  const next=marks.find(a=>!found.has(marks.indexOf(a)));
@@ -1428,23 +1497,23 @@ function step(dt,W){
  $('boost').textContent=act==='helm'?'換航線':burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F';
 }
 function loop(ms){const dt=Math.min(.04,(ms-last)/1000);last=ms;if(active||act==='port')t+=dt;let W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H)));if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);step(dt,W);scoreMusic();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();fade(W,H);requestAnimationFrame(loop)}
-function showHud(a,b){$('use').hidden=act==='helm'||act==='room'||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive);if(act==='sea'&&guide&&(guide.startsWith('E ')||guide.startsWith('F '))){noteUntil=0;b=guide}else if(act==='sea'&&guide)b=guide;
+function showHud(a,b){$('use').hidden=act==='helm'||(act==='room'&&!burst)||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive);if(act==='sea'&&guide&&(guide.startsWith('E ')||guide.startsWith('F '))){noteUntil=0;b=guide}else if(act==='sea'&&guide)b=guide;
  if(act==='sea'&&!leg&&guide.startsWith('E ')&&lamp&&x<1550&&!echo)b+='　·　Q 呼喚鯨魚';
- if(act==='sea'&&guide.startsWith('E ')&&x>1000&&x<1250&&!leg)b+='　·　F 開暗道';$('boost').textContent=act==='fp'?'回正':act==='helm'?'換航線':'潮燈';$('touch').toggleAttribute('data-fp',act==='fp');$('touch').toggleAttribute?.('data-sea',act==='sea');$('touch').toggleAttribute?.('data-dive',act==='sea'&&!leg);$('hud').textContent=a;$('hint').toggleAttribute('data-ready',/^(E |F |按 E)/.test(b));const line=t<noteUntil?message:b;if($('hint').textContent!==line)$('hint').textContent=line}
-function resume(){$('header').hidden=$('hud').hidden=false;$('sound').hidden=false;$('music').hidden=false;$('pause').hidden=false;$('mode').hidden=true;keys.clear();active=true;$('cover').hidden=true;$('hint').hidden=false;$('touch').hidden=false}
-function panel(title,story,btn,fn){clearControls();$('header').hidden=true;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';$('fork').hidden=$('sound').hidden=$('path').hidden=true;$('pilot').hidden=true;$('music').hidden=true;$('pause').hidden=true;$('mode').hidden=btn!=='再玩一次';active=false;keys.clear();$('touch').hidden=true;$('hint').hidden=true;$('cover').hidden=false;$('title').textContent=title;$('story').textContent=story;$('start').textContent=btn;menu=fn}
+ if(act==='sea'&&guide.startsWith('E ')&&x>1000&&x<1250&&!leg)b+='　·　F 開暗道';$('boost').textContent=act==='fp'?'回正':act==='helm'?'換航線':'潮燈';$('touch').toggleAttribute('data-fp',act==='fp');$('touch').toggleAttribute?.('data-sea',act==='sea');$('touch').toggleAttribute?.('data-dive',act==='sea'&&!leg);$('hud').textContent=(difficulty==='normal'?'':rules().name+' · ')+a;$('hint').toggleAttribute('data-ready',/^(E |F |按 E)/.test(b));const line=t<noteUntil?message:b;if($('hint').textContent!==line)$('hint').textContent=line}
+function resume(){$('header').hidden=$('hud').hidden=false;$('sound').hidden=false;$('music').hidden=false;$('pause').hidden=false;$('mode').hidden=true;keys.clear();active=true;$('cover').hidden=true;$('replay-menu').hidden=true;$('homeback').hidden=true;$('hint').hidden=false;$('touch').hidden=false}
+function panel(title,story,btn,fn){$('replay-menu').hidden=true;$('replay-results').textContent='';$('homeback').hidden=btn==='開始領航';$('log').hidden=!!challengeChapter;clearControls();$('header').hidden=true;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';$('fork').hidden=$('sound').hidden=$('path').hidden=true;$('pilot').hidden=true;$('music').hidden=true;$('pause').hidden=true;$('mode').hidden=true;active=false;keys.clear();$('touch').hidden=true;$('hint').hidden=true;$('cover').hidden=false;$('title').textContent=title;$('story').textContent=story;$('start').textContent=btn;menu=fn}
 function preferredReset(){bellStage=3;limit=36;forkSince=bellStart=-99;lane='';slingshot=wrong=0;scanAt=-99;paused=false}
-function reset(){
- auto=true;$('pilot').textContent='順流輔助 ✓';resetFlight();preferredReset();breaker=0;surfed=false;rideAt=-99;trail=[];sweep=echo=clearPass=false;currentBonus=steps=surge=seaTime=0;callAt=-99;rings=[];$('medals').innerHTML='';$('cover').toggleAttribute('data-home',false);whalePath=secret=false;boostTime=manualUntil=rest=0;routeKey=guide='';leg=cool=burst=flash=inv=0;act='port';letter=false;earned=false;tookCore=rescued=stuck=freed=batteryTaken=wreckOpen=false;which=entryRoute='';ox=100;returnSave=surveySave=null;portZ=heading=run=retries=hit=diveFailures=noteUntil=0;portLights.clear();found.clear();lamp=0;shortcut=false;firstPerson(0);tone(220)}
+function reset(keepChapter=false){
+ if(keepChapter!==true)challengeChapter='';resetVoyage();replayResult=false;stats={loss:0,collisions:0,fpHits:0};$('replay-results').textContent='';$('replay-menu').hidden=true;$('homeback').hidden=true;auto=true;$('pilot').textContent='順流輔助 ✓';resetFlight();preferredReset();breaker=0;surfed=false;rideAt=-99;trail=[];sweep=echo=clearPass=false;currentBonus=steps=surge=seaTime=0;callAt=-99;rings=[];$('medals').innerHTML='';$('cover').toggleAttribute('data-home',false);whalePath=secret=false;boostTime=manualUntil=rest=0;routeKey=guide='';leg=cool=burst=flash=inv=0;act='port';letter=false;earned=false;tookCore=rescued=stuck=freed=batteryTaken=wreckOpen=false;which=entryRoute='';ox=100;returnSave=surveySave=null;portZ=heading=run=retries=hit=diveFailures=noteUntil=0;portLights.clear();found.clear();lamp=0;shortcut=false;firstPerson(0);tone(220)}
 function armReturn(bells){resetSeaAssist();flight.vx=flight.vy=0;flight.goalKey='';flight.drag=null;flight.axisX=flight.axisY=0;
  breaker=0;rideAt=-99;surfed=!!returnSave;boostTime=0;steps=0;routeKey='';leg=1;cool=burst=0;inv=.65;
- returnWave=-1;bellStart=t;bellStage=bells?1:3;limit=bells?55:75;timeout=limit;rest=t+(bells?1.25:.6);
+ returnWave=-1;bellStart=t;bellStage=bells?1:3;limit=(bells?55:75)*rules().seconds;timeout=limit;rest=t+(bells?1.25:.6);
  if(bells){returnSave=null;tone(262,.52)}
- say(bells?'逆潮來了，準備撤離。':'安全點 · 75 秒。回到茶屋後門。',1.3)
+ say(bells?'逆潮來了，準備撤離。':'安全點 · '+Math.round(limit)+' 秒。回到茶屋後門。',1.3)
 }
 function interact(){
  if(!active||leg&&act==='sea'&&bellStage<3)return;if(act==='fp'){fp.interact();return}
- if(act==='room'){if(!burst)return;found.add(1);secret=true;act='sea';surveySave=[x,y];burst=cool=0;rest=t+1.4;say('茶屋刻印：回程從後門離開。',1.4);tone(550);return}
+ if(act==='room'){if(!burst)return;if(voyage.teaChoice!==voyage.teaTarget){voyage.teaMistakes++;tone(180,.18);return}if(voyage.teaMistakes===0)flightAward('tea-memory','讀懂舊窗',65);found.add(1);secret=true;act='sea';surveySave=[x,y];burst=cool=0;rest=t+1.4;say('茶屋刻印：堤岸 C 仍亮著，回程從後門離開。',2.2);tone(550);return}
  if(act==='port'){
   const i=portStops.findIndex((p,i)=>!portLights.has(i)&&Math.abs(p.z-portZ)<2);
   if(i>=0){portLights.add(i);if(i===0){letter=true;say('信上寫：「第三聲鐘前，不要點亮燈塔。」署名是你。',4)}else say(portStops[i].name+'的港燈已亮。'+(portLights.size===3?'再按 E，啟動堤岸絞盤。':''),2.5);tone(330+i*95);return}
@@ -1457,20 +1526,20 @@ function interact(){
  if(leg)return;
  if(!lamp&&near(410,252,63)){lamp=1;forkSince=Math.max(t,entered+1.9);lane='';rest=t+.75;surveySave=[410,252];tone(392);say('跟鯨尾流補氧，或向下衝刺穿過潮眼！');return}
  const i=marks.findIndex((a,i)=>!found.has(i)&&near(a.x,a.y,56));
- if(i===1){clearControls();flight.hold=0;act='room';burst=cool=noteUntil=0;keys.clear();tone(295);return}
- if(i>=0){found.add(i);rest=t+1.25;surveySave=[x,y];tone(350+i*95,.5);say(['魚市刻印：舊魚市已沉沒，不是入口。','茶屋刻印：回程可從茶屋後門上浮。','堤岸刻印：返航船隻從 C 航線進港。'][i],4);return}
- if(!tookCore&&near(core,260,58)&&found.size===3){tookCore=true;surveySave=[core,260];if(immersive){firstPerson(1);return}say('拿到燈芯！沉船有人求救，先打開觀景艙的門。',4);tone(523);return}
+ if(i===1){clearControls();flight.hold=0;voyage.teaChoice=0;voyage.teaTarget=2;voyage.teaMistakes=0;voyage.teaHeld=false;act='room';burst=cool=noteUntil=0;keys.clear();tone(295);return}
+ if(i>=0){found.add(i);rest=t+.15;surveySave=[x,y];tone(350+i*95,.5);say(['魚市刻印：舊魚市已沉沒，不是入口。','茶屋刻印：回程可從茶屋後門上浮。','堤岸刻印：返航船隻從 C 航線進港。'][i],4);return}
+ if(!tookCore&&near(core,260,58)&&found.size===3){tookCore=true;surveySave=[core,260];if(endChapter('sea'))return;if(immersive){firstPerson(1);return}say('拿到燈芯！沉船有人求救，先打開觀景艙的門。',4);tone(523);return}
  if(tookCore&&!wreckOpen){
   if(!batteryTaken&&near(battery.x,battery.y,60)){batteryTaken=true;surveySave=[x,y];ox=Math.min(100,ox+35);say('找到備用電池，氧氣 +35%。到右上方的配電盤裝上。',4);tone(460);return}
   if(near(power.x,power.y,54)){if(!batteryTaken){say('配電盤沒有電。去找備用電池，或改走下方旁通閥。');return}wreckOpen=true;entryRoute='配電盤';ox=100;say('觀景艙已通電，氧氣補滿。快去救人！',3);tone(523);return}
-  if(near(bypass.x,bypass.y,52)){wreckOpen=true;entryRoute='旁通閥';ox=Math.max(30,ox-12);flash=1;say('旁通閥打開了，氧氣受損。往右上去找船員。',3);tone(240);return}
+  if(near(bypass.x,bypass.y,52)){wreckOpen=true;entryRoute='旁通閥';ox=Math.max(30,ox-Math.round(12*rules().damage));flash=1;say('旁通閥打開了，氧氣受損。往右上去找船員。',3);tone(240);return}
  }
  if(tookCore&&wreckOpen&&near(crewX,crewY,62)){rescued=true;escortX=x;escortY=y;ox=Math.max(ox,82);armReturn(true);return}
 }
-function alt(){if(!active||leg&&act==='sea'&&bellStage<3)return;if(act==='room'){burst=burst?0:4;tone(420);return}if(act==='fp'){fp.center();return}if(act==='helm'&&active){helm=(helm+1)%3;noteUntil=0;tone(390)}else boost()}
+function alt(){if(!active||leg&&act==='sea'&&bellStage<3)return;if(act==='room'){burst=burst?0:4;voyage.teaSeen=!!burst;tone(420);return}if(act==='fp'){fp.center();return}if(act==='helm'&&active){helm=(helm+1)%3;noteUntil=0;tone(390)}else boost()}
 const fpDown=c.onpointerdown,fpMove=c.onpointermove,fpUp=c.onpointerup;
 c.onpointerdown=e=>{
- if(!active)return;if(!(act==='sea'||act==='helm')){fpDown?.(e);return}
+ if(!active)return;if(act==='room'){const q=teaGeometry(c.clientWidth,c.clientHeight),rect=c.getBoundingClientRect(),a=e.clientX-rect.left,b=e.clientY-rect.top;for(let i=0;i<3;i++){if(Math.abs(a-(q.mid+(i-1)*q.spacing))<q.radius+9&&Math.abs(b-q.cy)<q.radius+14){teaSelect(i,true);break}}return}if(!(act==='sea'||act==='helm')){fpDown?.(e);return}
  if(flight.drag)return;capturePointer(c,e);flight.drag={id:e.pointerId,a:e.clientX,b:e.clientY};
  if(act==='helm'){lightRun.aim=clamp(e.clientY/c.clientHeight,.18,.83);lightRun.engaged=true}
 };
@@ -1491,6 +1560,9 @@ for(const b of document.querySelectorAll('[data-k]')){
  if(!window.PointerEvent){b.addEventListener('touchstart',e=>{e.preventDefault();keys.add(b.dataset.k)},{passive:false});b.addEventListener('touchend',release);b.addEventListener('touchcancel',release)}
 }
 
+for(const [id,cfg] of Object.entries(chapters)){const b=document.createElement('button');b.dataset.chapter=id;b.textContent=cfg.name;const small=document.createElement('span');b.appendChild(small);b.onclick=()=>startChapter(id);$('chapter-buttons').appendChild(b)}
+for(const b of document.querySelectorAll('[data-difficulty]'))b.onclick=()=>{difficulty=b.dataset.difficulty;renderReplay()};
+$('homeback').onclick=homeMenu;renderReplay();
 $('boost').onclick=alt;$('use').onclick=interact;$('scan').onclick=scan;
 // Touchend fallback runs the same handlers directly; prevent the delayed synthetic click.
 for(const b of document.querySelectorAll('button:not([data-k])')){
