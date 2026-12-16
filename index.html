@@ -1,19 +1,593 @@
-<!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港｜最後的求救訊號</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07131e;color:#f6eddc;font:16px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none}button{font:inherit;font-weight:700;color:#fff4de;background:#16303a;border:1px solid #7caeac;border-radius:8px;padding:10px 15px;touch-action:none;cursor:pointer}button:focus-visible{outline:3px solid #ffd39a}#hud{position:absolute;inset:0;pointer-events:none;padding:clamp(14px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-start}small{letter-spacing:.15em;color:#bbd8d9}h1{margin:4px 0;font:700 clamp(22px,5vw,41px) Georgia,serif;letter-spacing:.08em}aside{background:#071923df;border:1px solid #86c3bb76;border-radius:10px;padding:9px 12px;min-width:92px;text-align:right;font-variant-numeric:tabular-nums}#radio{position:absolute;left:50%;bottom:27px;transform:translateX(-50%);width:min(580px,94vw);text-align:center;background:#0b1b26e8;padding:10px;border:1px solid #556972;border-radius:10px;font-size:.9rem;pointer-events:none}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff7db95;pointer-events:none}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#06131def,#09253337);padding:18px}#overlay[hidden],#touch[hidden]{display:none}article{width:min(490px,95vw);padding:clamp(22px,5vw,45px);border:1px solid #8eb4b075;background:#081b25e8;border-radius:15px;box-shadow:0 24px 110px #0009}article h2{font:700 clamp(29px,7vw,54px) Georgia,serif;line-height:1.12;margin:.28em 0}article p{line-height:1.7}#go{background:#ffd39a;color:#1a251f;border:0}#touch{display:none;position:absolute;inset:auto 12px 85px;justify-content:space-between;align-items:end;pointer-events:none}#touch div{display:grid;grid-template-columns:repeat(3,43px);gap:4px}#touch button{pointer-events:auto;padding:8px 5px;min-height:42px;background:#102934e8}#touch [data-k=w]{grid-column:2}#touch [data-k=a]{grid-column:1}#touch [data-k=s]{grid-column:2}#touch [data-k=d]{grid-column:3}#touch #use{padding:12px 16px;background:#754d34}#map{position:absolute;right:16px;top:100px;padding:10px;background:#081d28f5;border:1px solid #76aba8;border-radius:9px;line-height:1.5;max-width:55vw;font-size:14px;pointer-events:none}#map[hidden]{display:none}@media(pointer:coarse){#touch:not([hidden]){display:flex}#radio{bottom:17px;min-height:48px}#hud small{font-size:.66rem}}
-article{background:linear-gradient(145deg,#122a37f5,#081722f5);border-color:#83c5bf80;box-shadow:0 28px 90px #000b,inset 0 1px #c4fff725}article small{color:#87e3d6}article #help{color:#b6ced3;font-size:.9rem}#go{background:linear-gradient(120deg,#ffe7b6,#f4ae66);box-shadow:0 5px 24px #ffae5945}#goal{display:inline-block;border-left:2px solid #78e1d1;padding:3px 8px;background:#071923be}#radio:empty{display:none}#hud{padding-top:max(14px,env(safe-area-inset-top))}#map{border-radius:12px}#touch{bottom:calc(85px + env(safe-area-inset-bottom))}#radio{bottom:calc(17px + env(safe-area-inset-bottom))}
-</style></head>
-<body><canvas id="view" aria-label="第一人稱 3D 遊戲"></canvas><div id="hud"><div><small>THE TIDEKEEPER / SEARCH &amp; RESCUE</small><h1>潮汐燈港</h1><span id="goal"></span></div><aside id="status">待命</aside></div><div id="map" hidden></div><div id="cross">·</div><div id="radio"></div>
-<div id="touch" hidden><div><button data-k="w" aria-label="前進">▲</button><button data-k="a" aria-label="左移">◀</button><button data-k="s" aria-label="後退">▼</button><button data-k="d" aria-label="右移">▶</button></div><button id="use">互動</button></div>
-<div id="overlay"><article><small id="chapter">潮汐燈港 · 3D 沉船救援</small><h2 id="title">最後的<br>求救訊號</h2><p id="story">「我在觀景艙……水已經淹到窗戶了。」<br>一艘引航船沉在燈塔外。找到受困船員，把他帶回來。</p><p id="help">電腦：WASD 移動、方向鍵轉向、E 互動<br>手機：按住方向按鈕移動，拖曳畫面轉向</p><button id="go">接聽無線電</button></article></div>
-<script>
+*{box-sizing:border-box}body{margin:0;background:#071b29;color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
+#hud{color:#ffe0ab;align-self:start;font-variant-numeric:tabular-nums}header{top:clamp(12px,3vh,25px);z-index:1}header strong{font-size:clamp(17px,3vw,25px)}article{border:1px solid #a4dbca66;border-radius:20px;background:linear-gradient(145deg,#102e3be8,#081e2ae8);padding:clamp(19px,4vw,36px);box-shadow:0 15px 60px #0008}h1{font-size:clamp(34px,7vw,66px);line-height:1.1;color:#fff2d0}#start{background:#ffe0a6}#hint{width:min(670px,94vw);max-width:none;pointer-events:none;min-height:44px}#note{color:#b8d8cf;font-size:.88rem}#touch{bottom:96px;gap:7px}#touch button{padding:9px;min-height:44px;min-width:36px;background:#183e48;color:#eafff3;border:1px solid #6cb8ae}#touch #boost{background:#7ed1b4;color:#112f39}canvas{touch-action:none}button:focus-visible{outline:2px solid #ffeab6}body{overflow:hidden}.cover{z-index:2}
+#touch #turbo{display:none}#touch[data-sea] #turbo{display:block;position:absolute;right:0;bottom:51px;background:#ffc67d;color:#132735} 
+#touch #scan{display:none}#touch[data-dive] #scan{display:block;position:absolute;left:0;bottom:51px}#hint{line-height:1.4}#note{margin:10px 0 16px}header small{letter-spacing:.12em}.control{color:#a9ded1;font-size:.74rem}
+body{user-select:none;-webkit-user-select:none}#mode{background:#234751;color:#c2f8e4;font-size:14px}#pause{position:fixed;right:12px;top:74px;padding:7px 12px;background:#092432b8;color:#fff;border:1px solid #ffffff44}#hud{font-size:clamp(12px,1.6vw,17px)}@media(max-height:500px){.cover{padding:10px;overflow:auto}article{padding:12px}p{margin:6px 0;line-height:1.3}#touch{bottom:58px}#hint{bottom:4px;font-size:12px}header{top:4px}#pause{top:46px}}@media(max-width:500px){#touch{left:2%;right:2%}#touch button{padding:5px}#hint{font-size:14px}#hud{max-width:57%}}
+@media(max-height:510px){#pilot{top:48px!important;right:185px!important}#music{top:48px!important;right:99px!important}}
+@media(pointer:coarse){#touch button{font-size:13px}#touch{user-select:none}#touch #scan{bottom:55px}}
+
+:root{--gold:#ffe3a4;--mint:#8bedd4;--ink:#071d2b;--fine:1px solid #bdebe335}
+body,button{font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+canvas{height:100vh;height:100dvh}button{border-radius:24px;transition:background .18s,transform .15s}button:active{transform:scale(.96)}
+.cover{place-items:center start;padding:5vh 8vw;overflow-y:auto;background:linear-gradient(90deg,#001322db,transparent 76%)}article{width:min(495px,88vw);max-width:none;padding:0;background:none;box-shadow:none;border:0}
+#chapter,.control,header small{font:600 11px/1.6 system-ui;letter-spacing:.26em;color:#95d9cf}
+#chapter:before{content:"";display:inline-block;vertical-align:middle;width:36px;height:1px;background:var(--mint);margin-right:14px}
+#title{font-family:"Noto Serif CJK TC","Songti TC","PMingLiU",serif;letter-spacing:.05em;font-size:clamp(44px,min(7.3vw,12vh),102px);margin:20px 0 22px;text-shadow:0 8px 35px #001525}
+#story{color:#e9f4f4;max-width:23em;text-wrap:pretty;letter-spacing:.045em;font-size:clamp(15px,1.32vw,18px);line-height:1.85}
+#note{letter-spacing:.025em;font-size:13px;color:#adced4;line-height:1.8;margin:22px 0 24px}
+#start,#mode{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 21px;margin:4px 6px 4px 0}
+#start{background:linear-gradient(110deg,#fff1bd,#ffca7f);color:#182b3a;box-shadow:0 3px 36px #ffb75624}
+#start:after{content:" →";margin-left:18px;font:20px system-ui}
+#mode,#pause,#music,#pilot,#sound,#path{background:#082432d9!important;border:var(--fine);color:#e4fcf8!important}
+#start:hover,#mode:hover,#path:hover{filter:brightness(1.18)}.control{letter-spacing:.12em;font-weight:400;opacity:.8;margin:23px 0 0}
+#cover:not([data-home]){background:linear-gradient(90deg,#011521f2,#031926c2 41%,#01152140)}
+#cover:not([data-home]) #title{font-size:clamp(32px,5vw,64px)}
+#cover:not([data-home]) #story{max-width:30em;font-size:16px}
+#cover:not([data-home]) #note{display:none}
+header{left:16px;right:16px;top:14px;align-items:flex-start}header strong{font:700 19px "Noto Serif CJK TC",serif;letter-spacing:.12em}
+#hud,#hint,#actions button{border:var(--fine);background:#031927e8;box-shadow:0 3px 18px #0002}
+#hud{font-size:14px;letter-spacing:.05em;padding:10px 16px;border-radius:24px}#hint{border-radius:12px;width:fit-content;max-width:94vw;padding:12px 22px;letter-spacing:.03em;font-weight:520;bottom:20px}
+#hint[data-ready]{color:#fff1be;border-color:#ffdca17d}
+#actions{position:fixed;z-index:1;top:65px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#actions button{position:static!important;min-width:52px;font-size:12px!important;padding:9px!important}
+#pilot,#path,#pause{grid-column:span 2}
+#actions #pilot[data-on],#actions #path[data-on]{color:var(--mint)!important;border-color:#5fdac788}
+#touch button{min-width:42px;padding:9px;border-radius:14px;background:#062332df}
+#touch #use{background:var(--gold);color:var(--ink)}
+#touch[data-fp] [aria-label=左],#touch[data-fp] [aria-label=右]{color:#fcdd91}
+#medals{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}#medals:empty{display:none}
+#medals span{font-size:13px;background:#93632545;color:#ffdf9f;padding:8px 12px;border:1px solid #ffdc8b55;border-radius:9px}
+#log{font-size:12px;color:var(--mint);margin-top:16px}
+#log:empty{display:none}
+@media(max-width:640px){
+.cover{align-items:end;padding:7vh 6vw;background:linear-gradient(0deg,#021624 5%,#021523d9 44%,transparent 88%)}
+#story{line-height:1.6;margin:8px 0}#note{font-size:12px;margin:12px 0}#title{margin:12px 0}
+#start,#mode{font-size:13px;min-height:42px;padding:8px 14px}.control{margin-top:10px}
+header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{font-size:8px}
+#hud{font-size:12px;padding:8px 11px;max-width:68%}
+#actions{right:9px;top:60px;gap:3px}#actions button{min-width:44px;padding:7px!important}
+#touch{bottom:87px}#touch button{padding:6px;min-width:35px}#hint{font-size:13px;padding:9px 14px;bottom:14px}
+}
+@media(max-height:510px){
+.cover{padding:16px 5vw;align-items:start}#title{font-size:38px;margin:8px 0}#note{font-size:11px;margin:10px 0;line-height:1.3}
+#story{font-size:14px;line-height:1.5}#mode,#start{padding:8px 15px;min-height:34px;font-size:13px}.control{margin-top:6px}
+#hud{font-size:12px;padding:6px 10px}#actions{top:49px;right:10px;display:flex}#actions button{padding:6px!important}
+#hint{bottom:5px;padding:6px 14px;min-height:30px;font-size:12px}
+#touch{bottom:45px}header{top:8px}
+}
+
+#touch .sidestep{display:none}
+#touch[data-fp] .sidestep{display:block;position:absolute;bottom:51px;font-size:12px;left:0}
+#touch[data-fp] .sidestep:nth-child(2){left:55px}
+#touch[data-fp] [data-k="arrowleft"],#touch[data-fp] [data-k="arrowright"]{border-color:#ffdb89}
+@media(max-width:360px){#touch button{min-width:31px;padding:4px}#start,#mode{padding:7px 10px}}
+#actions #fork{grid-column:span 2;color:#ffdf98;background:#112437ed}
+#medals span:first-child{background:#ffdda5;color:#122834}
+#touch button{touch-action:none}
+@media(max-height:510px){#actions{flex-wrap:wrap;max-width:76vw;justify-content:end}#actions button{font-size:11px!important}#cover:not([data-home]) #story{font-size:13px}#medals{margin:5px 0}#medals span{padding:3px 7px}}
+@media(max-width:420px){#touch div{gap:2px}#touch button{min-width:30px;font-size:12px}#touch{gap:1px}#hint{max-width:98vw}#actions button{font-size:11px!important}}
+/* Touch targets and safe area. Native browser execution is required. */
+#runtime-status{font-size:12px;line-height:1.5;color:#ffdfa0;background:#082432;padding:9px 12px;border-radius:10px;max-width:450px;margin:8px 0}
+#touch{z-index:3;pointer-events:none;bottom:max(76px,calc(env(safe-area-inset-bottom) + 55px))}#touch button{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#actions{z-index:3}#cover{z-index:5}#start,#mode,#actions button{touch-action:manipulation;min-height:44px}
+@media(pointer:coarse),(hover:none){#touch:not([hidden]){display:flex}#touch button{min-width:44px;min-height:44px}#touch[data-fp] .sidestep:nth-child(2){left:54px}#touch #scan,#touch #turbo{bottom:49px}#touch[data-fp] .sidestep{bottom:49px}#hint{bottom:max(5px,env(safe-area-inset-bottom));max-width:94vw}#actions button{min-height:38px}#actions{top:max(48px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right))}}
+@media(pointer:coarse) and (max-height:510px){#touch{bottom:max(48px,calc(env(safe-area-inset-bottom) + 38px))}#actions{max-width:66vw;top:42px}#actions button{min-height:32px}}
+@media(pointer:coarse) and (max-width:420px){#touch{left:8px;right:8px;gap:4px}#touch button{padding:5px}#actions{top:65px}}
+@media(pointer:coarse) and (max-width:350px){#touch button{min-width:40px}}
+</style>
+<canvas id="c" aria-label="潮汐燈港遊戲畫面"></canvas><header id="header" hidden><div><small>THE TIDEKEEPER</small><br><strong>潮汐燈港</strong></div><div id="hud" hidden>序章 · 霧港</div></header><div id="hint" hidden></div>
+<div id="touch" hidden><div><button class="sidestep" data-k="strafel">左移</button><button class="sidestep" data-k="strafer">右移</button><button data-k="arrowleft" aria-label="左">◀</button><button data-k="arrowright" aria-label="右">▶</button><button data-k="arrowup" aria-label="上">▲</button><button data-k="arrowdown" aria-label="下">▼</button></div><div><button id="scan">聲納</button><button data-k="shift" id="turbo">按住衝刺</button><button id="use">互動</button><button id="boost">潮燈</button></div></div>
+<div class="cover" id="cover" data-home><article><small id="chapter">潮汐燈港　 /　THE TIDEKEEPER</small><h1 id="title">第三聲鐘</h1><p id="story">「第三聲鐘以前，別點亮燈塔。」<br>落款是你。海面之下，有人正等著你。</p><div id="medals"></div><p id="note">WASD 移動　← → 轉向　E 互動　F 回正／潮燈<br>G 開關引路　Shift 衝刺　Q 聲納／艙內選路　P 暫停<br>預設輔助前進；主動閃避可省氧，茶屋按 F（潮燈），燈塔拖光束追船。</p><div id="runtime-status" role="status">若按鈕沒有反應，這可能是檔案預覽（不執行 JavaScript）。請用 Chrome／Edge 開啟 HTML，或透過 ZIP 內的本機網頁伺服器，在手機 Safari 開啟網址。</div><button id="start">開始領航</button> <button id="mode">沉船：第一人稱</button><div id="log"></div><p class="control">製作：潮汐燈港專題組</p></article></div>
+<div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>引路 G</button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><script>
 'use strict';
-const $=id=>document.getElementById(id), c=$('view'),g=c.getContext('2d'),keys=new Set();
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set();
+let x=100,y=250,t=0,run=0,leg=0,hit=0,cool=0,burst=0,inv=0,active=false,last=0,cam=0,audio,flash=0,shortcut=false;
+const core=3390,gates=[720,1820,2780], clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rnd=n=>{const a=Math.sin(n*137.27)*43758.34;return a-Math.floor(a)};
+const bridge=2450, tea=385, marks=[{x:1100,y:165,name:'魚市 · A'},{x:2070,y:338,name:'茶屋 · B'},{x:3020,y:166,name:'堤岸 · C'}];
+const reef=[[890,150,135,138],[1290,260,175,146],[1600,125,120,146],[1925,155,126,133],[2140,250,175,153],[2550,127,74,145],[2900,254,117,149],[3120,138,99,135],[3770,229,615,54],[3840,355,132,47],[4050,283,108,53],[4230,350,105,51]];
+const wreckEnd=4740,crewX=4550,crewY=207,wireX=4000,snagX=4158,snagY=354;
+const portStops=[{z:4,name:'魚市'},{z:10,name:'茶屋'},{z:17,name:'堤岸'}],portLights=new Set();
+const airVents=[{x:820,y:327},{x:1750,y:153},{x:2380,y:335},{x:3260,y:360}];
+const battery={x:3670,y:325},power={x:4375,y:190},bypass={x:4400,y:325},lockX=4460;
+let batteryTaken=false,wreckOpen=false,entryRoute='',scanAt=-99,scanX=0,scanY=0,critters=[],surveySave=null,diveFailures=0;
+const hunt=()=>t-scanAt<4.2;
+function resetCritters(){critters=[{home:1540,x:1540,y:223},{home:2210,x:2210,y:213},{home:2815,x:2815,y:180}]}
+let tookCore=false,rescued=false,stuck=false,freed=false,ox=100,escortX=crewX,escortY=crewY,which='';
+const liveWire=()=>rescued&&((limit-timeout)%5+5)%5>=3.15;
+const inWire=()=>x>wireX-82&&x<wireX+82&&y<229;
+let splash=0,entered=0,earned=false,returnSave=null;
+let auto=true,manualUntil=0,trail=[],routeKey='',guide='',rest=0,room=false,secret=false,whalePath=false,boostTime=0;
+
+// The headland and its submerged reflection share the same palette.
+function poly2(col,...pts){
+ g.fillStyle=col;g.beginPath();g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)g.lineTo(...pts[i]);g.closePath();g.fill()
+}
+function stroke2(col,width,...pts){
+ g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)g.lineTo(...pts[i]);g.stroke()
+}
+function dot(a,b,r,col){g.fillStyle=col;g.beginPath();g.arc(a,b,r,0,Math.PI*2);g.fill()}
+function dusk(w,h,sky=.55){
+ const base=h*sky,grad=g.createLinearGradient(0,0,0,base);
+ ['#041428','#0c3251','#29647e','#c68b83','#ffe2a5'].forEach((s,i)=>grad.addColorStop([0,.4,.7,.94,1][i],s));
+ g.fillStyle=grad;g.fillRect(0,0,w,base+1);
+ for(let i=1;i<150;i++){
+ const a=rnd(i*3)*w,b=rnd(i+1)*base*.78;
+ g.globalAlpha=.52+.28*Math.sin(i+t*.8);dot(a,b,rnd(i)*1.15+.14,'#e3f6ff');
+ if(i%20===0){glow(a,b,10,'#77e0ff70');stroke2('#ffffffa5',.6,[a,b-4],[a,b+4])}}
+ g.globalAlpha=1;
+ const moon=w*(w<h?.26:.61),cy=base*.42,r=Math.min(w*.09,base*.145);
+ glow(moon,cy,3.5*r,'#ffe49e55');glow(moon,cy,1.45*r,'#ffe7aba0');dot(moon,cy,r,'#fff3ce');
+ for(let i=0;i<38;i++){
+ const a=rnd(44+i)*w+Math.sin(t*.08+i)*w*.025,b=base*(.44+rnd(520+i)*.49);
+ g.fillStyle=i%3?'#ffd2b114':'#86c5d91e';g.beginPath();g.ellipse(a,b,w*(.025+rnd(i)*.13),1+rnd(i+8)*base*.02,-.032,0,7);g.fill()}
+ for(let k=0;k<3;k++){
+ let pts=[[0,base+2]];
+ for(let i=0;i<=125;i++){
+ const b=base*(.77+k*.076-.093*Math.sin(i*.12+k*3)-.056*Math.sin(i*.33-k*3)+rnd(i+67*k)*.036);
+ pts.push([i*w/125,b])}
+ poly2(['#55647dbb','#364d67df','#17374f'][k],...pts,[w,base+3])}
+ for(let i=0;i<9;i++){const a=w*(.48+i*.022)+Math.sin(t*.22)*23,b=base*(.56+Math.sin(i*8)*.06),k=2+3*rnd(i),flap=Math.sin(t*3+i)*2;
+ stroke2('#112941',1.35,[a-k,b-2+flap],[a,b],[a+k,b-2+flap])}
+}
+function beaconTower(x0,y0,s,now){
+ g.save();g.translate(x0,y0);g.scale(s,s);
+ for(let i=0;i<3;i++){
+ const a=-27+i*18,b=-14+i*3;
+ poly2(['#ffdab1','#ef9271','#533c50'][i],[a,0],[a+18,0],[b+9,-150],[b,-150])}
+ for(let i=0;i<2;i++){
+ const a=23-i*5,b=-38-i*63;
+ poly2('#a63236',[-a,b],[a,b],[a-2,b-24],[2-a,b-24]);poly2('#67253b',[a*.35,b],[a,b],[a-2,b-24],[a*.32,b-24])}
+ for(let i=0;i<3;i++){g.fillStyle='#261f32';g.fillRect(-6,-24-i*48,7,13);g.fillStyle='#ffdb7e';g.fillRect(-5,-23-i*48,4,10)}
+ poly2('#33273b',[-17,-144],[17,-144],[27,-153],[-27,-153]);
+ g.fillStyle='#122538';g.fillRect(-26,-156,52,4);
+ for(let i=-4;i<=4;i++)g.fillRect(i*6,-166,1,12);
+ g.fillRect(-25,-166,50,1);g.fillRect(-16,-186,32,31);
+ g.fillStyle=now?'#ffda88':'#477a82';g.fillRect(-13,-184,26,24);
+ for(let i=-1;i<=1;i+=2){g.fillStyle='#894647';g.fillRect(i*7,-184,2,24)}
+ poly2('#422e41',[-23,-186],[0,-204],[23,-186]);stroke2('#14253a',2,[0,-201],[0,-217]);dot(0,-218,2,'#ffcb75');
+ if(now){glow(0,-172,95,'#ff9e4475');glow(0,-172,37,'#ffe497cc');dot(0,-172,7,'#fffbd7')}
+ g.restore()
+}
+function poster(w,h){
+ const small=w<h,base=h*(small?.36:.59),sx=w*(small?.76:.79),s=Math.min(w/605,h/570)*(small?1.25:1);
+ dusk(w,h,base/h);
+ g.fillStyle=tint('#386d82','#001226',0,base,0,h);g.fillRect(0,base,w,h-base);
+ const bottom=base+23*s,ly=bottom-172*s;
+ const beam=g.createLinearGradient(sx,ly,0,ly);beam.addColorStop(0,'#ffe388b0');beam.addColorStop(.65,'#ffd29905');beam.addColorStop(1,'transparent');
+ const y2=ly+Math.sin(t*.44)*h*.12;
+ poly2(beam,[sx,ly],[0,y2-h*.16],[0,y2+h*.14]);
+ for(let j=0;j<72;j++){
+ const x0=w*(.27+.8*rnd(503+j)),a=7+14*rnd(119+j),b=base-7-21*rnd(j+11);
+ g.fillStyle='#173446';g.fillRect(x0,b,a,base-b+2);poly2('#102d43',[x0-1,b],[x0+a/2,b-a*.39],[x0+a+1,b]);
+ for(let k=0;k<2;k++){g.fillStyle=rnd(k+j)>.34?'#ffbf77':'#234155';g.fillRect(x0+2+k*a*.44,b+3,2,3)}}
+ for(let j=0;j<475;j++){
+ const d=rnd(j+9)**1.7,u=w*rnd(23+j),v=base+d*(h-base),x0=u+Math.sin(t*1.6+v*.4)*6;
+ const lit=Math.abs(x0-sx)<w*(.016+d*.12)||Math.abs(x0-.61*w)<w*.043;
+ g.fillStyle=lit?'#ffd59588':j%2?'#70d6ec32':'#051c3138';g.fillRect(x0,v,2+d*28,1+d*1.6)}
+ beaconTower(sx,bottom,s,true);
+ for(let i=-4;i<=4;i++){
+ if(!i)continue;
+ const a=sx+s*(i*43+17),b=bottom+s*(8+Math.abs(i)*7);
+ g.fillStyle='#203041';g.fillRect(a-22*s,b-26*s,44*s,40*s);poly2('#412f40',[a-26*s,b-21*s],[a,b-40*s],[a+26*s,b-21*s]);
+ g.fillStyle='#ffbc6c';g.fillRect(a-8*s,b-15*s,9*s,10*s);glow(a,b-10*s,22*s,'#ffa04599')}
+ for(let i=-10;i<11;i++){
+ const a=sx+s*i*24,b=bottom+s*(Math.abs(i)*6+rnd(i+55)*12);
+ poly2(i%3?'#102b3b':'#153449',[a-24*s,b+23*s],[a-17*s,b],[a+6*s,b-14*s],[a+38*s,b+21*s]);
+ stroke2('#b6d7c755',1,[a-18*s,b],[a+6*s,b-14*s])}
+ glow(sx,ly,74*s,'#ffa83977');
+ if(!small){g.save();g.globalAlpha=.82;whale(w*.69+Math.sin(t*.23)*w*.06,h*.835,Math.min(w/990,h/800));g.restore()}
+ for(let i=0;i<46;i++){const a=rnd(i+177)*w,b=h*(1-((t*.03+rnd(i+43))%1)*.52);dot(a,b,.6+rnd(i)*1.55,'#97ffde9b')}
+}
+
+function ruins(w,h){
+ const warm=burst>0,hh=h/500;
+ const sky=g.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,warm?'#d9a176':'#08767f');sky.addColorStop(.32,warm?'#605375':'#093558');sky.addColorStop(.72,warm?'#353056':'#092743');sky.addColorStop(1,'#051425');
+ g.fillStyle=sky;g.fillRect(0,0,w,h);
+ glow(w*.39-cam*.02,0,h*.8,warm?'#ffe6ad73':'#95fff195');
+ for(let i=0;i<55;i++){
+ const u=(rnd(i+60)*w*1.2-cam*.04+Math.sin(t*.8+i)*19+w*1.2)%(w*1.2)-60;
+ const v=h*(.01+.062*rnd(i+39));g.fillStyle='#cefffa30';g.beginPath();g.ellipse(u,v,11+42*rnd(i),.4+rnd(i)*1.2,Math.sin(i)*.07,0,7);g.fill()
+ }
+ for(let n=0;n<2;n++)for(let i=0;i<37;i++){
+ const u=i*176-cam*(.3+n*.25),v=h*(.76+.22*n-.14*rnd(i*n+43)),a=91+rnd(i+26)*94;
+ if(u< -230||u>w+140)continue;
+ g.save();g.translate(u,v);g.scale(.8+n*.23,hh);g.rotate(warm?0:(rnd(i+49)-.5)*.29);
+ const col=n?'#0c3245':'#235368';g.fillStyle=col;g.fillRect(-50,-a,100,320);
+ pagoda(0,-a,72,col,n?'#37636b':'#357284');
+ if(i%3===1){g.fillStyle=col;g.fillRect(-30,-a-50,60,56);pagoda(0,-a-49,49,col,'#447080')}
+ for(let j=-2;j<=2;j++){g.fillStyle=(warm||i%6===2)&&j%2?'#efaa6970':'#041b324f';g.fillRect(j*18-5,-a+12,9,24)}
+ g.restore()
+ }
+}
+function pagoda(x0,v,w,col,stroke){
+ g.fillStyle=col;g.beginPath();g.moveTo(x0-w,v-10);g.quadraticCurveTo(x0-w*.75,v+3,x0-w*.32,v-26);g.lineTo(x0+w*.32,v-26);g.quadraticCurveTo(x0+w*.75,v+3,x0+w,v-10);g.lineTo(x0+w*.79,v+6);g.lineTo(x0-w*.79,v+6);g.closePath();g.fill();
+ stroke2(stroke,2,[x0-w,v-9],[x0-w*.76,v-2],[x0+w*.76,v-2],[x0+w,v-9]);
+ stroke2(stroke,3,[x0-w*.34,v-26],[x0+w*.34,v-26])
+}
+function bricks(u,v,w,h,ship){
+ g.save();g.translate(u,v);
+ for(let i=0;i<5;i++){const y=h*i/5;stroke2('#83c4c12e',1,[0,y],[w,y]);g.fillStyle='#76c5ab2a';g.fillRect(2,y,4,3);g.fillRect(w-6,y,4,3)}
+ if(!ship){
+ if(w>74&&h>60)pagoda(w/2,0,w*.56,'#112c3e','#4e8684');
+ for(let i=0;i<16;i++){
+ const a=w*rnd(i+14),b=8+rnd(i+7)*20;
+ stroke2('#468f84ad',1.5,[a,0],[a+Math.sin(t+a)*3,b*.6],[a-4,b]);
+ }
+ for(let i=0;i<4;i++){let a=14+i*(w-19)/4;g.fillStyle='#06273a';g.fillRect(a-1,h*.37,2,h*.41);g.fillRect(a-w*.074,h*.56,w*.15,2)}
+ }else{for(let j=20;j<w;j+=32)stroke2('#ffba805c',3,[j,3],[j+8,10])}
+ g.restore()
+}
+function kelp(w,h){
+ for(let i=0;i<128;i++){
+ const u=i*52-cam*1.13;if(u< -58||u>w+55)continue;
+ const a=26+rnd(i+1)*h*.15;
+ for(let j=-1;j<=1;j++){
+ const k=14*Math.sin(t*1.4+i+j),v=h-a*(1-.21*j);
+ g.fillStyle=['#0e4045','#061f34','#0b3445'][j+1];g.beginPath();g.moveTo(u-8,h);
+ g.bezierCurveTo(u+6,h-22,u-36+j*21,v+14,u+j*18+k,v);
+ g.bezierCurveTo(u-13+j*19,v+28,u+27,h-23,u+6,h);g.fill()
+ }
+ }
+}
+function cabin(w,h,past){
+ const mid=w/2,b=h*.68;
+ g.save();
+ for(let i=0;i<2;i++){
+ const a=mid+(i?1:-1)*Math.min(w*.34,h*.49),v=h*.31+Math.sin(t+i)*6;
+ stroke2('#211e29',3,[a,0],[a,v]);
+ glow(a,v,92,past?'#ff945b98':'#3fffe94d');
+ g.fillStyle=past?'#ffad64':'#428282';g.beginPath();g.ellipse(a,v,23,34,0,0,7);g.fill();
+ for(let j=-3;j<=3;j++)stroke2('#5e312d99',1,[a-18,v+j*8],[a+18,v+j*8]);g.fillStyle='#2c2430';g.fillRect(a-10,v-38,20,7);g.fillRect(a-10,v+31,20,7);g.fillRect(a-2,v+34,4,23)
+ }
+ for(let i=0;i<12;i++){const u=mid+(i-6)*w*.11;stroke2('#be906125',1,[u,b+15],[mid+(u-mid)*1.7,h])}
+ for(let i=0;i<58;i++){const u=rnd(i+211)*w,v=(rnd(i+91)*h-t*8+h*300)%h;dot(u,v,rnd(i)*1.9,past?'#ffe5a691':'#a9eeec70')}
+ glow(mid,b-38,66,past?'#ffab5dcc':'#70eaff44');
+ g.strokeStyle='#4d322d';g.lineWidth=3;g.beginPath();g.arc(mid,b-66,13,Math.PI,Math.PI*2);g.stroke();
+ if(past){g.fillStyle='#fff8ba';g.beginPath();g.ellipse(mid,b-30,6,14+Math.sin(t*9)*2,0,0,7);g.fill()}
+ g.restore()
+}
+
+let sfx=true,logbook={},sweep=false,echo=false,rings=[],callAt=-99,clearPass=false,currentBonus=0,steps=0,surge=0,oldScene='',curtain=0,seaTime=0;
+const emptyRecord=()=>({wins:0,best:0,badges:[]});
+try{logbook=JSON.parse(window.localStorage.getItem('tidebook-v1'))||emptyRecord();if(!Array.isArray(logbook.badges))logbook=emptyRecord()}catch{logbook=emptyRecord()}
+function summary(){
+ $('log').textContent=logbook.wins?'已護送 '+logbook.wins+' 次  ·  最快 '+Math.floor(logbook.best/60)+' 分 '+logbook.best%60+' 秒  ·  徽章 '+logbook.badges.length+'／7':'';
+}
+function debrief(){
+ let badges=['救援英雄'];if(earned)badges.push('一命領航者');if(secret&&found.size===3)badges.push('深海探索者');
+ if(echo)badges.push('鯨語者');if(clearPass)badges.push('穿越舊城');if(currentBonus>=2)badges.push('逐浪者');
+ if(which==='貨艙')badges.push('不離不棄');
+ const sec=Math.floor(run);flight.scoreBest=Math.max(flight.points,flight.scoreBest);try{window.localStorage.setItem('tide-flight-best',String(flight.scoreBest))}catch{};
+ logbook.wins++;logbook.best=Math.min(sec,logbook.best||Infinity);logbook.badges=[...new Set([...logbook.badges,...badges])];
+ try{window.localStorage.setItem('tidebook-v1',JSON.stringify(logbook))}catch{}
+ panel('船回來了。','船員在新港向你揮手。你把信寄回了第三聲鐘以前，提醒過去的自己：別再照向沉沒的魚市。'+(echo?' 海面傳來了熟悉的鯨歌。':'')+'　技巧評價 '+(flight.points>=620?'S':flight.points>=360?'A':'B')+' · '+flight.points+' 分 · 最長連段 '+flight.best+'　'+(discovery.route?discovery.route+' · ':'')+(discovery.pocket?'舊城氣室 · ':'')+entryRoute+' → '+which+' ｜ '+(wrong?'重新校正航線':'一次定向')+' ｜ '+Math.floor(sec/60)+' 分 '+sec%60+' 秒 ｜ 重試 '+(retries+diveFailures)+' 次。','再玩一次',reset);
+ $('chapter').textContent='航海日誌　／　堤岸 C　·　技巧最高 '+flight.scoreBest;
+ $('medals').innerHTML=badges.map(b=>'<span>✦ '+b+'</span>').join('');summary()
+}
+function ping(a,b,col){rings.push({a,b,col,start:t});if(rings.length>10)rings.shift()}
+function ripple(W,H){
+ rings=rings.filter(r=>t-r.start<.85);
+ for(const r of rings){
+ const f=(t-r.start)/.85,u=r.a-cam,v=r.b*H/500;
+ g.save();g.globalAlpha=1-f;g.lineWidth=2;g.strokeStyle=r.col;
+ g.beginPath();g.arc(u,v,15+70*f,0,7);g.stroke();
+ for(let j=0;j<14;j++){const z=j*2.4,d=20+(26+44*rnd(j))*f;dot(u+Math.cos(z)*d,v+Math.sin(z)*d-18*f,1+rnd(j)*2,r.col)}
+ g.restore()
+ }
+}
+// A moving slipstream, optional: hold thrust while crossing the glowing openings.
+function slipstream(W,H){
+ const arches=[[625,220],[1370,180],[2130,190],[2695,205],[3180,320]];
+ for(let i=0;i<arches.length;i++){
+ let [a,b]=arches[i];if(leg&&i===1)b=326;
+ const u=a-cam,v=b*H/500;
+ if(u<-65||u>W+65||steps&(1<<i))continue;
+ g.save();g.translate(u,v);g.scale(leg?-1:1,1);glow(0,0,43,'#73f9de55');
+ g.strokeStyle='#9fffe0';g.lineWidth=2;g.beginPath();g.ellipse(0,0,10,34*H/500,0,0,7);g.stroke();
+ for(let j=0;j<2;j++){const m=-14+j*9+Math.sin(t*5)*3;stroke2('#eefff7',2,[m,-6],[m+5,0],[m,6])}g.restore()
+ }
+}
+function checkWake(lastX){
+ const gates=[[625,220],[1370,leg?326:180],[2130,190],[2695,205],[3180,320]];
+ for(const [i,[a,b]] of gates.entries()){
+ if(steps&(1<<i)||Math.abs(x-a)>26||Math.abs(y-b)>88||!keys.has('shift')||Math.abs(lastX-x)<.01)continue;
+ steps|=1<<i;currentBonus++;surge=1.15;boostTime=Math.max(.68,boostTime);ox=Math.min(100,ox+6);tone(490+currentBonus*55,.34);ping(x,y,'#beffea')
+ }
+ if(burst>0&&x>1570&&x<1740&&y<263&&!clearPass){clearPass=true;ping(x,y,'#ffde99');tone(810)}
+}
+function fade(w,h){
+ if(oldScene!==act){oldScene=act;curtain=t}
+ const n=1-(t-curtain)/.38;
+ if(n>0&&active){g.fillStyle='rgba(4,23,37,'+(.8*n*n)+')';g.fillRect(0,0,w,h)}
+}
+
+$('sound').onclick=()=>{sfx=!sfx;$('sound').textContent=sfx?'♪ 音效':'音效 關';tone(520)};
+$('fork').onclick=()=>{if(active&&act==='fp')fp.pickRoute()};
+$('path').onclick=()=>fp.guideWalk();
+summary();
+function toggleAuto(){auto=!auto;routeKey='';manualUntil=0;$('pilot').textContent=auto?'順流輔助 ✓':'自由駕駛'}
+$('pilot').onclick=toggleAuto;
+function destination(){
+ if(leg)return stuck?[4160,354,'解開繩索']:[385,153,'茶屋後門'];
+ if(!lamp)return [410,252,'拾取潮燈'];
+ const i=marks.findIndex((m,j)=>!found.has(j));if(i>=0)return [marks[i].x,marks[i].y,['魚市刻印','進入茶屋','堤岸刻印'][i]];
+ if(!tookCore)return [3390,260,'取回燈芯'];
+ if(wreckOpen)return [4550,207,'救出船員'];
+ return batteryTaken?[4375,190,'接上配電盤']:[3670,325,'取備用電池'];
+}
+// Route through free water using the same hitboxes as manual movement.
+function plot(a,b){
+ const cells=terrain(),pass=(a,b)=>!cells.some(([u,v,w,h])=>a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9);
+ const q=[],prev=new Map(),id=(i,j)=>i*1000+j;
+ let best=Infinity,start;
+ for(let i=Math.floor(x/10)-2;i<=Math.ceil(x/10)+2;i++)for(let j=13;j<=40;j++){
+ const d=Math.hypot(x-i*10,y-j*10);if(d<best&&pass(i*10,j*10)){start=id(i,j);best=d}}
+ if(!start)return [];
+ prev.set(start,null);q.push(start);
+ for(let k=0;k<q.length;k++){
+ const n=q[k],u=Math.floor(n/1000)*10,v=n%1000*10;
+ if(Math.abs(u-a)<8&&Math.abs(v-b)<8){let path=[];for(let m=n;m!=null;m=prev.get(m))path.push([Math.floor(m/1000)*10,m%1000*10]);return path.reverse()}
+ for(const delta of [a>u?1000:-1000,-1,1,a>u?-1000:1000]){
+ const m=n+delta,i=Math.floor(m/1000)*10,j=m%1000*10;
+ if(prev.has(m)||j<130||j>400||i<80||i>4730||!pass(i,j))continue;
+ if(!burst&&((u<=2416&&i>2416)||(u>=2484&&i<2484)))continue;
+ if(leg&&!stuck&&x>4385&&i===4380&&j>220)continue;
+ prev.set(m,n);q.push(m)
+ }}return []
+}
+// A short, optional current-surfing lane. The same gate clock drives the sign and the hit.
+function forkReady(){return !leg&&lamp&&!found.has(0)&&forkSince>=0&&x<840&&auto&&t>=manualUntil&&whalePath}
+function takeFork(dt){
+ if(!forkReady()||x<330||y>345||y<130)return false;
+ if(!lane){
+  if(keys.has('shift')){
+   lane=phase(0)<1.85?'jet':'spray';
+   if(lane==='jet'){shortcut=true;ox=Math.min(100,ox+12);slingshot++;currentBonus++;ping(x,y,'#70ffe4');tone(780,.35);say('穿入潮眼！高速推進 · 氧氣 +12%',1)}
+   else{ox=Math.max(1,ox-7);hit++;flash=.6;tone(138);say('搶早了！氧氣 −7% · 轉往鯨道',1)}
+  }else if(t-forkSince<1.48){guide='上層跟鯨魚 · 水流變青時按住 Shift 抄近路';return true}
+  else lane='reef';
+  rest=0;routeKey='';trail=[];
+ }
+ if(lane==='done')return false;
+ const low=lane==='jet',target=low?270:166;
+ const speed=low?1130:keys.has('shift')?710:415;
+ const dx=clamp(840-x,0,dt*speed),dy=clamp(target-y,-dt*430,dt*430);
+ if(!clearAt(x+dx,y+dy)){lane='done';return false}
+ x+=dx;y+=dy;if(low)inv=Math.max(inv,.13);
+ guide=low?'巡航中 · 潮眼推進':'巡航中 · 鯨光航道';
+ if(x>=840){lane='done';routeKey='';if(low)boostTime=.65}
+ return true
+}
+function navigate(dt,manual){
+ guide='';if(manual){if(slingshot===2)slingshot=3;manualUntil=t+.75;routeKey='';return false}
+ if(!auto||t<manualUntil)return false;
+ if(!leg&&lamp&&!found.has(0)&&!whalePath&&x<840){guide='巨鯨照亮了屋頂間的水路…';return true}
+ if(takeFork(dt))return true;
+ // Beyond the flooded roof, the lower lane is now a westbound jet.
+ if(leg&&x<1580&&x>1230&&y>225&&returnWave<0)returnWave=t;
+ if(leg&&!stuck&&x<=1230&&x>=530&&y>225&&slingshot!==3){
+  if(slingshot!==2&&keys.has('shift')&&x>780&&phase(0)<1.85){
+   slingshot=2;routeKey='';trail=[];boostTime=.9;currentBonus++;ping(x,y,'#baffee');tone(660);surge=.8;ox=Math.min(100,ox+6)
+  }
+  if(slingshot===2){
+   x-=dt*1250;inv=Math.max(.1,inv);guide='巡航中 · 逆潮推進';
+   if(x<530)slingshot=3;
+   return true
+  }
+ }
+ const [a,b,name]=destination(),key=[a,b,leg,burst>0,stuck,floodTime()].join('/');
+ if(key!==routeKey){routeKey=key;trail=plot(a,b)}
+ if(near(a,b,22)&&Math.abs(y-b)<22){guide='E 互動 · '+name;return true}
+ if(t<rest&&!keys.has('shift')&&!(boostTime&&!leg)){guide=message;return true}
+ let distance=(boostTime>0?1000:keys.has('shift')?880:475)*dt;
+ while(distance>0&&trail.length){
+ const [u,v]=trail[0],d=Math.hypot(u-x,v-y);
+ if(d<.01){trail.shift();continue}
+ const ratio=Math.min(1,distance/d),nx=x+(u-x)*ratio,ny=y+(v-y)*ratio;
+ if(!burst&&((x<=2416&&nx>2416)||(x>=2484&&nx<2484))){guide='F 潮燈 · 讓斷橋重現';return true}
+ if(!clearAt(nx,ny)){routeKey='';return true}
+ x=nx;y=ny;distance-=d*ratio;if(ratio===1)trail.shift()
+ }
+ if(!trail.length&&(!near(a,b,22)||Math.abs(y-b)>=22)){routeKey='';guide='請先手動離開障礙，再放開方向鍵';return true}
+ guide='巡航中 · '+name+'　'+(keys.has('shift')?'高速推進':'按住 Shift 衝刺');
+ if(leg&&x<1580&&x>780&&y>225)guide=phase(0)<1.85?'青光！按住 Shift 駛入反向急流':'沿下層撤退 · 變青時按住 Shift'
+ return true
+}
+function inset(W,H){
+ const teaRoom=act==='room',past=burst>0;
+ g.save();g.fillStyle=tint(teaRoom?'#392539':'#254b62','#061829',0,0,0,H);g.fillRect(0,0,W,H);
+ const mid=W*.5,base=H*.68;
+ for(let i=-5;i<=5;i++){
+ const u=mid+i*W*.105;g.fillStyle=teaRoom?'#462f32':'#172f3b';g.fillRect(u,0,7,base);
+ g.fillStyle=teaRoom?(past?'#efad63':'#2c6065'):'#377181';g.fillRect(u+10,H*.22,W*.09,H*.32);
+ for(let j=1;j<4;j++){g.fillStyle='#261f2c';g.fillRect(u+9,H*(.22+j*.08),W*.095,4)}
+ }
+ if(teaRoom){
+ glow(mid,base-50,220,past?'#ef9c5299':'#78dedf77');g.fillStyle='#854e34';g.fillRect(mid-W*.3,base,W*.6,18);
+ for(let i=-1;i<=1;i+=2)g.fillRect(mid+i*W*.25,base,14,H*.21);
+ g.fillStyle='#172334';g.fillRect(mid-22,base-66,44,66);g.fillStyle=past?'#ffcf79':'#729f9f';g.fillRect(mid-16,base-57,32,45);
+ g.fillStyle='#061a29df';g.fillRect(mid-123,base-114,246,33);g.fillStyle='#ffedc4';g.font='bold 18px system-ui';g.textAlign='center';g.fillText(past?'堤岸 C · 船從新港回來':'一盞剛熄滅的燈',mid,base-91);
+ cabin(W,H,past);
+ }else{
+ const n=clamp((t-entered)/1.8,0,1),line=H*(.30+.68*n);
+ g.fillStyle=tint('#061c34','#026c7e',0,0,0,H);g.fillRect(0,0,W,H);glow(mid,H*.31,H*.45,'#87fffbbb');
+ for(const side of [-1,1]){
+  for(let j=0;j<14;j++){
+   const w=(.3+rnd(j)*.08)*W,v=j*H/14;
+   g.fillStyle=j%2?'#122739':'#0d1f30';g.fillRect(side>0?W-w:0,v,w,H/14-2);
+   for(let i=0;i<4;i++)stroke2('#236072',1,[mid+side*W*(.23+.04*i),v],[mid+side*W*(.23+.04*i),v+14])
+  }
+  for(let j=0;j<3;j++){const a=mid+side*W*(.14+j*.13),b=H*(.31+j*.17);
+   stroke2('#0b1a22',6,[a,b-25],[a,b+84]);dot(a,b,7+j,'#ffd584');glow(a,b,60,'#ffb062bf')}
+ }
+ for(let j=0;j<12;j++){
+  const w=W*(.14+j*.069),v=H*(.32+j*.058);
+  g.fillStyle=tint('#729294','#162c40',0,v,0,v+H*.057);g.fillRect(mid-w/2,v,w,H*.056);
+  stroke2('#b5dbcb',1.5,[mid-w/2,v],[mid+w/2,v]);
+  for(let k=1;k<6;k++)stroke2('#10233177',1,[mid+w*(k/6-.5),v],[mid+w*(k/6-.5),v+H*.055])
+ }
+ for(let j=-6;j<=6;j++)stroke2('#081829',8,[mid+j*W*.045,0],[mid+j*W*.045,H*(.81-n*.88)]);
+ g.fillStyle=tint('#32baccaa','#031833',0,line,0,H);g.fillRect(0,line,W,H);
+ for(let j=0;j<130;j++){const v=rnd(j)*62;g.fillStyle=j%5?'#a5fffd61':'#feeacfb1';g.fillRect(W*rnd(j+1)+12*Math.cos(t*3+j),line+v+Math.sin(j+t*9)*4,3+rnd(j+14)*25,1.5)}
+ }g.restore()
+}
+function streets(W,H){
+ const sc=H/500;
+ g.save();g.scale(1,sc);
+ for(let i=0;i<22;i++){
+  const u=i*205-cam*.91-40;if(u< -240||u>W+20)continue;
+  const v=335+Math.cos(i*2)*22;
+  g.strokeStyle='#08172c';g.lineWidth=2;g.beginPath();g.moveTo(u,v);g.quadraticCurveTo(u+103,v+54,u+205,335+Math.cos((i+1)*2)*22);g.stroke();
+  for(let j=1;j<=5;j++){
+   const k=j/6,a=u+k*205,b=v+(335+Math.cos((i+1)*2)*22-v)*k*k+108*k*(1-k);
+   g.save();g.translate(a,b);g.rotate(Math.sin(t*1.7+j+i)*.22);const amber=burst||i===9||i===10;
+   stroke2('#06182a',2,[0,0],[0,25]);g.fillStyle=amber?'#fe9759':'#176080';g.beginPath();g.ellipse(0,11,5.6,7.6,0,0,7);g.fill();
+   for(let l=3;l<=19;l+=8)stroke2('#0f2739',1.8,[-5,l],[5,l]);
+   if(amber)glow(0,11,22,'#ff933fbb');g.restore()
+  }
+ }
+ g.restore()
+}
+function cityDetail(W,H){
+ g.save();
+ if(burst){g.fillStyle='#ffb04c36';g.fillRect(0,0,W,H)}
+ for(let i=0;i<76;i++){const u=i*62-cam;if(u<-55||u>W+55)continue;
+ const v=H*(.89+.1*rnd(i));g.strokeStyle=i%4?'#358787':'#f48c83';g.lineWidth=2.5;
+ for(let j=-2;j<=2;j++){g.beginPath();g.moveTo(u,H);g.quadraticCurveTo(u+j*8,H-38,u+j*12+Math.sin(t+i)*7,v-18);g.stroke()}
+ }
+ for(const [i,m] of marks.entries()){
+ const u=m.x-cam;if(u<-150||u>W+150)continue;const v=H*(i===1?.54:.7);
+ g.save();g.translate(u,v);g.rotate(burst?0:[-.12,.07,-.07][i]);g.fillStyle='#102938';g.fillRect(-73,0,146,105);
+ g.fillStyle=burst?'#a75b47':'#28606c';g.beginPath();g.moveTo(-94,0);g.lineTo(-34,-34);g.lineTo(34,-34);g.lineTo(94,0);g.fill();
+ for(let j=-2;j<=2;j++){g.fillStyle=burst||i===1?'#ffbf74':'#549eaa';g.fillRect(j*26-8,20,16,36);if(i===1)glow(j*26,37,35,'#ffac5166')}
+ pagoda(0,-6,101,burst?'#643440':'#0b253b','#68b0a6');
+ for(let j=-2;j<=2;j++){
+  stroke2('#0c2432',2,[j*26,19],[j*26,59]);stroke2('#0c2432',2,[j*26-9,31],[j*26+9,31])
+ }
+ stroke2('#0b172c',4,[-84,55],[83,55]);
+ for(let n=-10;n<=10;n++)stroke2('#0b172c',2,[n*8,55],[n*8,70]);
+ pagoda(0,79,96,'#101d30','#32636c');
+ g.translate(63,3);g.rotate(Math.sin(t*1.7+i)*.12);g.fillStyle='#573936';g.fillRect(-14,0,28,61);g.fillStyle='#ffdc9d';g.font='bold 16px system-ui';g.textAlign='center';['魚市','茶屋','堤岸'][i].split('').forEach((s,j)=>g.fillText(s,0,23+j*22));g.restore()
+ }
+ if(whalePath){for(let j=0;j<14;j++){const u=670+j*32-cam;glow(u,H*.26,16,'#a5ffd793');g.fillStyle='#cbffeb';g.fillRect(u-3,H*.26,6,2)}}
+ g.restore()
+}
+
+function floodTime(){return leg&&bellStage===3?(limit-timeout<.6?0:limit-timeout<1.4?1:2):0}
+
+// One readable timing window after the return checkpoint. No instant death.
+let breaker=0,surfed=false,rideAt=-99;
+function breakingWave(dt){
+ if(!leg||!rescued||stuck||x>2380||surfed)return;
+ if(!breaker){breaker=1.65;tone(196,.35);say('浪頭追來了！按住 Shift 或「衝刺」乘浪。',1.65)}
+ breaker-=dt;
+ if(breaker>0)return;
+ breaker=0;surfed=true;rideAt=t;
+ if(keys.has('shift')){
+ currentBonus++;boostTime=1.45;ox=Math.min(100,ox+10);tone(760,.35);ping(x,y,'#ecffaa');say('乘浪成功！氧氣 +10%　衝回茶屋。',1.4)
+ }else{
+ ox=Math.max(0,ox-6);tone(156,.25);ping(x,y,'#ffa583');flash=.62;say('浪頭追上來了，氧氣 −6%。繼續往茶屋！',1.3)
+ }
+}
+function foam(w,h){
+ if(!breaker&&t-rideAt>.45)return;
+ const f=breaker?breaker/1.65:-(t-rideAt)*1.6,u=x-cam+f*w*.68;
+ g.save();g.globalAlpha=breaker?.92:Math.max(0,1-(t-rideAt)/.45);
+ const wall=g.createLinearGradient(u-30,0,u+w*.5,0);wall.addColorStop(0,'#c5fffabc');wall.addColorStop(.25,'#36bcd579');wall.addColorStop(1,'#072d55aa');
+ g.fillStyle=wall;g.beginPath();g.moveTo(w,0);for(let i=0;i<43;i++){
+ const v=i*h/41,a=u+Math.sin(i*.46+t*5)*20+Math.sin(i*3+t*9)*6;
+ g.lineTo(a,v)}
+ g.lineTo(w,h);g.fill();
+ for(let i=0;i<68;i++){const a=u+Math.sin(i*.46+t*5)*20+rnd(i+234)*45;
+ dot(a,(i/68)*h,1+rnd(i)*5,'#e1ffff9a')}
+ g.restore()
+}
+
+function tideFront(w,h){
+ if(!leg)return;
+ const level=clamp((limit-timeout)/limit,0,1),v=h*(.86-level*.55);
+ g.save();const water=g.createLinearGradient(0,v-12,0,h);water.addColorStop(0,'#69dbe548');water.addColorStop(1,'#032942ab');
+ g.fillStyle=water;g.beginPath();g.moveTo(0,h);for(let i=0;i<=w+18;i+=16)g.lineTo(i,v+Math.sin(i*.025+t*2.5)*5+Math.sin(t*4+i*.019)*3);g.lineTo(w,h);g.fill();
+ for(let i=0;i<42;i++){
+ const a=(rnd(i)*w-t*125%w+w)%w,b=rnd(i+42)*h*.63+h*.22;
+ stroke2('#bef9ff40',1,[a,b],[a+8+level*48,b-1])
+ }
+ if(timeout<16){g.strokeStyle='rgba(255,134,90,'+(.44+.20*Math.sin(t*7))+')';g.lineWidth=7;g.strokeRect(0,0,w,h)}
+ g.restore()
+}
+function memoryStreet(w,h){
+ const m=h/500;
+ if(!leg&&x<2060){
+ const a=1660-cam;if(a>-170&&a<w+150){
+ g.save();g.globalAlpha=.78;g.strokeStyle='#fce49a';g.lineWidth=1.6;g.setLineDash([5,8]);g.strokeRect(a-60,125*m,120,146*m);g.restore();
+ if(burst){for(let j=0;j<17;j++)dot(a-60+j*9,190*m+Math.sin(j+t*4)*9,2,'#ffefa5')}
+ g.font='bold 13px system-ui';g.fillStyle='#ffe1b6';g.textAlign='center';g.fillText(burst?'昔日魚街 · 暗道':'潮燈可開暗道',a,125*m-10)
+ }}
+ if(leg){rearGate(w,h)}
+}
+function rearGate(w,h){
+ const m=h/500;
+ if(leg||x<1050){
+ const a=tea-cam,b=153*m;
+ if(a>-48&&a<w+48){
+ g.save();g.translate(a,b);g.scale(.87,Math.min(1,m));
+ const floor=tint('#0b3144','#0a223300',0,39,0,h*.49);
+ g.fillStyle=floor;g.fillRect(-35,40,70,h*.49);pagoda(0,46,54,'#132d3e','#538783');
+ for(const side of [-1,1]){
+  stroke2('#142739',4,[side*26,43],[side*26,h*.39]);
+  for(let i=0;i<5;i++){g.fillStyle=i===1&&leg?'#ffd18b':'#071f30';g.fillRect(side*20-5,62+i*25,10,14)}
+ }
+ for(let i=0;i<7;i++)stroke2(leg?'#fed28a':'#557b83',2,[31+i*9,47+i*5],[43+i*9,47+i*5]);
+ glow(0,0,63,leg?'#ffed9aa0':'#96bdaa66');
+ g.fillStyle='#142b37';g.fillRect(-27,-40,54,87);pagoda(0,-40,45,'#291f30','#c99469');
+ g.fillStyle=leg?'#ffd499':'#325357';g.fillRect(-21,-35,42,78);g.fillStyle='#142b37';
+ for(let j=-2;j<=2;j++)g.fillRect(j*8-1,-31,2,23);
+ if(!leg){g.fillRect(-21,-6,42,6);g.fillRect(-1,0,3,43)}else{poly2('#543c33',[-20,-36],[-11,-26],[-11,48],[-20,43])}
+ g.restore()
+ }}
+ if(echo&&t-callAt<4){const d=t-callAt;g.save();g.globalAlpha=1-d/4;
+ for(let j=0;j<3;j++){g.strokeStyle='#ceffe7';g.lineWidth=2;g.beginPath();g.ellipse(w*.63,h*.22,30+j*31+70*d,9+j*12+32*d,0,0,7);g.stroke()}g.restore()}
+}
+function harmony(freq,hold,vol,offset=0){
+ if(!audio||!musicOn)return;
+ try{const z=audio.currentTime+offset,o=audio.createOscillator(),v=audio.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(freq,z);v.gain.setValueAtTime(.0001,z);
+ v.gain.linearRampToValueAtTime(vol,z+.08);v.gain.exponentialRampToValueAtTime(.0001,z+hold);
+ o.connect(v);v.connect(audio.destination);o.start(z);o.stop(z+hold+.02)}catch{}
+}
+
+let fieldId='',field=[];
+function terrain(){const id=[+whalePath,+leg,+(burst>0),floodTime()].join('');
+ if(id===fieldId)return field;fieldId=id;const r=reef.filter(([u])=>!(u===890&&whalePath)&&!(u===1290&&leg)&&!(burst&&u<3450));if(leg){if(!burst)r.push([1290,115,175,152]);if(!burst&&floodTime()>0)r.push([2785,315,84,95]);if(!burst&&floodTime()>1)r.push([2030,105,91,101])}if(!whalePath)r.push([890,110,135,40]);field=r;return r}
+function clearAt(a,b){return !terrain().some(([u,v,w,h])=>a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9)}
+let musicOn=true,nextBeat=0,beat=0;
+$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'♫ 音樂':'音樂 關'};
+function scoreMusic(){
+ if(!musicOn||!audio||!active||t<nextBeat)return;
+ const quick=leg&&act==='sea',seq=quick?[146.83,220,293.66,349.23,196,246.94,293.66,220]:[146.83,220,329.63,293.66,130.81,196,246.94,220,110,164.81,246.94,293.66,98,146.83,220,196];
+ nextBeat=t+(quick?.32:act==='fp'?.58:.68);
+ if(beat%4===0){const base=seq[beat%seq.length];harmony(base*.5,quick?1.35:2.72,.017);harmony(base*1.5,1.9,.007,.18)}
+ if(beat%4===2||act==='ending')harmony(seq[beat%seq.length]*2,1.3,.009,.11);
+ try{const s=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;s.frequency.value=seq[beat++%seq.length];v.gain.setValueAtTime(.0001,n);v.gain.linearRampToValueAtTime(.022,n+.05);v.gain.exponentialRampToValueAtTime(.0001,n+1.55);s.connect(v);v.connect(audio.destination);s.start();s.stop(n+1.6)}catch{}
+}
+let immersive=true,paused=false;
+$('mode').onclick=()=>{immersive=!immersive;$('mode').textContent='沉船：'+(immersive?'第一人稱':'橫向潛水')};
+function pauseGame(){flight.drag=null;flight.axisX=flight.axisY=0;if(paused){paused=false;resume()}else if(active&&act!=='ending'){paused=true;panel('航程暫停','按 P 或點下方按鈕繼續。','繼續航程',pauseGame)}}
+$('pause').onclick=pauseGame;
+function firstPerson(n){$('pilot').hidden=true;act='fp';noteUntil=0;fp.enter(n);resume()}
+function launch(){act='gate';entered=t;keys.clear();tone(155,1)}
+function lightTower(){act='helm';keys.clear();portZ=15;heading=0;helm=1;say('舊魚市已沉沒。哪枚刻印能帶船進入新港？ 選對航線，再拖動光圈跟住船。',3);tone(440)}
+function failShip(saved,retry){retries++;panel('沉船遇險',saved?'從觀景艙重新撤離，船員已獲救。':'從沉船入口繼續，燈芯和刻印都已保留。','重試',()=>{resume();retry()})}
+function leaveShip(route,way,air){act='sea';rescued=wreckOpen=freed=true;entryRoute=route==='power'?'配電盤':'旁通閥';which=way==='cargo'?'貨艙':'漏電捷徑';ox=Math.max(65,air);escortX=x=3500;escortY=y=185;armReturn(true);keys.clear()}
+
+const fp=(()=>{
+const sound=tone;
 const P=(x,y,z)=>[x,y,z], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let scene='port',stage=0,active=false,x=0,z=1,yaw=0,pitch=0,clock=0,last=0,air=100,escape=0,route='',hasFuse=false,gateOpen=false,said='',until=0,action=null,audio,wet=0,elapsed=0,impact=0;
 const report=(s,t=4)=>{said=s;until=clock+t;};
-function sound(f,d=.18,type='sine'){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.58,t+d);v.gain.setValueAtTime(.05,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(t+d);}catch{}}
 function newWorld(){return {faces:[],walls:[],markers:[],lights:[]};}
 function quad(m,col,...p){m.faces.push([col,p]);}
 function box(m,x,z,w,d,lo,hi,cols,wall=false){
@@ -47,7 +621,7 @@ function ship(){
  quad(m,0x24404b,P(-8,3.45,j),P(8,3.45,j),P(8,3.45,j+1.98),P(-8,3.45,j+1.98));box(m,-8,j,16,.10,3.18,3.43,0x557278);
  }}
  const W=(a,b,w,d)=>box(m,a,b,w,d,0,3.44,wall,true);
- W(-8,4,.35,24);W(7.65,4,.35,24);W(-8,4,5.3,.35);W(2.7,4,5.3,.35);W(-8,27.6,13.4,.4);W(7.35,27.6,.65,.4);
+ W(-8,4,.35,24);W(7.65,4,.35,24);W(-8,4,5.3,.35);W(2.7,4,5.3,.35);W(-8,27.6,.65,.4);W(-5.4,27.6,10.8,.4);W(7.35,27.6,.65,.4);
  W(-8,10,2.6,.28);W(-3.6,10,7.2,.28);W(5.4,10,2.6,.28);
  // Observation window sits in a physical bulkhead; the two side corridors lead around it.
  W(-3.25,15.2,1.45,.32);W(1.80,15.2,1.45,.32);W(-3.25,15.52,.28,7.2);W(2.97,15.52,.28,7.2);
@@ -67,31 +641,161 @@ function ship(){
  return m;
 }
 const harbor=port(), wreck=ship();
+
+function fitOut(m,water){
+ if(!water){
+ for(let j=1;j<=5;j++)for(const a of [-8.7,5.2]){
+ const b=j*4-1,mid=a+1.8;
+ quad(m,0x774d48,P(a,2.79,b-.025),P(mid,4,b-.025),P(a+3.6,2.79,b-.025));
+ box(m,a-.22,b-.23,4.06,.24,2.67,2.82,[0x392338,0x241d30,0x8d584d]);
+ box(m,mid+.55,b-.07,.84,.06,.12,1.85,0x352834);
+ box(m,a+.76,b-.09,.06,.04,.92,1.8,0x473137);
+ box(m,a+.22,b-.09,1.12,.04,1.33,1.38,0x473137);
+ const u=a<0?a+3.64:a-.14;
+ for(const v of [.85,1.42,2]){box(m,u,b+.45,.15,1.7,v,v+.32,0xeaa461)}
+ }
+ for(const j of [1.7,6.7,11.7,16.7]){
+ for(const x of [-2.78,2.72])box(m,x,j,.07,.07,.9,3.83,0x593b3a);
+ for(let i=-4;i<=4;i++){
+ const a=i*.61,v=3.26+.03*i*i;
+ box(m,a-.32,j,.63,.035,v,v+.035,0x2c2935);
+ if(i%2===0){
+ box(m,a-.09,j-.05,.18,.14,v-.3,v-.04,0xffb461);
+ box(m,a-.12,j-.06,.24,.18,v-.08,v,0x923d39);
+ box(m,a-.1,j-.06,.2,.16,v-.33,v-.28,0x923d39);
+ m.lights.push([a,v-.19,j,'255,153,65',.66]);
+ }}
+ }
+ for(let i=0;i<2;i++)box(m,-1.32,23.975,2.64,.03,1.15+2.8*i,2.05+2.8*i,0xb43f39);
+ for(let i=0;i<4;i++)box(m,-.18,23.95,.36,.04,.6+i*1.45,1.25+i*1.45,0x142233);
+ }else{
+ for(let j=5;j<28;j+=3){
+ for(const a of [-7.6,7.38]){
+ box(m,a,j,.18,.14,.3,3.3,0x496776);box(m,a,j,.2,2.95,2.53,2.67,0xab6751)
+ }
+ box(m,-.82,j,1.64,.27,3.17,3.21,0x9ddde5);
+ for(const a of [-4.8,4.6])box(m,a,j,.11,2.95,.002,.016,0x487672)
+ }
+ for(let j=-3;j<=3;j++)box(m,j*.92,9.94,.10,.08,.07,3.38,0x426d70);
+ box(m,-2.95,9.89,5.9,.08,.38,.52,0xb48157);
+ box(m,-2.95,9.89,5.9,.08,2.65,2.75,0x9a654e);
+ }
+}
+fitOut(harbor,false);fitOut(wreck,true);
+function shipMark(px,py,scale,exit){
+ g.save();g.translate(px,py);g.scale(scale,scale);
+ g.fillStyle='#091e2c';g.fillRect(-118,-33,236,66);g.strokeStyle='#7f9e98';g.lineWidth=1.5;g.strokeRect(-114,-29,228,58);
+ g.font='bold 11px system-ui';g.fillStyle='#99c0bf';g.textAlign='center';g.fillText(exit?'EVACUATION    /    03':'OBSERVATION    /    01',0,-11);
+ g.font='bold 16px system-ui';g.fillStyle='#9df2c4';g.fillText(exit?'◀  安全貨艙':'◀  左舷',-56,15);
+ g.fillStyle=exit?'#90cfff':'#9df2c4';g.fillText(exit?'漏電區  ▶':'右舷  ▶',55,15);g.restore()
+}
+
 const points={dive:[0,11.9],chart:[0,13.95],fuse:[-4.52,17.15],shortcut:[4.45,11.4],panel:[0,23.65],crew:[0,19.4],lock:[6.43,25.96],exit:[6.4,29.5],light:[0,21.7]};
 const glowSpecs={dive:['絞盤','255,183,108'],chart:['觀景艙窗／逃生圖','255,183,108'],fuse:['機房備用電池','108,255,222'],shortcut:['緊急旁通閥','255,138,101'],panel:['艙門配電盤','108,255,222'],crew:['受困船員','255,193,112'],lock:['船尾緊急閘門','255,151,93'],exit:['浮標／上岸','148,255,225'],light:['點亮燈塔','255,190,105']};
-function show(title,story,button,fn,chapter='潮汐燈港 · 3D 沉船救援'){
- active=false;keys.clear();$('touch').hidden=true;$('overlay').hidden=false;$('map').hidden=true;$('chapter').textContent=chapter;$('title').textContent=title;$('story').textContent=story;$('help').hidden=true;$('go').textContent=button;action=fn;$('go').focus();
-}
-function begin(){scene='port';stage=0;x=0;z=1;yaw=0;pitch=0;wet=0;elapsed=0;said='';active=true;$('overlay').hidden=true;$('touch').hidden=false;$('map').hidden=true;sound(340);report('無線電：前往碼頭的橘色絞盤，準備下潛。',5);}
-function dive(){scene='ship';stage=1;x=0;z=1;yaw=0;pitch=0;air=100;escape=0;route='';hasFuse=false;gateOpen=false;wet=0;impact=0;active=true;keys.clear();$('overlay').hidden=true;$('touch').hidden=false;$('map').hidden=true;sound(187,.45);report('沿著紅色緊急燈前進。穿過左、右任一側門，找觀景艙的窗。',5);}
-function relevant(){if(scene==='port')return stage===5?[]:[stage===0?'dive':'light'];if(stage===1)return ['chart'];if(stage===2)return route?['crew']:hasFuse?['panel']:['fuse','shortcut'];return gateOpen?['exit']:['lock'];}
+const portLights=new Set();
+let cargoStuck=false,cargoHelped=false,escapeRoute='',finishAt=0,hits=0;
+Object.assign(glowSpecs,{cargo:['解開安全繩','117,255,188'],cargoLock:['貨艙閘門','117,255,188'],cargoExit:['貨艙浮標','117,255,188']});
+points.dive=[0,12.5];
+for(let i=1;i<=3;i++)glowSpecs['lamp'+i]=[['魚市・信','茶屋','堤岸'][i-1]+'港燈','255,196,111'];
+Object.assign(points,{cargo:[-5.6,24.25],cargoLock:[-6.42,26.42],cargoExit:[-6.4,30.5],lamp1:[-2.18,4],lamp2:[2.18,9],lamp3:[-2.18,14]});
+function relevant(){
+ if(scene==='port')return stage===4?['light']:portLights.size===3?['dive']:['lamp1','lamp2','lamp3'].filter(k=>!portLights.has(k));
+ if(stage===3&&!gateOpen)return cargoStuck?['cargo']:['lock','cargoLock'];
+ if(stage===1)return ['chart'];if(stage===2)return route?['crew']:hasFuse?['panel']:['fuse','shortcut'];return gateOpen?[escapeRoute==='cargo'?'cargoExit':'exit']:cargoStuck?['cargo','lock']:['lock',...(cargoHelped?['cargoLock']:[])];}
 const distance=(p)=>Math.hypot(p[0]-x,p[1]-z);
-function focus(){return relevant().filter(k=>distance(points[k])< (k==='chart'?1.65:1.54)).sort((a,b)=>distance(points[a])-distance(points[b]))[0];}
+function focus(){return relevant().filter(k=>distance(points[k])<(k.startsWith('lamp')?2.5: k==='crew'?1.45:1.62)).sort((a,b)=>distance(points[a])-distance(points[b]))[0]}
+
+// A map of viable footsteps, rebuilt only when a corridor or objective changes.
+let preferred='';
+function mayChoose(){return scene==='ship'&&((stage===2&&!route&&!hasFuse)||(stage===3&&!cargoStuck&&!cargoHelped&&!gateOpen))}
+function pickRoute(){
+ if(!active||!mayChoose())return;
+ const pair=stage===2?['fuse','shortcut']:['cargoLock','lock'];
+ preferred=pair[Number(choose()===pair[0])];nextPath=0;assist=true;
+ report(({shortcut:'旁通閥 · 耗氧 16%',fuse:'機房電池 · 補氧',lock:'漏電走廊 · 藍光熄滅再過',cargoLock:'綠燈貨艙 · 留意安全繩'})[preferred],2)
+}
+let path=[],destinationKey='',nextPath=0,assist=false,manualWalkUntil=0,focusKey='',focusSince=0;
+function choose(){
+ const ids=relevant();
+ if(scene==='port')return ids[0];
+ if(preferred&&ids.includes(preferred))return preferred;
+ if(stage===2&&!route&&!hasFuse)return x>2?'shortcut':'fuse';
+ if(stage===3&&!cargoStuck&&!gateOpen)return x>1.5?'lock':'cargoLock';
+ return ids[0]
+}
+function plan(k){
+ const [a,b]=points[k],q=[],prev=new Map(),key=(i,j)=>i*200+j;
+ const begin=key(Math.round(x*4),Math.round(z*4));q.push(begin);prev.set(begin,null);
+ for(let i=0;i<q.length;i++){
+ const n=q[i],u=Math.floor(n/200)/4,v=(n-Math.floor(n/200)*200)/4;
+ if(Math.hypot(u-a,v-b)<.46){
+ const line=[];for(let id=n;id!==null;id=prev.get(id))line.push([Math.floor(id/200)/4,(id-Math.floor(id/200)*200)/4]);
+ return line.reverse()
+ }
+ for(const delta of [1,-1,200,-200]){
+ const m=n+delta;if(prev.has(m))continue;
+ const p=Math.floor(m/200)/4,r=(m-Math.floor(m/200)*200)/4;
+ if(r<0||!allowed(p,r))continue;
+ prev.set(m,n);q.push(m)
+ }
+ }
+ return []
+}
+function showRoute(){
+ const k=choose();if(!k)return;
+ if(k!==destinationKey||clock>=nextPath){
+ destinationKey=k;path=plan(k);nextPath=clock+.47
+ }
+}
+function helpWalk(dt){
+ if(!assist)return;
+ if([...keys].some(k=>['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','strafel','strafer'].includes(k)))manualWalkUntil=clock+.85;
+ if(clock<manualWalkUntil)return;
+ if(focus()&&(!preferred||focus()===choose()))return;
+ if(shock()&&stage===3&&x>3.4&&z>23.8&&z<24.35)return;
+ while(path.length&&distance(path[0])<.08)path.shift();
+ if(!path.length){nextPath=0;return}
+ const [a,b]=path[0],d=Math.max(.001,distance(path[0])),p=Math.min(1,dt*4.8/d);
+ const u=x+(a-x)*p,v=z+(b-z)*p;
+ if(allowed(u,z))x=u;if(allowed(x,v))z=v;
+ yaw+=Math.atan2(Math.sin(Math.atan2(a-x,b-z)-yaw),Math.cos(Math.atan2(a-x,b-z)-yaw))*dt*7;
+}
+
+function guideWalk(){
+ if(!active)return;
+ assist=!assist;nextPath=0;
+ if(assist){manualWalkUntil=0;report('引路已啟用，方向鍵可隨時接管。',1.5)}
+}
+function ribbon(){
+ if(!path.length||focus())return;
+ g.save();g.lineWidth=.28;g.strokeStyle='#ffd887';g.beginPath();
+ g.moveTo(x,z);for(const p of path)g.lineTo(...p);g.stroke();g.restore()
+}
+
+function enter(n){
+ assist=auto;preferred='';nextPath=0;path=[];manualWalkUntil=0;focusKey='';focusSince=clock;
+ stage=n;scene=n===1?'ship':'port';active=true;keys.clear();x=yaw=pitch=wet=impact=0;z=n===4?15:1;
+ if(!n)portLights.clear();
+ air=100;route='';hasFuse=gateOpen=cargoStuck=cargoHelped=false;escapeRoute='';until=0;
+}
 function interact(){
- if(!active)return;const k=focus();if(!k)return;
+ nextPath=0;focusKey='';
+ const k=focus();if(!k){report('靠近地圖上的亮點再互動。',1);return}
  sound(390);
- if(k==='dive'){dive();return;}
- if(k==='chart'){stage=2;air=Math.min(100,air+17);$('map').hidden=false;report('船員：「我在這裡！」先恢復艙門電力，或從右側轉旁通閥。',5);}
- if(k==='fuse'){hasFuse=true;air=Math.min(100,air+25);report('取得電池並補氧。繞到觀景艙後方，接上配電盤。',5);}
+ if(k.startsWith('lamp')){if(k==='lamp1')letter=true;portLights.add(k);report(k==='lamp1'?'信上寫著：「第三聲鐘前，不要點亮燈塔。」署名是你。':k==='lamp2'?'茶屋後門上鎖了。門縫裡滲出海水。':'堤岸的港燈亮了。',3);return}
+ if(k==='dive'){active=false;launch();return}
+ if(k==='light'){active=false;lightTower();return}
+ if(k==='exit'||k==='cargoExit'){active=false;leaveShip(route,escapeRoute,air);return}
+ if(k==='cargoLock'&&!cargoHelped){cargoStuck=true;report('安全繩卡住了！回頭到綠點幫忙。',3);return}
+  if(k==='chart'){preferred='';stage=2;air=Math.min(100,air+17);report('船員：「我在這裡！」先恢復艙門電力，或從右側轉旁通閥。',5);}
+ if(k==='fuse'){preferred='';hasFuse=true;air=Math.min(100,air+25);report('取得電池並補氧。繞到觀景艙後方，接上配電盤。',5);}
  if(k==='panel'){route='power';report('艙門已開。回頭進觀景艙，把船員帶出來。',5);}
  if(k==='shortcut'){if(air<=20){report('氧氣不夠開旁通閥。改去左側機房找電池。');return;}route='bypass';air-=16;report('閥門開啟，壓差消耗 16% 氧氣。繞到觀景艙後方進門。',5);}
- if(k==='crew'){evacuate();return;}
- if(k==='lock'){gateOpen=true;sound(224,.5);report('緊急閘門已開。帶船員穿過閘門，前往藍綠色浮標。',4);}
- if(k==='exit'){scene='port';stage=4;x=0;z=15.4;yaw=0;pitch=0;report('船員已安全上岸。現在去點亮燈塔，替救援船引路。',6);sound(620,.4);}
- if(k==='light'){stage=5;x=0;z=16;yaw=0;pitch=.46;keys.clear();sound(790,.8);report('燈塔已亮起。救援船正在靠岸。',3);finishAt=clock+2.6;}
+ if(k==='crew'){evacuate();yaw=0;pitch=0;return;}
+ if(k==='cargo'){preferred='';cargoStuck=false;cargoHelped=true;report('船員跟上了。沿綠燈走到貨艙最裡面，打開出口。',4);}
+ if(k==='lock'||k==='cargoLock'){if(cargoStuck){report('船員還卡在貨架旁。先回去扶他。');return;}gateOpen=true;escapeRoute=k==='cargoLock'?'cargo':'electric';sound(224,.5);report('閘門已開。穿過去，靠近浮標上岸。',4);}
 }
-let finishAt=0,hits=0;
-function evacuate(){stage=3;escape=55;air=Math.max(air,85);wet=0;impact=0;hits=0;gateOpen=false;active=true;keys.clear();$('touch').hidden=false;$('overlay').hidden=true;$('map').hidden=true;sound(107,.7,'triangle');report('船體傾斜！出後門後右轉，跟著青色地燈找船尾閘門。',5);}
+function evacuate(){preferred='';stage=3;escape=55;air=Math.max(air,85);wet=0;impact=0;hits=0;gateOpen=false;cargoStuck=false;cargoHelped=false;escapeRoute='';active=true;keys.clear();sound(107,.7,'triangle');report('船體傾斜！出後門：左邊綠燈走貨艙，右邊藍燈走漏電捷徑。',6);}
 function retryEscape(){x=0;z=19.4;yaw=0;pitch=0;evacuate();}
 function allowed(nx,nz){
  if(scene==='port')return Math.abs(nx)<2.8&&nz>-.3&&nz<23;
@@ -100,58 +804,89 @@ function allowed(nx,nz){
  if(walls.some(([a,b,c,d])=>nx>a-.17&&nx<c+.17&&nz>b-.17&&nz<d+.17))return false;
  if(stage<3&&nz>27.42)return false;
  if(!gateOpen&&nz>27.44)return false;
+ if(stage===3&&nz>27.44&&((escapeRoute==='cargo'&&nx>0)||(escapeRoute==='electric'&&nx<0)))return false;
+ if(stage===3&&nz>23.85&&nz<27.51&&nx>-3.4&&nx<3.4)return false;
+ if(stage===3&&nz>25.55&&nz<25.98&&nx>-7.56&&nx<-4.8)return false;
  if(stage>=2&& !route && Math.abs(nx)<1.48&&nz>21.95&&nz<22.96)return false;
  if(stage<2&&Math.abs(nx)<1.48&&nz>21.95&&nz<22.96)return false;
  if(stage===3&&nz<14.45)return false;
  return true;
 }
-const sparks=[[3.75,23.6],[6.45,26.8]];
-function shock(i){return stage===3&&(escape+i*.7+32)%2.5>1.45;}
+function shock(){return stage===3&&(55-escape)%4>2.55;}
 function update(dt){
  if(!active)return;elapsed+=dt;
- if(stage===5){if(finishAt&&clock>=finishAt){finishAt=0;show('兩個人都回來了。','船員獲救，燈塔再次亮起。救援耗時 '+Math.floor(elapsed)+' 秒。','再挑戰一次',begin,hits?'任務完成 · 安全返航':'任務完成 · 零失誤撤離');}return;}
+ 
  const down=(a,b)=>+keys.has(a)||+keys.has(b);
  yaw+=((+keys.has('arrowright'))-(+keys.has('arrowleft')))*2*dt;
- pitch=clamp(pitch+((+keys.has('r'))-(+keys.has('f')))*.7*dt,-.58,.58);
- let a=down('d','d')-down('a','a'),b=down('w','arrowup')-down('s','arrowdown'),len=Math.max(1,Math.hypot(a,b));const speed=(scene==='ship'?(stage===3?4.85:4.3):4.6)*dt/len;
+ 
+ let a=down('d','strafer')-down('a','strafel'),b=down('w','arrowup')-down('s','arrowdown'),len=Math.max(1,Math.hypot(a,b));const speed=(scene==='ship'?(stage===3?4.85:4.3):4.6)*(keys.has("shift")?1.38:1)*dt/len;
  const nx=x+(Math.sin(yaw)*b+Math.cos(yaw)*a)*speed,nz=z+(Math.cos(yaw)*b-Math.sin(yaw)*a)*speed;
  if(allowed(nx,z))x=nx;if(allowed(x,nz))z=nz;
- if(scene==='ship'){air-=dt*(stage===3?1.05:.75);if(stage===3){escape-=dt;wet=Math.min(.68,wet+dt*.018);impact=Math.max(0,impact-dt);if(!impact&&sparks.some((p,i)=>shock(i)&&distance(p)<.66)){air-=7;hits++;impact=1.35;sound(125,.23,'triangle');report('漏電撞擊！氧氣 −7%。也可以從旁邊繞過去。',2);}}
- if(air<=0||(stage===3&&escape<=0)){const rescued=stage===3;show('撤離失敗',rescued?'船員已救出。重試時出艙右轉，跟著青色地燈。':'氧氣耗盡。可以從沉船外重新下潛。',rescued?'重試撤離':'重新下潛',rescued?retryEscape:dive,'救援中斷');sound(90,.6);}}
+ if(scene==='ship'){air-=dt*(stage===3?1.05:.75);if(stage===3){escape-=dt;wet=Math.min(.68,wet+dt*.018);impact=Math.max(0,impact-dt);
+ if(stage===3&&!gateOpen&&!cargoHelped&&!cargoStuck&&x<-3.4&&z>24){cargoStuck=true;report('船員卡在貨架旁了！靠近綠色標記扶他。',5);}
+ if(!impact&&shock()&&x>3.4&&z>24.35&&z<25.72){air-=7;hits++;impact=1.35;sound(125,.23,'triangle');report('碰到漏電！氧氣 −7%。等藍光熄滅再過。',2);}}
+ if(air<=0||(stage===3&&escape<=0)){active=false;failShip(stage===3,()=>{active=true;if(stage===3)retryEscape();else enter(1)})}}
 }
-function render(time){
- const ratio=Math.min(devicePixelRatio||1,1.45),w=Math.max(1,c.clientWidth*ratio|0),h=Math.max(1,c.clientHeight*ratio|0);
- if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
- const dt=Math.min(.05,Math.max(0,(time-last)/1000));last=time;clock+=dt;update(dt);
- const water=scene==='ship',m=water?wreck:harbor, s=Math.sin(yaw),co=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch), horizon=h*.49,f=Math.min(w*1.0,h*.92),roll=water&&stage===3?Math.min(.16,wet*.31):0;
+function frame(dt){
+ clock+=dt;update(dt);if(!active)return;
+ if(scene==='ship'||assist){showRoute();helpWalk(dt)}
+ const at=focus();
+ if(at!==focusKey){focusKey=at;focusSince=clock}
+ if(at&&(at.startsWith('lamp')||['chart','fuse','dive','crew','cargo','exit','cargoExit','light'].includes(at))){interact()}
+ else if(at&&assist&&clock>=manualWalkUntil&&clock-focusSince>.9&&(!preferred||at===choose())){interact()}
+ if(!active)return;
+ $('fork').hidden=!mayChoose();
+ if(mayChoose())$('fork').textContent='改走'+({fuse:'旁通閥',shortcut:'電池',lock:'貨艙',cargoLock:'漏電走廊'})[choose()]+' Q';
+ $('path').hidden=false;$('path').textContent=assist?'停止引路':'引路 G';$('path').toggleAttribute('data-on',assist);
+}
+function render(){
+ const ratio=c.width/c.clientWidth,w=c.width,h=c.height;
+ g.save();g.setTransform(1,0,0,1,0,0);
+  const water=scene==='ship',m=water?wreck:harbor, s=Math.sin(yaw),co=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch), horizon=h*.49,f=Math.min(w*1.0,h*.92),roll=water&&stage===3?Math.min(.16,wet*.31):0;
  const camera=P0=>{const a=P0[0]-x,b=P0[2]-z,d=a*s+b*co,v=P0[1]-1.52+(water?Math.sin(clock*2)*.045:0);return [a*co-b*s,v*cp-d*sp,v*sp+d*cp];};
  const proj=p=>{const a=p[0]*f/p[2],b=-p[1]*f/p[2];return [w/2+a-b*roll,horizon+b+a*roll];};
  const grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,water?'#061525':'#14162f');grad.addColorStop(.49,water?'#135269':'#896374');grad.addColorStop(1,water?'#07161e':'#0a2a3b');g.fillStyle=grad;g.fillRect(0,0,w,h);
  if(!water){const pos=((.68-yaw*.16)%1+1)%1, moon=g.createRadialGradient(pos*w,h*.24,0,pos*w,h*.24,h*.23);moon.addColorStop(0,'#ffdeabbb');moon.addColorStop(.2,'#dda99166');moon.addColorStop(1,'transparent');g.fillStyle=moon;g.fillRect(0,0,w,h*.5);}
+ if(!water)dusk(w,h,.49);
  const items=m.faces.slice(), lights=m.lights.slice(), tags=[];
  if(water){
   if(!route)box({faces:items},-1.32,22.43,2.64,.20,0,2.95,[0x694b4c,0x715a52,0x91685e]);
-  if(stage===3){box({faces:items},-7.65,14.34,15.3,.24,0,3.4,[0x704b47,0x5f4b4d,0xbc644e]);if(!gateOpen)box({faces:items},5.4,27.6,1.95,.28,0,3.4,[0x855f4f,0x663638,0xb47c65]);}
-  {const cx=stage===3?x-Math.sin(yaw)*.8:0,cz=stage===3?z-Math.cos(yaw)*.8:19.4;
-   box({faces:items},cx-.23,cz-.17,.46,.36,.35,1.32,[0xb48b55,0x7c613d,0xab7745]);box({faces:items},cx-.17,cz-.17,.34,.34,1.29,1.62,[0xd7b89c,0x9e6b57,0xcfaa94]);lights.push([cx,1.4,cz,'255,207,100',1.6]);}
-  sparks.forEach(([a,b],i)=>{if(stage===3){box({faces:items},a-.45,b-.45,.9,.9,0,.035,shock(i)?0x68e8fc:0x9d754d);if(shock(i))lights.push([a,.32,b,'99,222,255',2]);}});
+  for(let i=0;i<24;i++){const a=Math.sin(i*9)*6,b=5+i*.89,v=3.35-((clock*2.8+i*.37)%3.3);box({faces:items},a,b,.015,.02,v,v+.17,0x8ac9d8)}
+   if(stage===3){box({faces:items},-7.65,14.34,15.3,.24,0,3.4,[0x704b47,0x5f4b4d,0xbc644e]);
+   for(const [k,a] of [['electric',5.4],['cargo',-7.35]])if(escapeRoute!==k)box({faces:items},a,27.6,1.95,.28,0,3.4,[0x855f4f,0x663638,0xb47c65]);
+   box({faces:items},-3.22,24.02,6.44,3.58,0,3.44,[0x385963,0x29434d,0x49666a]);
+   box({faces:items},-7.58,25.72,2.63,.12,0,2.1,[0x765f43,0x654530,0xa2895d]);
+   for(let i=0;i<7;i++){const a=3.46+i*.54;box({faces:items},a,24.35,.23,1.37,0,.035,shock()?0x68e8fc:0x3a6673);}
+   if(shock())lights.push([5.4,.32,25,'99,222,255',2.4]);
+   tags.push([-4.7,1.48,24,'左｜安全貨艙','cargo'],[4.9,1.50,24,'右｜漏電捷徑','lock']);
+  }
+  {const cx=cargoStuck?points.cargo[0]:stage===3?x-Math.sin(yaw)*.8:0,cz=cargoStuck?points.cargo[1]:stage===3?z-Math.cos(yaw)*.8:19.4;
+   for(let i of [-1,1]){
+ box({faces:items},cx+i*.18-.055,cz-.095,.11,.12,0,.67,0x243548);
+ box({faces:items},cx+i*.28-.06,cz-.08,.13,.16,.69,1.25,0xe38346)}
+ box({faces:items},cx-.20,cz-.217,.4,.027,1.38,1.55,0x213846);
+ box({faces:items},cx-.13,cz-.222,.11,.015,1.45,1.49,0x8bddde);
+ box({faces:items},cx-.24,cz-.195,.48,.02,.95,1.05,0xffe0a0);
+ box({faces:items},cx-.23,cz-.17,.46,.36,.35,1.32,[0xb48b55,0x7c613d,0xab7745]);box({faces:items},cx-.17,cz-.17,.34,.34,1.29,1.62,[0xd7b89c,0x9e6b57,0xcfaa94]);lights.push([cx,1.4,cz,'255,207,100',1.6]);}
  }
  if(stage===5)lights.push([0,7.13,23.9,'255,199,113',12]);
+ if(!water)for(let i=0;i<14;i++){const a=i%2?2.84:-2.84,b=2+i*1.28;box({faces:items},a,b,.055,.05,0,2.14,0x3e3033);box({faces:items},a-.11,b-.1,.25,.25,1.76,2.09,0xf59e57);lights.push([a,1.95,b,'255,153,63',1.2])}
+ if(!water)for(const k of portLights){const [a,b]=points[k];const u=a<0?-2.7:2.70;box({faces:items},u-.14,b-.12,.31,.3,2.64,2.72,0xffe4a2);lights.push([u,2.48,b,'255,178,70',3.7]);}
  if(water){
   for(let i=0;i<15;i++){
    const a=Math.sin(i*4)*7,b=5+i*1.48;
    box({faces:items},a,b,.22,.28,.16+Math.sin(clock*1.4+i)*.16,.56+Math.sin(clock*1.4+i)*.16,[0x344e56,0x466269,0x537374]);
   }
   if(stage===3){
-   for(const [a,b] of [[0,22.8],[1.8,23.3],[4.7,24.3],[6.35,25.7],[6.4,28.6]]){box({faces:items},a-.2,b-.14,.4,.28,0,.04,0x73e4cb);lights.push([a,.08,b,'92,230,190',.55]);}
+   for(const [a,b,left] of [[0,22.83,true],[-1.75,23.15,true],[-4.1,23.38,true],[-5.55,24.16,true],[-4.15,25.83,true],[-6.35,26.57,true],[1.8,23.3,false],[4.7,24.05,false],[6.35,26.25,false]]){box({faces:items},a-.2,b-.14,.4,.28,0,.04,left?0x73e4a9:0x77b6ff);lights.push([a,.08,b,left?'92,230,160':'110,156,250',.55]);}
    const drop=clamp((55-escape)*2.3,0,1);
    box({faces:items},-7.6,14.55,15.2,.26,3.3-drop*2.15,3.5-drop*2.15,[0x987361,0x58433f,0xb18c70]);
   }
  }
  for(const k of relevant()){const [u,v]=points[k], [label,col]=glowSpecs[k];lights.push([u,.95,v,col,1.55]);tags.push([u,.95,v,label,k]);}
  const view=[];
- for(const [col,poly] of items){const p=poly.map(camera),out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],A=a[2]>=.13,B=b[2]>=.13;if(A)out.push(a);if(A!==B){const t=(.13-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.13]);}}if(out.length>=3)view.push({col,p:out,d:out.reduce((v,q)=>v+q[2],0)/out.length});}
- view.sort((a,b)=>b.d-a.d);
+ for(const [col,poly] of items){const p=poly.map(camera),out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],A=a[2]>=.13,B=b[2]>=.13;if(A)out.push(a);if(A!==B){const t=(.13-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,.13]);}}if(out.length>=3)view.push({col,p:out,sea:!water&&poly.every(a=>a[1]<-.39),d:out.reduce((v,q)=>v+q[2],0)/out.length});}
+ view.sort((a,b)=>Number(b.sea)-Number(a.sea)||b.d-a.d);
  for(const o of view){const p=o.p.map(proj),k=water?clamp((1-o.d/38)*(.92-.25*Math.min(1,Math.abs(o.p[0][0]/Math.max(1,o.d)))),.22,.93):clamp(1-o.d/75,.4,1);
   g.fillStyle='rgb('+[(o.col>>16)&255,(o.col>>8)&255,o.col&255].map(v=>v*k+(1-k)*(water?25:49)|0).join(',')+')';g.beginPath();g.moveTo(...p[0]);for(const a of p.slice(1))g.lineTo(...a);g.closePath();g.fill();}
  for(const [a,b,d,col,r] of lights){const p=camera(P(a,b,d));if(p[2]<.5)continue;const [u,v]=proj(p),rr=clamp(f*r/p[2],10,h*.53),l=g.createRadialGradient(u,v,0,u,v,rr);l.addColorStop(0,'rgba('+col+','+(water&&stage===3?.46:.35)+')');l.addColorStop(1,'transparent');g.fillStyle=l;g.fillRect(u-rr,v-rr,rr*2,rr*2);}
@@ -162,22 +897,610 @@ function render(time){
  }
  g.strokeStyle=water?'#c3fff333':'#d9e0fa3d';g.lineWidth=water?1:1.2;g.beginPath();
  for(let i=0;i<(water?54:140);i++){const u=((i*.61803+clock*(water?.01:.13))%1)*w,v=((i*.371+(water?-clock*.07:clock*1.1))%1+1)%1*h;g.moveTo(u,v);g.lineTo(u+(water?1:-8),v+(water?-2:16+i%13));}g.stroke();
+ if(water&&(stage===1||stage===3)){
+ const p=camera(P(0,1.66,stage===3?24:9.83));
+ if(p[2]>.15){const [u,v]=proj(p);shipMark(u,v,Math.min(w/290,f*.021/p[2]),stage===3)}
+ }
+ if(water&&stage===3&&shock()){
+ for(let i=0;i<3;i++){let at=[];for(let j=0;j<17;j++){const p=camera(P(3.5+j*.24,.16+rnd(j+Math.floor(clock*17)+i)*.29,24.45+i*.53));if(p[2]>.5)at.push(proj(p))}
+ if(at.length>1)stroke2('#9afaff',ratio*2,...at)}
+ }
  if(stage===5){const p=camera(P(0,7.09,24));if(p[2]>.5){const [u,v]=proj(p),dy=Math.sin(clock*1.3)*h*.27;g.save();g.globalCompositeOperation='screen';const ray=g.createLinearGradient(u,v,w,v+dy);ray.addColorStop(0,'#ffd59ab0');ray.addColorStop(1,'#ffd59a00');g.fillStyle=ray;g.beginPath();g.moveTo(u,v);g.lineTo(w,v+dy-h*.12);g.lineTo(w,v+dy+h*.11);g.closePath();g.fill();g.restore();}}
  g.font='600 '+Math.round(15*ratio)+'px system-ui';g.textAlign='center';
  for(const [a,b,d,label,k] of tags){const p=camera(P(a,b,d));if(p[2]>.52&&distance(points[k])<(k==='chart'?9:11)){const [u,v]=proj(p);g.fillStyle='#071820e8';const zz=g.measureText(label).width+18*ratio;g.fillRect(u-zz/2,v-20*ratio,zz,25*ratio);g.fillStyle='#ffedcc';g.fillText(label,u,v-3*ratio);}}
- const goal=['前往碼頭','找到觀景艙','救出船員','緊急撤離','點亮燈塔','救援完成'][stage];$('goal').textContent=goal;
- $('status').textContent=water?'氧氣 '+Math.max(0,Math.ceil(air))+'%'+(stage===3?' ｜ '+Math.max(0,Math.ceil(escape))+' 秒':''):'港口 · '+(stage===5?'已點燈':'暴風雨');
- const k=focus(), hint=stage===2?(route?'從船艙後方的門進去找船員':hasFuse?'攜帶電池前往觀景艙後方的配電盤':'往左找電池補氧，或往右轉閥抄近路'):stage===3?(gateOpen?'穿過右側閘門，找浮標':'跟著青色地燈，往右找緊急閘門'):stage===1?'觀景艙窗在船中央，從任一側門繞過橫牆':stage===4?'沿碼頭前進，靠近燈塔互動':'順著港燈往前走 ';
- $('radio').textContent=active&&k?'E／互動：'+glowSpecs[k][0]:active?(clock<until?said:hint):'';
- $('map').textContent=route?'逃生圖｜從觀景艙後門出去 → 右側水道 → 船尾閘門':'逃生圖｜左：機房電池＋25 氧氣；右：旁通閥－16 氧氣。觀景艙入口在後方。';
- requestAnimationFrame(render);
+ g.restore();
+ const k=focus();
+ const hint=stage===0?(portLights.size===3?'三燈已亮，回到堤岸絞盤下潛':'點亮魚市、茶屋與堤岸的港燈'):stage===1?'從左右任一側門繞過隔牆，找觀景窗逃生圖':stage===2?(route?'繞到觀景艙後方，從中央門進去救人':hasFuse?'沿左側走到觀景艙後方的配電盤':'左側電池補氧，或右側旁通閥耗氧開門'):stage===3?(gateOpen?'穿過閘門，靠近浮標即可上岸':cargoStuck?'回綠點扶船員':shock()?'右側通電！稍等或走左側貨艙':'左側貨艙，右側漏電捷徑'):'沿港口到燈塔，選擇航線';
+ showHud(water?'氧氣 '+Math.ceil(air)+'%'+(stage===3?' · '+Math.ceil(escape)+' 秒':''):stage===4?'返航 · 燈塔':'港燈 '+portLights.size+'／3',k?(assist?'靠近啟動 · ':'E 互動 · ')+glowSpecs[k][0]:clock<until?said:hint+(!assist?' · 按 G 引路':''));
+ const scale=Math.min(4,c.clientWidth/105,c.clientHeight/130),X=14+scale*8,Y=83+scale*32;
+ g.save();g.translate(X,Y);g.scale(scale,-scale);g.fillStyle='#031828dc';g.fillRect(-8.6,-1,17.2,34);
+ g.fillStyle='#73999c';if(water){for(const [a,b,d,e] of wreck.walls)g.fillRect(a,b,Math.max(.32,d-a),Math.max(.32,e-b));if(stage===3){g.fillRect(-3.4,23.85,6.8,3.7);g.fillRect(-7.6,25.55,2.8,.43);g.fillStyle=shock()?'#63bcff':'#42776d';g.fillRect(3.4,24.35,4,1.37)}}else{g.fillRect(-3,0,6,23)}
+ if(water||assist)ribbon();for(const id of relevant()){let [a,b]=points[id];g.fillStyle=id==='lock'?'#62c8ff':'#ffd389';g.beginPath();g.arc(a,b,.76,0,7);g.fill()}
+ g.translate(x,z);g.rotate(-yaw);g.fillStyle='#8affd3';g.beginPath();g.moveTo(0,1.5);g.lineTo(-.83,-.74);g.lineTo(.83,-.74);g.fill();g.restore();
 }
-$('go').onclick=()=>{(action||begin)();};$('use').onclick=interact;
-addEventListener('keydown',e=>{if(!active)return;const k=e.key.toLowerCase();if(!['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','r','f','e'].includes(k))return;e.preventDefault();keys.add(k);if(k==='e'&&!e.repeat)interact();});
-addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
-for(const b of document.querySelectorAll('[data-k]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.k);};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.k);}
-let drag=null;c.onpointerdown=e=>{if(!active)return;drag=[e.pointerId,e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};
-c.onpointermove=e=>{if(!drag||drag[0]!==e.pointerId)return;yaw-=(e.clientX-drag[1])*.009;pitch=clamp(pitch+(e.clientY-drag[2])*.005,-.58,.58);drag=[e.pointerId,e.clientX,e.clientY];};
+let drag=null;c.onpointerdown=e=>{if(!active||act!=="fp")return;drag=[e.pointerId,e.clientX,e.clientY];capturePointer(c,e);};
+c.onpointermove=e=>{if(!active||act!=="fp"||!drag||drag[0]!==e.pointerId)return;yaw-=(e.clientX-drag[1])*.009;pitch=clamp(pitch+(e.clientY-drag[2])*.005,-.58,.58);drag=[e.pointerId,e.clientX,e.clientY];};
 c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(drag?.[0]===e.pointerId)drag=null;};
-requestAnimationFrame(render);
-</script></body></html>
+return {frame,render,enter,interact,guideWalk,pickRoute,center(){manualWalkUntil=clock+.85;yaw=pitch=0}};
+})();
+
+function chapterBadge(){return earned?'　◆ 一命領航者':''}
+let returnWave=-1,bellStart=-99,bellStage=3,limit=36,forkSince=-99,lane="",slingshot=0,wrong=0;
+let act='port',found=new Set(),lamp=0,lampAt=0,noteUntil=0,message='',timeout=0,retries=0,menu,portZ=0,letter=false,heading=0,ending=0,helm=1;
+const say=(s,n=4)=>{message=s;noteUntil=t+n};
+const near=(a,b,n=48)=>Math.abs(x-a)<n&&Math.abs(y-b)<60;
+function phase(i){if(!i&&leg&&returnWave>=0)return ((t-returnWave+4.7)%5+5)%5;if(!i&&!tookCore&&forkSince>=0)return ((t-forkSince+4.58)%5+5)%5;return ((t+i*1.28+(tookCore?2:0))%5+5)%5}
+function tint(a,b,x0,y0,x1,y1){const d=g.createLinearGradient(x0,y0,x1,y1);d.addColorStop(0,a);d.addColorStop(1,b);return d}
+function tone(f,d=.17,wave='sine'){if(!sfx&&!musicOn)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});if(!sfx)return;const o=audio.createOscillator(),v=audio.createGain(),n=audio.currentTime;o.type=wave;o.frequency.value=f;v.gain.setValueAtTime(.055,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v);v.connect(audio.destination);o.start();o.stop(n+d)}catch{}}
+function scan(){if(!active||act!=='sea'||leg||t-scanAt<5)return;scanAt=t;
+ if(lamp&&!echo&&x<1550){echo=true;callAt=t;ox=Math.min(100,ox+15);ping(x,y,'#acfff6');tone(108,1.9);tone(163,1.2);say('巨鯨回應了！補氧 15% · 海獸也正在靠近。',2.4);scanX=x;scanY=y;return}scanX=x;scanY=y;say('聲納已標出任務方向；附近的深海生物正在靠近。',3);tone(580,.32)}
+function dive(fresh){resetSeaAssist();flight.vx=flight.vy=0;flight.goalKey='';routeKey='';rest=t+(fresh?1.25:0);act='sea';leg=0;[x,y]=fresh?[100,252]:(surveySave||[100,252]);cam=Math.max(0,x-c.clientWidth*.43);entered=fresh?t:t-8;splash=1;ox=100;scanAt=-99;inv=2;resetCritters();resume();say(fresh?'巨鯨正在掠過沉城屋頂。跟著牠照亮的上層路線往右。':'回到最近的安全點，已找到的線索仍在。',4);tone(196,.6)}
+function whale(u,v,s){
+ g.save();g.translate(u,v);g.scale(s,s);
+ const skin=tint('#58c4b7','#081c36',0,-61,12,41);skin.addColorStop(.26,'#205674');skin.addColorStop(.65,'#0b3453');g.fillStyle=skin;
+ const tail=16*Math.sin(t*2.1);
+ g.beginPath();g.moveTo(188,-8);g.bezierCurveTo(188,-68,57,-64,-28,-31);g.bezierCurveTo(-101,-12,-146,9,-170,4);g.quadraticCurveTo(-197,-40+tail,-244,-27+tail);g.quadraticCurveTo(-234,-3,-206,10);g.quadraticCurveTo(-233,34+tail,-245,42+tail);g.quadraticCurveTo(-205,51+tail,-170,20);g.bezierCurveTo(-89,17,4,62,105,43);g.bezierCurveTo(166,37,183,24,188,-8);g.fill();
+ g.save();g.clip();
+ // The moving marbled marks follow the body, rather than floating above it.
+ for(let i=0;i<90;i++){
+  const a=rnd(i+28)*420-232,b=rnd(i+731)*98-60;
+  g.fillStyle=i%3?'#15597755':'#9cfedb1a';g.beginPath();g.ellipse(a,b,6+rnd(i)*19,.6+rnd(i)*2,-.25+rnd(i)*.3,0,7);g.fill()
+ }
+ g.lineWidth=.9;
+ for(let j=0;j<8;j++){
+  g.strokeStyle=j===1?'#a9ffed9a':'#63ccbc42';g.beginPath();g.moveTo(-241,-21+j*4+tail);
+  g.bezierCurveTo(-142,62-j*5,27,-90+j*5,126,-53+j*4);g.stroke()
+ }
+ g.fillStyle=tint('#80c2bf','#28627c',0,10,0,53);
+ g.beginPath();g.moveTo(-89,22);g.bezierCurveTo(-3,20,91,47,191,-1);g.lineTo(184,78);g.lineTo(-89,75);g.fill();
+ for(let i=0;i<11;i++){
+  g.strokeStyle=i%2?'#1c455ebd':'#abe6dba8';g.lineWidth=1;g.beginPath();g.moveTo(187,1+i*1.6);g.quadraticCurveTo(90,41+i*3,-7,23+i*3);g.stroke()
+ }
+ g.beginPath();g.moveTo(115,18);g.quadraticCurveTo(151,16,189,-5);g.strokeStyle='#061f33';g.lineWidth=2;g.stroke();
+ for(let i=0;i<62;i++){
+  const a=i*5.1-160,v=5-30*Math.sin(i*.037)+Math.sin(i*.33+t*.65)*4;
+  dot(a,v+rnd(i)*6,i%6?.48:1.45,i%6?'#6adeca':'#faffce');
+  if(i%6===0)glow(a,v+3,10,'#67fbe899')
+ }
+ for(let i=0;i<95;i++){
+  const a=-144+rnd(i+8)*318,b=8-rnd(i+51)*54;
+  dot(a,b,.25+rnd(i)*.82,i%4?'#89d7d1a3':'#d8fdf2')
+ }
+ g.restore();g.save();g.translate(36,18);g.rotate(.15*Math.sin(t*1.8));
+ g.fillStyle=tint('#12354f','#429ba8',0,-4,-9,57);g.beginPath();g.moveTo(28,-2);g.bezierCurveTo(1,28,-19,61,-106,48);g.quadraticCurveTo(-53,31,-29,-2);g.fill();
+ for(let j=0;j<5;j++){g.strokeStyle='#a0ddcb4d';g.lineWidth=.8;g.beginPath();g.moveTo(21-j*8,2);g.quadraticCurveTo(-15,42-j*3,-97+j*9,47-j);g.stroke()}
+ g.restore();
+ glow(137,2,15,'#ffdb8e77');dot(137,2,4.8,'#0b1a31');dot(137,2,2.8,'#ffdd83');dot(138,2,1.45,'#04142d');dot(136,1,.8,'white');
+ g.restore()
+}
+function building(i,u,b,s,far){const w=(50+rnd(i+31)*72)*s,h=(70+rnd(i+49)*145)*s;g.save();g.translate(u,b);g.rotate((rnd(i+8)-.5)*.19);g.fillStyle=far?'#0b3150':tint('#153f57','#05152d',0,-h,w,0);g.fillRect(0,-h,w,h+130);g.fillStyle=far?'#16475b':'#174257';g.beginPath();g.moveTo(-8,-h);g.lineTo(w*.26,-h-26*s);g.lineTo(w*.75,-h-26*s);g.lineTo(w+8,-h);g.fill();
+ if(!far){
+  pagoda(w*.5,-h,w*.66,'#0a293e','#306276');
+  for(let k=0;k<3;k++){
+   const v=-h+12+k*42;g.fillStyle='#092339';g.fillRect(-3,v,w+6,4);
+   for(let j=0;j<5;j++){
+    const a=5+j*(w-8)/5;g.fillStyle=(rnd(i*54+j+k*9)>.9||burst)&&k<2?'#e29a56':'#05192b';g.fillRect(a,v+7,w*.12,18);
+    g.fillStyle='#102936';g.fillRect(a,v+13,w*.12,1.8);g.fillRect(a+w*.06,v+7,1.4,18)
+   }
+   stroke2('#426073',1,[-2,v+30],[w+2,v+30])
+  }
+ }
+ if(far)for(let j=0;j<5;j++){g.fillStyle=!far&&rnd(i*9+j)>.82?'#dcac71':'#091f32';g.fillRect(w*.19+(j%2)*w*.44,-h+16+j*14*s,Math.max(3,w*.15),9*s)}g.restore()}
+function glow(u,v,r,color){let d=g.createRadialGradient(u,v,0,u,v,r);d.addColorStop(0,color);d.addColorStop(1,'#92ffd400');g.fillStyle=d;g.fillRect(u-r,v-r,2*r,2*r)}
+
+function horizonPort(w,h){
+ const base=h*.55,tx=w*.235,s=Math.min(w/590,h/490),ty=base+s*24;
+ const finish=act==='ending',age=finish?clamp((t-ending)/5.4,0,1):0;
+ const curve=age*age*(3-2*age),turn=clamp(age*5,0,1),vessel=clamp((age-.08)/.92,0,1);
+ const bx=w*(.84-(finish?.28:lightRun.progress*.28)+.038*Math.sin(Math.PI*turn)-.165*curve),by=finish?base+h*(.075+.145*curve+.041*Math.sin(vessel*Math.PI))+Math.sin(t*2.8)*2:towerTarget()*h,lightY=ty-s*172;
+ dusk(w,h,base/h);
+ g.fillStyle=tint('#265769','#071b32',0,base,0,h);g.fillRect(0,base,w,h-base);
+ for(let i=0;i<74;i++){
+ const a=w*rnd(i+244),b=base-6-28*rnd(i+802),d=8+rnd(i+7)*20;
+ g.fillStyle='#132f41';g.fillRect(a,b,d,base-b+2);poly2('#1d3247',[a-2,b],[a+d/2,b-d*.35],[a+d+2,b]);
+ for(let j=0;j<2;j++){const lit=rnd(i+j)>.68||finish&&Math.abs(a-bx)<w*(.072+curve*.84);
+ g.fillStyle=lit?'#ffda8a':'#286070';g.fillRect(a+3+j*.41*d,b+4,2,3);
+ if(lit&&finish&&j===1){glow(a+4,b+5,12,'#ffb24d70');for(let k=0;k<4;k++){g.fillStyle='#ffb44f66';g.fillRect(a+Math.sin(t+k+i)*5,base+5+14*rnd(k+i)+4*k,6+k,1)}}}
+ }
+ for(let i=0;i<510;i++){
+ const a=rnd(591+i)*w+Math.sin(t*1.8+i)*8,v=rnd(i+38)**1.7,b=base+v*h*.45;
+ g.fillStyle=Math.abs(a-tx)<w*.07||Math.abs(a-w*.61)<w*.048?'#ffd89178':'#a3f1ff32';g.fillRect(a,b,2+v*23,1+v)}
+ for(let j=-9;j<=5;j++){
+ const a=tx+j*27*s,b=ty+s*(Math.abs(j)*6+rnd(j+33)*11);
+ poly2('#102538',[a-26*s,b+19*s],[a-10*s,b-8*s],[a+14*s,b-7*s],[a+30*s,b+21*s]);
+ }
+ beaconTower(tx,ty,s,true);
+ // Rolling banks of fog cut the hills into separate planes.
+ g.save();
+ for(let i=0;i<8;i++){
+  const a=(rnd(i+67)*1.55*w+t*(i+2))%(w*1.55)-w*.26;
+  g.save();g.translate(a,base-15+Math.sin(i+t*.3)*17);g.scale(1,.08);glow(0,0,w*.35,'#d2edff32');g.restore()
+ }
+ g.restore();
+ const target=finish?by-23*s+Math.sin(age*Math.PI*3.5)*h*.19*(1-age):(helm===2?lightRun.aim*h:[base-h*.26,base-h*.087][helm]);
+ const beam=g.createLinearGradient(tx,lightY,bx,target);beam.addColorStop(0,'#fff0b999');beam.addColorStop(1,'#ffe2a526');
+ const far=1.09*w,tip=lightY+(target-lightY)*(far-tx)/(bx-tx);
+ poly2(beam,[tx,lightY],[far,tip-h*.11],[far,tip+h*.11]);
+ stroke2('#fff6b36b',1,[tx,lightY],[far,tip-h*.11]);
+ if(finish){
+  glow(bx,by,72*s,'#fff3bd58');
+  for(let i=0;i<85;i++){
+   const p=rnd(i+50),a=tx+p*(far-tx),b=lightY+p*(tip-lightY)+p*h*.16*(rnd(i)-.5);
+   dot(a,b,1+rnd(i+5)*.85,'#fff8c28a')
+  }
+ }
+ glow(tx,lightY,32*s,'#ffdc8bd6');
+ if(!finish){
+ for(let i=0;i<3;i++){const v=[base-h*.26,base-h*.087,by-18*s][i],a=bx-w*.105,b=lightY+(v-lightY)*(a-tx)/(bx-tx);
+ dot(a,b,14,helm===i?'#ffe1a3':'#092137');g.font='bold 14px sans-serif';g.fillStyle=helm===i?'#092137':'#ffe1a3';g.textAlign='center';g.fillText('ABC'[i],a,b+5)}
+ g.font='bold 18px system-ui';g.textAlign='center';g.fillStyle='#ffebb0';g.fillText('航線 '+['A · 魚市','B · 茶屋','C · 堤岸'][helm],w*.50,h*.68)
+ }
+ const sz=s*(.65+.9*curve);
+ if(finish){
+  for(let i=0;i<50;i++){
+   const a=bx+sz*(rnd(i)-.5)*65,b=by+sz*(14+rnd(i+20)*48);
+   g.fillStyle=i%3?'#ffd88749':'#fff5b969';g.fillRect(a+4*Math.sin(5*t+i),b,sz*8,1.8)
+  }
+ }
+ g.save();g.translate(bx,by);const facing=-Math.cos(turn*Math.PI);
+ g.scale(sz*(facing<0?-1:1)*(.38+.62*Math.abs(facing)),sz);g.rotate(.028*Math.cos(t*2));
+ if(finish){for(let i=0;i<32;i++){const u=(i*9+t*62)%134;g.fillStyle='#9bedea88';g.fillRect(u+34,5+rnd(i)*8,3+u*.08,1.4)}}
+ poly2('#061627',[-50,-4],[46,-4],[30,11],[-27,11]);stroke2('#d6774f',3,[-46,0],[39,0]);
+ g.fillStyle='#dbbc8d';g.fillRect(-19,-21,46,16);g.fillStyle='#2c3440';g.fillRect(-23,-24,53,5);g.fillRect(-4,-54,2,30);g.fillRect(14,-38,8,15);
+ poly2('#f26b52',[-2,-54],[16,-50],[-2,-45]);
+ for(let i=0;i<4;i++){g.fillStyle='#fff1ae';g.fillRect(-15+i*10,-17,6,7);glow(-12+i*10,-13,13,'#ffbf4c8a')}
+ if(finish){dot(-28,-19,3,'#ffdb94');stroke2('#fb9563',3,[-28,-7],[-28,-16],[-34+Math.sin(t*12)*3,-24])}g.restore();
+ if(!finish)drawLock(w,h);
+ if(finish&&echo){whale(w*(.08+age*.84),h*.90,Math.min(w/1100,h/950))}
+ if(finish&&age>.23){
+  g.save();
+  for(let j=0;j<32;j++){
+   const p=(age-.23)*1.36-rnd(j+42)*.53;if(p<0)continue;
+   const a=(.04+rnd(j+97)*.94)*w+Math.sin(t+j)*13,b=base-p*h*(.22+.54*rnd(j+180));
+   g.globalAlpha=clamp(p*6,0,.88);glow(a,b,12+14*rnd(j),'#ff924bba');
+   g.fillStyle='#ffb464';g.beginPath();g.ellipse(a,b,3+2*rnd(j),5+2*rnd(j),.14,0,7);g.fill();
+   dot(a,b+1,2.2,'#fff6b9');stroke2('#fbdd92',1,[a-2,b+5],[a+2,b+5])
+  }
+  g.restore()
+ }
+ if(finish&&age>.64){
+  g.save();g.globalAlpha=clamp((age-.64)*8,0,1);g.textAlign='center';g.fillStyle='#ffedba';g.font='600 '+Math.min(27,w*.044)+'px system-ui';
+  g.shadowColor='#06162a';g.shadowBlur=8;g.fillStyle='#031d30c9';g.fillRect(w*.5-Math.min(179,w*.35),h*.18-29,Math.min(358,w*.70),40);g.fillStyle='#ffeac4';g.fillText('「看到了，是回家的燈。」',w*.5,h*.18);g.restore()
+ }
+}
+
+function harbor(W,H){
+ if(act==="helm"||act==="ending"){horizonPort(W,H);return}
+ const h=H*.51,cx=W*(.5-heading*.15),f=Math.min(W,H)*.85,night=act!=='ending';
+ g.fillStyle=tint('#101a36',night?'#a47883':'#e2a479',0,0,0,h);g.fillRect(0,0,W,h);
+ g.fillStyle=tint('#285566','#071522',0,h,0,H);g.fillRect(0,h,W,H-h);
+ const mx=W*.74,my=H*.26,r=Math.min(W,H)*.047;
+ glow(mx,my,r*4,'#ffdbad56');g.fillStyle='#ffe1b2';g.beginPath();g.arc(mx,my,r,0,7);g.fill();
+ for(let i=0;i<6;i++){g.fillStyle=i%2?'#232d49a0':'#6655706b';g.beginPath();g.ellipse(W*(i*.22-.1)+Math.sin(t*.12+i)*19,H*(.20+i*.052),W*.28,H*.014,0,0,7);g.fill()}
+ for(let i=0;i<130;i++){const v=h+Math.pow(rnd(i+20),2)*(H-h),u=((rnd(i+89)*W+t*(i%4+2))%W);g.fillStyle=i%3?'#84cbc531':'#f9cc9853';g.fillRect(u,v,3+(v-h)*.11*rnd(i+6),1+(v-h)/130)}
+ for(let i=0;i<26;i++)building(i+17,i*W/24-W*.08+heading*30,h+7,.30,false);
+ const poly=(pts,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.closePath();g.fill()};
+ const proj=(a,b,d)=>[cx+a*f/d,h-b*f/d];
+ if(act==='port'){
+  for(let j=42;j>=1;j--){const d=j-(portZ%1),n=d+.98;if(d<.15)continue;poly([proj(-2.35,-1.55,d),proj(2.35,-1.55,d),proj(2.35,-1.55,n),proj(-2.35,-1.55,n)],(j+Math.floor(portZ))%2?'#5c4b4b':'#685657');}
+  for(const [i,z] of [18,10,4].entries()){
+   const d=z-portZ;if(d<.55)continue;
+   const a=i===1?2:-2,[u,v]=proj(a,0,d),s=clamp(f/d,8,290),lit=portLights.has(2-i),label=['堤岸 · 絞盤','茶屋 · 鎖住的後門','魚市 · 信'][i]+(lit?' ✓':'');
+   if(i!==0){building(i+91,u-s*.4,v+s*1.6,s/68,false);g.fillStyle='#191e2f';g.fillRect(u-s*.22,v+s*.72,s*.48,s*.88);g.fillStyle='#d89968';g.fillRect(u-s*.12,v+s*.78,s*.28,s*.35)}
+   g.fillStyle='#3c353d';g.fillRect(u-3,v,6,s*1.5);glow(u,v,s*.76,lit?'#ffb666bb':'#b3d2db50');g.fillStyle=lit?'#ffe0a1':'#a8bdc0';g.fillRect(u-4,v-7,8,13);
+   g.font='600 15px system-ui';g.textAlign='center';g.fillText(label,u,v-15);
+  }
+ }
+ const L=W*.25,B=h+H*.13,K=Math.min(W,H)*.25;
+ poly([[L-K*.15,B],[L-K*.10,B-K],[L+K*.10,B-K],[L+K*.15,B]],'#baa08f');
+ for(let i=0;i<3;i++){g.fillStyle='#614d59';g.fillRect(L-K*.055,B-K*(.25+i*.22),K*.11,K*.07)}
+ g.fillStyle=act==='ending'?'#ffdd98':'#384550';g.fillRect(L-K*.13,B-K*1.15,K*.26,K*.15);
+ poly([[L-K*.18,B-K*1.15],[L,B-K*1.31],[L+K*.18,B-K*1.15]],'#55465d');
+ if(act==='helm'||act==='ending'){
+  const py=B-K*1.08,dir=act==='helm'?[-.28,.02,.28][helm]:.19+Math.sin(t*1.2)*.06;
+  const beam=g.createLinearGradient(L,py,W,py);beam.addColorStop(0,'#fff1b4b0');beam.addColorStop(1,'#ffe29114');
+  poly([[L,py],[W,py+dir*H-H*.055],[W,py+dir*H+H*.055]],beam);glow(L,py,K*.42,'#ffe7a799');
+  const boat=W*(act==='ending'?.91-Math.min(.42,(t-ending)*.085):.91),by=h+H*.1;
+  poly([[boat-32,by],[boat+38,by],[boat+22,by+12],[boat-21,by+12]],'#111f31');g.fillStyle='#343747';g.fillRect(boat-11,by-12,33,12);glow(boat+5,by-9,29,'#ffd08390');g.fillStyle='#ffe1a0';g.fillRect(boat+1,by-11,9,4);
+  if(act==='helm'){g.font='700 20px system-ui';g.textAlign='center';g.fillStyle='#ffe9b4';g.fillText('航線 '+['A · 魚市','B · 茶屋','C · 堤岸'][helm],W*.52,H*.72)}
+ }
+ const v=g.createRadialGradient(W*.52,H*.43,H*.14,W*.52,H*.43,Math.hypot(W,H)*.58);v.addColorStop(0,'transparent');v.addColorStop(1,'#091725a6');g.fillStyle=v;g.fillRect(0,0,W,H);
+}
+function draw(W,H){if(act==='room'||act==='gate'){inset(W,H);return}if(act==='fp'){fp.render();return}
+ if(act==='port'&&!active){poster(W,H);return}if(act==='port'||act==='helm'||act==='ending'){harbor(W,H);return}
+ cam=clamp(x-W*.43,0,Math.max(0,wreckEnd+100-W));
+ ruins(W,H);
+ for(let i=0;i<9;i++){let a=W*(i*.15-.12)+Math.sin(t*.4+i)*28;g.fillStyle='#a7f9d80d';g.beginPath();g.moveTo(a,0);g.lineTo(a+22,0);g.lineTo(a+210,H);g.lineTo(a+110,H);g.fill()}
+ for(let i=0;i<48;i++){const a=i*105-cam*.29;if(a>-150&&a<W+90)building(i,a,H*.92,.72,true)}
+ for(let i=0;i<40;i++){const a=i*125-cam*.67;if(a>-180&&a<W+90)building(i+61,a,H*1.08,Math.min(1,H/510),false)}
+ g.save();g.globalCompositeOperation='screen';for(let i=0;i<7;i++){const a=(i+.3)*W/6+Math.sin(t*.4+i)*45,d=g.createLinearGradient(a,0,a+150,H*.85);d.addColorStop(0,'#c6ffe442');d.addColorStop(1,'transparent');g.fillStyle=d;g.beginPath();g.moveTo(a,0);g.lineTo(a+18,0);g.lineTo(a+262,H*.9);g.lineTo(a+96,H*.83);g.fill();}g.restore();
+ streets(W,H);cityDetail(W,H);const elapsedDive=t-entered,wu=elapsedDive<2?W*(.18+.096*elapsedDive):x-cam+W*.20+Math.sin(t*.8)*22,wv=lamp&&!leg?whaleDepth(x)*H/500-H*.16:H*.219+Math.sin(t)*10;
+ const ws=Math.min(W/555,H/278,2.85);
+ if(!leg)rearGate(W,H);
+ glow(wu+35,wv+20,166*ws,'#8be5c739');
+ if(!leg&&x<1050){
+   const a=wu+ws*118,blue=tint('#88ffd1aa','#6feeed00',a,wv,a,H*.52);
+   poly2(blue,[a-12,wv],[a+14,wv],[1040-cam,H*.45],[610-cam,H*.43]);
+ }
+ whale(wu,wv,ws);
+ for(let i=0;i<38;i++){const p=i%19,j=i<19?0:1,u=((W*(j*.52+.24)+p*7+t*(j?16:10))%(W+170))-45,v=H*(j?.36:.19)+Math.sin(p*.78+t*2)*9+(rnd(i)*20);g.fillStyle=j?'#abe2c568':'#c2eac887';g.beginPath();g.ellipse(u,v,3.5+rnd(i)*3,1.8,.1,0,7);g.moveTo(u-3,v);g.lineTo(u-8,v-3);g.lineTo(u-8,v+3);g.fill()}
+ for(let i=0;i<67;i++){let u=((rnd(i+50)*W-cam*.15+t*(4+i%8))%W+W)%W,v=((rnd(i+11)*H-t*(3+i%13))%H+H)%H;g.fillStyle=i%4?'#b1ead36e':'#e8fbdfb0';g.fillRect(u,v,1+i%3,1+i%2)}
+ 
+ if(leg===2){g.fillStyle=tint('#233c63','#e08874',0,0,0,H*.65);g.fillRect(0,0,W,H);g.fillStyle='#153b53';g.fillRect(0,H*.63,W,H*.37);g.fillStyle='#e9dcc3';g.fillRect(W*.21,H*.33,24,H*.32);g.fillStyle='#ffd78a';g.fillRect(W*.21-5,H*.31,34,12);g.save();g.translate(W*.21+12,H*.32);g.rotate(.26+Math.sin(t*1.4)*.21);g.fillStyle='#ffe8ac60';g.beginPath();g.moveTo(0,0);g.lineTo(W,-45);g.lineTo(W,65);g.fill();g.restore();let u=Math.max(W*.42,W*.85-(t-end)*W*.06);g.fillStyle='#122138';g.beginPath();g.moveTo(u-31,H*.63);g.lineTo(u+41,H*.63);g.lineTo(u+26,H*.67);g.lineTo(u-20,H*.67);g.fill();g.fillRect(u+2,H*.57,3,H*.06);glow(u+7,H*.57,36,'#ffe4a7ab');return}
+ for(let i=0;i<gates.length;i++){let u=gates[i]-cam;if(u<-120||u>W+120)continue;const calm=phase(i)<1.85;g.fillStyle=calm?'#69e5c12a':'#ffaf7544';g.fillRect(u-33,H*.45,66,H*.55);g.fillStyle=calm?'#b0fbdc':'#ffc18b';for(let j=0;j<16;j++){let v=H*.45+((j*29+t*(tookCore?-123:123))%(H*.55)+H*.55)%(H*.55);g.fillRect(u-33+rnd(j)*58,v,4,calm?7:22)}g.textAlign='center';g.font='bold 14px system-ui';g.fillText((tookCore?'‹‹ ':'')+(calm?'水流空隙':'急流')+(tookCore?'':' ››'),u,H*.45-9);
+ for(let j=0;j<4;j++){const v=H*(.50+j*.09),k=tookCore?-1:1,a=u+k*(t*50%32-16);stroke2(calm?'#bbffe8':'#ffc088',2,[a-k*6,v-6],[a,v],[a-k*6,v+6])}}
+ let u=core-cam;if(!tookCore&&u>-50&&u<W+50){glow(u,H*.52,60,'#ffd49bbb');g.fillStyle='#ffe3a8';g.save();g.translate(u,H*.52);g.rotate(t);g.fillRect(-8,-8,16,16);g.restore();g.textAlign='center';g.fillText('失落燈芯',u,H*.52-25)}
+ function beacon(a,b,label,lit){const u=a-cam,v=b*H/500;if(u<-100||u>W+100)return;glow(u,v,45,lit?'#ffe4a399':'#88ffe799');g.fillStyle=lit?'#ffe0a6':'#bcfff2';g.beginPath();g.moveTo(u,v-10);g.lineTo(u+8,v);g.lineTo(u,v+10);g.lineTo(u-8,v);g.fill();g.font='600 14px system-ui';g.textAlign='center';g.fillText(label,clamp(u,Math.min(W/2,g.measureText(label).width/2+6),Math.max(W/2,W-g.measureText(label).width/2-6)),v-18)}
+ if(cam+W>3450){
+ const u=3500-cam,v=H*.27,j=H*.57;
+ g.fillStyle=tint('#192e40','#101620',u,v,u,v+j);g.beginPath();g.moveTo(u,v+22);g.lineTo(u+1120,v);g.lineTo(u+1240,v+j*.36);g.lineTo(u+1090,v+j);g.lineTo(u+155,v+j);g.quadraticCurveTo(u+18,v+j*.8,u,v+22);g.fill();
+ g.strokeStyle='#b98a6677';g.lineWidth=3;g.stroke();
+ for(let i=0;i<16;i++){const a=u+80+i*66;if(a<-25||a>W+25)continue;g.fillStyle='#57646b40';g.fillRect(a,v+28,8,j-40);g.fillStyle='#132333';g.beginPath();g.arc(a+28,v+36,12,0,7);g.fill();g.strokeStyle='#b5977588';g.stroke();if(i%3===1)glow(a+28,v+36,37,'#f7954c65');}
+ if(!rescued){
+  beacon(crewX,crewY-32,'求救訊號 · 觀景艙',true);
+  if(tookCore&&!wreckOpen){
+   if(!batteryTaken)beacon(battery.x,battery.y,'備用電池 · 補氧',true);
+   beacon(power.x,power.y,'配電盤 · 需要電池',batteryTaken);beacon(bypass.x,bypass.y,'緊急旁通閥 · 捷徑',false);
+   const door=lockX-cam;g.fillStyle='#c5736580';g.fillRect(door-6,H*.25,12,H*.56);g.fillStyle='#ffd3ab';g.fillRect(door-9,H*.42,18,20);
+  }
+ }
+ if(rescued){
+  const a=wireX-82-cam,b=H*.325,j=H*.133,on=liveWire();
+  g.fillStyle=on?'#68b6ff43':'#6bdaaf25';g.fillRect(a,b,164,j);
+  g.strokeStyle=on?'#9fdcff':'#81d0af';g.lineWidth=2;
+  for(let i=0;i<4;i++){g.beginPath();g.moveTo(a,b+i*j/4);for(let k=0;k<12;k++)g.lineTo(a+k*14,b+i*j/4+Math.sin(k*2+t*28+i)*(on?8:1));g.stroke();}
+  beacon(4210,181,on?'漏電中 · 等藍光熄滅':'漏電捷徑 · 現在可通過',!on);
+  beacon(4365,325,'貨艙 · 安全繞路',true);
+  if(stuck)beacon(snagX,snagY-28,'船員卡住了 · 靠近扶他',true);
+  for(let i=0;i<7;i++){const p=3680+i*115-cam;glow(p,H*.70,20,'#79e9aa64');g.fillStyle='#6ee0a2';g.fillRect(p-3,H*.70,6,3);}
+ }
+ }
+ for(const [a,b,l,h] of terrain()){const u=a-cam,v=b*H/500,j=h*H/500;if(u>W+30||u+l<-30)continue;
+ g.fillStyle=tint('#214d58','#071b2d',u,v,u+l,v+j);g.fillRect(u,v,l,j);g.strokeStyle='#76afa76f';g.strokeRect(u+.5,v+.5,l-1,j-1);
+ for(let i=0;i<4;i++){const q=u+14+i*(l-19)/4,r=Math.min(l*.085,12),top=v+j*.43;g.fillStyle=i%3?'#061e2a':'#db9b5d';g.beginPath();g.moveTo(q-r,v+j*.76);g.lineTo(q-r,top);g.quadraticCurveTo(q,top-r*1.9,q+r,top);g.lineTo(q+r,v+j*.76);g.fill();if(!(i%3))glow(q,top+j*.15,r*3,'#ffbe7a60')}
+ g.strokeStyle='#a1c6a344';g.beginPath();g.moveTo(u,v+j*.28);g.lineTo(u+l,v+j*.28);g.moveTo(u,v+j*.83);g.lineTo(u+l,v+j*.83);g.stroke();
+ g.fillStyle='#508786';g.fillRect(u-4,v,l+8,5);bricks(u,v,l,j,a>=3500)}
+ memoryStreet(W,H);slipstream(W,H);discoveryPaint(W,H);
+ for(let i=0;i<12;i++){const a=110+i*45,u=a-cam,v=H*(.34+.027*Math.sin(i*.6));if(Math.abs(u-wu)<W*.34&&u>0&&u<W){glow(u,v,38,'#88edcc88');g.fillStyle='#cffff0';g.fillRect(u-3,v-1,6,2);}}
+ if(splash>0){g.fillStyle='rgba(183,244,239,'+Math.min(.8,splash*.75)+')';for(let i=0;i<31;i++){const r=(1-splash)*Math.max(W,H)*.7;g.beginPath();g.arc(W*.48+Math.cos(i*2.4)*r,H*.45+Math.sin(i*2.4)*r,2+rnd(i)*7,0,7);g.fill();}}
+ if(!leg){
+  beacon(410,252,'潮燈',!!lamp);for(const [i,m] of marks.entries())beacon(m.x,m.y,m.name+(found.has(i)?' ✓':''),found.has(i));
+  for(const a of airVents){if(a.x-cam<-60||a.x-cam>W+60)continue;beacon(a.x,a.y,'氣泡 · 補氧',true);for(let i=0;i<7;i++){let yy=((t*27+i*11)%66);g.strokeStyle='#b9fff6a3';g.beginPath();g.arc(a.x-cam+Math.sin(i*2+t)*13,a.y*H/500+10-yy,2+i%3,0,7);g.stroke()}}
+  for(const [i,a] of critters.entries()){const u=a.x-cam,v=a.y*H/500;if(u<-60||u>W+60)continue;glow(u,v,30,hunt()?'#ff9ba381':'#918dce70');g.fillStyle=hunt()?'#f9a5a8':'#9097cb';g.beginPath();g.ellipse(u,v,12,7,0,Math.PI,Math.PI*2);g.fill();g.strokeStyle=g.fillStyle;for(let j=-2;j<=2;j++){g.beginPath();g.moveTo(u+j*4,v);g.quadraticCurveTo(u+j*4+Math.sin(t*7+i+j)*6,v+8,u+j*4,v+15);g.stroke()}}
+  if(t-scanAt<2.4){const age=t-scanAt,r=24+age*225;g.strokeStyle='rgba(166,255,231,'+(.48*(1-age/2.4))+')';g.beginPath();g.ellipse(scanX-cam,scanY*H/500,r,r*.55,0,7);g.stroke();const target=!lamp?[410,252]:tookCore?(wreckOpen?[crewX,crewY]:batteryTaken?[power.x,power.y]:[battery.x,battery.y]):(marks.filter((m,i)=>!found.has(i)).map(m=>[m.x,m.y])[0]||[core,260]);beacon(clamp(target[0],cam+85,cam+W-85),target[1],'聲納 '+(target[0]<x?'←':'→'),true)}
+ }
+ const bx=bridge-cam;if(bx>-110&&bx<W+110){const v=H*.49;g.fillStyle=burst>0?'#efbf81':'#2b635f';for(let i=-8;i<=8;i++)if(burst>0||Math.abs(i)>5)g.fillRect(bx+i*10,v+Math.abs(i)*2,9,8);if(burst){for(const sign of [-1,1]){
+ const a=bx+sign*78;stroke2('#ffe2a4',3,[a,v+20],[a,v-44]);glow(a,v-44,30,'#ffb94abc');dot(a,v-44,5,'#fff2bc');
+ for(let j=0;j<8;j++){const m=bx+sign*10*j;stroke2('#ffce88',1.5,[m,v+j*2],[m,v-16-j*2],[m+sign*10,v-18-j*2])}
+ }}if(!burst){const mist=g.createLinearGradient(bx-36,0,bx+36,0);mist.addColorStop(0,'transparent');mist.addColorStop(.5,'#6cd9c545');mist.addColorStop(1,'transparent');g.fillStyle=mist;g.fillRect(bx-36,H*.25,72,H*.57)}beacon(bridge,196,burst>0?'舊橋重現':'斷橋 · F 潮燈',burst>0)}
+ if(leg){beacon(1375,300,'逆潮封街 · 改走下層',true);beacon(tea,153,'茶屋後門 · 上浮',true);tideFront(W,H)}
+ if(burst>0){g.fillStyle='#ffca8820';g.fillRect(0,0,W,H);for(let i=0;i<40;i++){const u=i*108-cam;glow(u,H*.81,53,'#ffc27868');g.fillStyle='#ffcf84';g.fillRect(u,H*.81,5,10)}}
+ const px=x-cam,py=y*H/500;
+ if((auto&&trail.length>0)||keys.has('shift')&&(keys.has('d')||keys.has('a')||keys.has('w')||keys.has('s')||['arrowleft','arrowright','arrowup','arrowdown'].some(k=>keys.has(k)))){
+ const dx=auto&&trail.length?(leg?-1:1):+(keys.has('d')||keys.has('arrowright'))-+(keys.has('a')||keys.has('arrowleft')),dy=+(keys.has('s')||keys.has('arrowdown'))-+(keys.has('w')||keys.has('arrowup'));
+ for(let i=0;i<9;i++){const d=14+(i*9+t*160)%78;g.fillStyle='rgba(176,249,226,'+(.7-d/140)+')';g.beginPath();g.ellipse(px-d*dx+Math.sin(i*9)*6,py-d*dy+Math.cos(i*9)*6,2.6,1.6,0,0,7);g.fill();}
+ }
+ if(rescued){const a=escortX-cam,b=escortY*H/500;g.strokeStyle='#ffcf8d8d';g.beginPath();g.moveTo(px,py);g.quadraticCurveTo((a+px)/2,(b+py)/2+9,a,b);g.stroke();glow(a,b,28,'#ffba6198');g.fillStyle='#ffc280';g.beginPath();g.ellipse(a,b,9,6,.18,0,7);g.fill();g.fillStyle='#442d42';g.fillRect(a-5,b-3,6,4);}
+ glow(px,py,burst>0?78:35,'#b4ffddbd');g.fillStyle=inv>0?'#ffb98b':'#dfffee';g.beginPath();g.ellipse(px,py,9,6,.15,0,7);g.fill();g.fillStyle='#123e55';g.fillRect(px+2,py-3,6,4);
+ g.save();g.translate(px,py);if(keys.has('a')||keys.has('arrowleft')||(leg&&auto&&t>=manualUntil))g.scale(-1,1);
+ if(Math.abs(flight.vx)>255&&(boostTime>0||flight.kick||keys.has('shift'))){
+ const jet=g.createLinearGradient(-10,0,-86,0);jet.addColorStop(0,'#dafff7');jet.addColorStop(.4,'#38eff3aa');jet.addColorStop(1,'#31bfff00');
+ g.fillStyle=jet;g.beginPath();g.moveTo(-10,-5);g.lineTo(-86,Math.sin(t*35)*3);g.lineTo(-10,5);g.fill();
+ }
+ g.fillStyle='#0c3041';g.fillRect(-15,-4,6,9);g.fillRect(-5,-11,8,5);g.fillStyle='#ffc772';g.fillRect(-4,-10,5,3);g.beginPath();g.ellipse(0,0,12,7,0,0,7);g.fill();g.strokeStyle='#492f36';g.lineWidth=1.6;g.stroke();g.fillStyle='#245468';g.beginPath();g.arc(5,-1,4,0,7);g.fill();g.fillStyle='#c2fffa';g.fillRect(4,-3,2,2);g.fillRect(-7,-2,4,1);g.restore();
+ if(leg)foam(W,H);ripple(W,H);kelp(W,H);wakePaint(W,H);if(leg)signalPanel(W,H);
+ if(flight.drag){let a=flight.drag.a,v=flight.drag.b;g.strokeStyle='#c7fff5a0';g.beginPath();g.arc(a,v,35,0,7);g.stroke();dot(a+flight.axisX*28,v+flight.axisY*28,13,'#d2ffdfbf')}
+ if(surge>0){g.save();g.globalAlpha=Math.min(1,surge*2);g.fillStyle='#edffca';g.font='bold 16px system-ui';g.textAlign='center';g.fillText('乘流 × '+currentBonus+'   氧氣 +6',clamp(px,90,W-90),Math.max(110,py-54));g.restore()}
+ if(flash>0){g.fillStyle='rgba(255,154,116,'+(flash*.32)+')';g.fillRect(0,0,W,H)}
+}
+let end=0;
+function signalPanel(w,h){
+ const fork=forkReady()&&!lane,ring=leg&&bellStage<3;
+ if(!fork&&!ring)return;
+ const ready=phase(0)<1.85;
+ g.save();g.translate(w*.5,h*(h<480?.38:.41));
+ const col=ring?'#ffdf99':ready?'#8affe1':'#ffc679';
+ g.fillStyle='#061828ec';g.fillRect(-130,-29,260,58);
+ g.fillStyle=col;g.textAlign='center';g.font='bold 16px system-ui';
+ g.fillText(ring?'第'+['','一','二'][bellStage]+'聲鐘 · 逆潮將至':ready?'潮眼開啟 · 衝刺！':'跟鯨走  /  等青光再衝',0,-4);
+ if(ring){for(let i=0;i<3;i++)dot(i*24-24,13,4,i<bellStage?col:'#425560')}
+ else{g.fillStyle='#345766';g.fillRect(-112,10,224,4);g.fillStyle=col;g.fillRect(-112,10,224*clamp((t-forkSince)/1.48,0,1),4)}
+ g.restore()
+}
+// Real-time steering. Shared world coordinates/colliders with the original sunken city.
+const flight={vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),last:-9,caption:'',whale:0,wx:0,wy:0,cross:0,hold:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:'',scoreBest:0};
+const discovery={seed:0,eddy:false,pocket:false,returnUsed:false,revealUntil:0,glimpse:false,route:'',surgeUntil:0,impactUntil:0};
+function resetDiscovery(){Object.assign(discovery,{seed:Math.random()*Math.PI*2,eddy:false,pocket:false,returnUsed:false,revealUntil:0,glimpse:false,route:'',surgeUntil:0,impactUntil:0})}
+const pocket={x:1515,y:365};
+function discoveryStep(lastX,dt){
+ if(!lamp)return;
+ if(!leg&&!tookCore&&x>460&&x<860&&!discovery.eddy&&y>253&&keys.has('shift')&&phase(0)<1.85){
+  discovery.eddy=true;discovery.route='潮眼捷徑';discovery.surgeUntil=t+1.1;ox=Math.min(100,ox+8);currentBonus++;flightAward('tidal-jet','借潮加速',85);say('青色潮眼 · 借潮加速',1.25);
+ }
+ if(!leg&&!tookCore&&x>420&&x<1000&&passWake()&&!discovery.route){discovery.route='鯨光航道';}
+ if(!leg&&!tookCore&&!discovery.glimpse&&x>1350&&x<1690){discovery.glimpse=true;discovery.revealUntil=t+2.8;ping(pocket.x,pocket.y,'#ffdaa0');tone(349,.5)}
+ if(!leg&&!tookCore&&!discovery.pocket&&Math.hypot(x-pocket.x,y-pocket.y)<45&&(burst>0||t-scanAt<4.2)){
+  discovery.pocket=true;ox=Math.min(100,ox+18);flightAward('air-memory','找到舊城氣室',110);say('舊城氣室 · 回程仍可補氧。',2.2);
+ }
+ if(leg&&discovery.pocket&&!discovery.returnUsed&&Math.hypot(x-pocket.x,y-pocket.y)<66){discovery.returnUsed=true;ox=Math.min(100,ox+24);timeout=Math.min(limit+10,timeout+7);flightAward('memory-return','記憶中的捷徑',90);say('找到氣室！補氧並爭取 7 秒。',2.1)}
+}
+function discoveryPaint(w,h){
+ if(!lamp||(!leg&&tookCore))return;const u=pocket.x-cam,v=pocket.y*h/500;
+ if(u<-90||u>w+90)return;
+ const visible=discovery.pocket||burst>0||t-scanAt<4.2||t<discovery.revealUntil;
+ if(visible&&(!leg||discovery.pocket)){
+  g.save();glow(u,v,visible?49:14,'#ffdb885e');g.strokeStyle='#ffdba9b0';g.lineWidth=2;g.beginPath();g.arc(u,v,17,Math.PI,Math.PI*2);g.stroke();g.fillStyle='#d6ad6a6e';g.fillRect(u-17,v,34,9);for(let i=0;i<6;i++){g.strokeStyle='#d9fff5aa';g.beginPath();g.arc(u+Math.sin(t+i)*10,v-((t*21+i*9)%34),2+i%3,0,7);g.stroke()}g.restore();
+ }
+}
+const seaAssist={contactUntil:-99,clearFor:1,recoverUntil:0,blockedFor:0,bridgeFor:0,manualUntil:0,goal:'',nudge:0};
+function resetSeaAssist(){Object.assign(seaAssist,{contactUntil:-99,clearFor:1,recoverUntil:0,blockedFor:0,bridgeFor:0,manualUntil:0,goal:'',nudge:0})}
+const lightRun={aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false};
+function resetFlight(){
+ resetSeaAssist();resetDiscovery();
+ Object.assign(flight,{vx:0,vy:0,kick:0,lock:0,shift:false,chain:0,best:0,points:0,passes:new Set(),failed:new Set(),last:-9,caption:'',whale:0,cross:0,drag:null,axisX:0,axisY:0,path:[],planAt:0,goalKey:''});
+ Object.assign(lightRun,{lastAim:.32,moved:-99,aim:.32,progress:0,clock:0,engaged:false,done:false,correct:false});
+ try{flight.scoreBest=Number(window.localStorage.getItem('tide-flight-best'))||0}catch{}
+}
+function flightAward(key,label,points){
+ if(flight.passes.has(key))return;flight.passes.add(key);flight.chain++;flight.best=Math.max(flight.best,flight.chain);
+ flight.points+=points+10*Math.min(5,flight.chain-1);flight.caption=label+'  ×'+flight.chain;flight.last=t;
+ ping(x,y,'#ffe4a9');tone(390+80*Math.min(6,flight.chain),.18)
+}
+function flightDamage(key){
+ if(flight.failed.has(key))return;flight.failed.add(key);flight.chain=0;ox=Math.max(0,ox-4);flash=.57;hit++;tone(140,.28);flight.last=t;flight.caption='擦過潮眼 −4%　還能繼續'
+}
+function routeNow(){
+ if(leg)return stuck?[snagX,snagY,'安全繩']:[tea,153,'茶屋後門'];
+ if(!lamp)return [410,252,'潮燈'];
+ return destination()
+}
+function whaleDepth(a){return 176+30*Math.sin(a/175+t*.63)+13*Math.sin(a/87)}
+function pulseGates(){
+ return (leg?[[2670,195,-1],[2360,296,1],[1205,295,1],[672,191,-1]]:
+ [[602,207,-1],[1772,310,1],[2750,202,-1]]).map(([a,b,n],i)=>({a,b:b+21*Math.sin(t*1.2+i+discovery.seed),n,id:(leg?'r':'o')+i}))
+}
+function drive(dt){
+ const lastX=x,goal=routeNow(),left=keys.has('a')||keys.has('arrowleft'),right=keys.has('d')||keys.has('arrowright'),
+ up=keys.has('w')||keys.has('arrowup'),down=keys.has('s')||keys.has('arrowdown');
+ const dx=clamp(+right-+left+flight.axisX,-1,1),dy=clamp(+down-+up+flight.axisY,-1,1),turbo=keys.has('shift');
+ flight.lock=Math.max(0,flight.lock-dt);flight.kick=Math.max(0,flight.kick-dt);
+ if(turbo&&!flight.shift&&flight.lock<=0){flight.kick=.35;flight.lock=.8;tone(244,.12);ping(x,y,'#bcfbff')}
+ flight.shift=turbo;
+ const key=[...goal.slice(0,2),leg,!!burst,whalePath,floodTime()].join(':');
+ if(key!==flight.goalKey||t>flight.planAt){flight.goalKey=key;flight.planAt=t+.55;flight.path=(!burst&&x<2416&&goal[0]>2484)?plot(2400,190):(!burst&&x>2484&&goal[0]<2416)?plot(2500,190):plot(goal[0],goal[1])}
+ const goalId=goal.slice(0,2).join(':');if(goalId!==seaAssist.goal){seaAssist.goal=goalId;seaAssist.blockedFor=seaAssist.bridgeFor=seaAssist.recoverUntil=0}
+ if(Math.abs(dy)>.12||Math.abs(dx)>.12)seaAssist.manualUntil=t+.65;
+ const aimDir=Math.sign(goal[0]-x),sail=auto?clamp((goal[0]-x)*2.4,leg?-285:-205,leg?285:205):0,
+ face=dx||aimDir||(!leg?1:-1),speed=flight.kick?720:turbo?445:335;
+ const handsOff=auto&&t>=seaAssist.manualUntil&&!dx&&!dy;
+ // Ordinary steering remains with the player. Only correct missed objective depth or recover from sustained contact.
+ let assistY=0,recoveryX=null;
+ if(handsOff&&Math.abs(goal[0]-x)<165)assistY=clamp((goal[1]-y)*2.6,-160,160);
+ if(handsOff&&t<seaAssist.recoverUntil){
+  const p=flight.path.find(n=>Math.hypot(n[0]-x,n[1]-y)>23);
+  if(p){recoveryX=clamp((p[0]-x)*5,-205,205);assistY=clamp((p[1]-y)*7,-205,205)}
+  else if(Math.abs(x-bridge)>65){recoveryX=0;assistY=seaAssist.nudge*145;}
+ }
+ // A true story gate still rewards early F; after a short wait the helper uses the same ability, never teleports through it.
+ const bridgeAhead=leg?x>=2484&&x<2534:x<=2416&&x>2366;
+ if(handsOff&&lamp&&!burst&&bridgeAhead){seaAssist.bridgeFor+=dt;if(seaAssist.bridgeFor>2.2){boost();seaAssist.bridgeFor=0;say('潮燈照亮斷橋 · 下次可提前按 F。',2)}}else seaAssist.bridgeFor=0;
+ const tow=(passWake()&&!tookCore?1.24:1)*(t<discovery.surgeUntil?1.38:1);
+ let tx=dx?dx*speed*(boostTime>0?1.14:1)*tow:sail*(turbo?2.2:1)*tow;
+ if(flight.kick&&!dx)tx=face*speed;
+ if(recoveryX!==null&&!turbo)tx=recoveryX;
+ const drift=(tookCore?-1:1)*(!leg?50:73)*(y>227&&gates.some((v,i)=>Math.abs(x-v)<100&&phase(i)<1.85)?1:0);
+ const pull=leg&&Math.abs(x-2100)<730?Math.sin(x*.008+t*1.7)*43:0;
+ flight.vx+=(tx+drift-flight.vx)*(1-Math.exp(-9*dt));flight.vy+=(dy*(turbo?365:282)+assistY+pull-flight.vy)*(1-Math.exp(-12*dt));
+ const n=Math.max(1,Math.ceil(Math.max(Math.abs(flight.vx),Math.abs(flight.vy))*dt/4));let blocked=false;
+ for(let j=0;j<n;j++){
+  const u=clamp(x+flight.vx*dt/n,72,leg&&immersive?3560:!tookCore?3480:!wreckOpen?lockX-14:wreckEnd),v=clamp(y+flight.vy*dt/n,127,401);
+  if(clearAt(u,y)&&(burst>0||!((x<=2416&&u>2416)||(x>=2484&&u<2484))))x=u;else if(Math.abs(u-x)>.01){blocked=true;flight.vx=0}
+  if(clearAt(x,v))y=v;else if(Math.abs(v-y)>.01){blocked=true;flight.vy=0}
+ }
+ if(blocked){
+  seaAssist.blockedFor+=dt;
+  if(t>=seaAssist.contactUntil&&seaAssist.clearFor>.35&&Math.abs(x-bridge)>47){
+   seaAssist.contactUntil=t+2.2;ox=Math.max(1,ox-3);hit++;flight.chain=0;flight.kick=0;flash=.48;discovery.impactUntil=t+.16;flight.caption='擦撞 −3% · 調整深度';flight.last=t;ping(x,y,'#ffc3a0');tone(140,.18);
+  }
+  seaAssist.clearFor=0;
+  if(handsOff&&seaAssist.blockedFor>.28){seaAssist.recoverUntil=t+1.9;seaAssist.nudge=y>250?-1:1;}
+ }else {seaAssist.clearFor+=dt;seaAssist.blockedFor=Math.max(0,seaAssist.blockedFor-dt*.6);}
+ // Keep recovery alive until a missed waypoint becomes reachable.
+ if(handsOff&&Math.abs(x-lastX)<.5&&Math.abs(goal[0]-x)>65&&Math.abs(x-bridge)>65){seaAssist.blockedFor+=dt;if(seaAssist.blockedFor>.6){seaAssist.recoverUntil=t+1.8;seaAssist.nudge=y>250?-1:1}}
+ const p=flight.path.find(n=>Math.hypot(n[0]-x,n[1]-y)>24);
+ guide=blocked&&Math.abs(x-bridge)<65?'潮燈 F · 照出斷橋':blocked?(p&&p[1]>y?'往下潛，繞過屋頂 ↓':'往上浮，繞過屋頂 ↑'):
+ !lamp?'↑ ↓ 調深度 · 穿過發光的潮燈':leg?'金色航標 · 回到茶屋':x<840?'上層鯨尾流 / 下層青光急流':'金色航標 · 自由探索';
+ flightGuide=goal;
+ for(const gate of pulseGates()){
+  if((lastX-gate.a)*(x-gate.a)>0||Math.abs(x-lastX)<.01||flight.passes.has(gate.id)||flight.failed.has(gate.id))continue;
+  if(Math.abs(y-gate.b)<39){flightAward(gate.id,'穿過潮眼',80);ox=Math.min(100,ox+5);shortcut=true}
+  else if(burst){flightAward(gate.id,'穿越幻潮',45)}
+  else flightDamage(gate.id)
+ }
+ if(!leg&&lamp&&!tookCore&&passWake()&&Math.abs(x-lastX)>.01){
+  flight.whale+=dt;if(flight.whale>=.48){const id='w'+Math.floor(x/420);if(!flight.passes.has(id)){flightAward(id,'借鯨尾流',65);ox=Math.min(100,ox+7);flight.whale=0}}
+ }else flight.whale=Math.max(0,flight.whale-dt*.4);
+ if(tookCore&&!leg&&!immersive&&!wreckOpen)guide=batteryTaken?'靠近配電盤 · 或轉旁通閥':'選電池補氧，或耗氧轉閥門';
+ if(stuck&&near(snagX,snagY,46))guide='船員卡住 · 靠近綠標扶他';
+ return lastX
+}
+let flightGuide=null;
+function passWake(){return lamp&&x<3100&&Math.abs(y-whaleDepth(x))<29}
+function gather(){
+ if(leg){if(stuck&&near(snagX,snagY,63)||!stuck&&near(tea,153,62)){interact();return}return}
+ if(!lamp&&near(410,252,57)||!tookCore&&(marks.some((m,i)=>!found.has(i)&&near(m.x,m.y,48))||found.size===3&&near(core,260,56))){interact();return}
+ if(tookCore&&!immersive&&!wreckOpen&&(!batteryTaken&&near(battery.x,battery.y,60)||batteryTaken&&near(power.x,power.y,54)||near(bypass.x,bypass.y,52)))interact();
+ if(tookCore&&!immersive&&wreckOpen&&!rescued&&near(crewX,crewY,45))interact()
+}
+function wakePaint(w,h){
+ const k=h/500;g.save();
+ if(lamp&&!leg&&!tookCore&&x<3100){
+  const a=Math.max(310,x-250),b=Math.min(3150,x+600);
+  g.lineWidth=2;g.strokeStyle='#baffe8b0';g.setLineDash([3,12]);g.beginPath();
+  for(let u=a;u<=b;u+=12){let v=whaleDepth(u)*k;if(u===a)g.moveTo(u-cam,v);else g.lineTo(u-cam,v)}g.stroke();g.setLineDash([]);
+  for(let i=0;i<6;i++){const u=a+((t*82+i*85)%(Math.max(1,b-a)));dot(u-cam,whaleDepth(u)*k,2,'#fff9c9')}
+ }
+ for(const q of pulseGates()){
+  const a=q.a-cam,v=q.b*k;if(a<-30||a>w+30)continue;const spent=flight.passes.has(q.id)||flight.failed.has(q.id);
+  g.globalAlpha=spent?.26:1;const col=leg?'#ffd090':'#80ffe1';
+  g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.ellipse(a,v,11,36*k,.04,0,7);g.stroke();
+  for(const sign of [-1,1]){
+   g.strokeStyle=burst?'#baefd74a':'#f7837eb0';g.lineWidth=2;g.beginPath();
+   for(let i=0;i<32;i++){const yy=v+sign*(40*k+i*7);const xx=a+Math.sin(i*.66+t*4)*4;if(!i)g.moveTo(xx,yy);else g.lineTo(xx,yy)}g.stroke()
+  }
+  g.globalAlpha=1
+ }
+ const goal=routeNow(),ax=goal[0]-cam,ay=goal[1]*k;
+ if(ax<-16||ax>w+16){const a=clamp(ax,22,w-22);g.fillStyle='#082637d9';g.beginPath();g.arc(a,ay,16,0,7);g.fill();g.textAlign='center';g.font='bold 18px sans-serif';g.fillStyle='#ffe6a8';g.fillText(ax<0?'◀':'▶',a,ay+6)}
+ if(flight.path.length){g.fillStyle='#fff0bb';for(let j=3;j<Math.min(17,flight.path.length);j+=3){const p=flight.path[j];dot(p[0]-cam,p[1]*k,j===15?3:1.5,'#ffdf98c7')}}
+ if(t-flight.last<1.15){g.textAlign='center';g.font='bold 15px system-ui';g.fillStyle='#fff7c3';g.fillText(flight.caption,clamp(x-cam,100,w-100),clamp(y*k-40,65,h-80))}
+ g.restore()
+}
+function towerTarget(){return .67+.055*Math.sin(lightRun.clock*1.1)+.033*Math.sin(lightRun.clock*1.92+.5)}
+function steerTower(dt){
+ const up=keys.has('w')||keys.has('arrowup')||keys.has('arrowleft'),down=keys.has('s')||keys.has('arrowdown')||keys.has('arrowright');
+ lightRun.clock+=dt;
+ if(down||up){lightRun.engaged=true;lightRun.aim=clamp(lightRun.aim+(+down-+up)*dt*.40,.18,.83)}
+ if(Math.abs(lightRun.aim-(lightRun.lastAim??.32))>.008){lightRun.lastAim=lightRun.aim;lightRun.moved=lightRun.clock}const aim=towerTarget(),ok=lightRun.engaged&&helm===2&&lightRun.clock-(lightRun.moved??-99)<1.8&&Math.abs(lightRun.aim-aim)<.048;
+ lightRun.correct=ok;if(ok)lightRun.progress=Math.min(1,lightRun.progress+dt*.28);
+ if(lightRun.progress>=1&&!lightRun.done){lightRun.done=true;flightAward('tower','領航完成',130);interact();return}
+ showHud('引航 '+Math.round(lightRun.progress*100)+'%',helm!==2?'F 換航線 · 魚市已沉沒，尋找新港口':'上下鍵或拖動燈光，照住移動的船');
+}
+function drawLock(w,h){
+ const bx=w*(.84-.28*lightRun.progress),v=towerTarget()*h;
+ g.save();g.strokeStyle=lightRun.correct?'#b6ffd5':'#ffe3a8';g.lineWidth=2;
+ g.beginPath();g.ellipse(bx,v,26,18,0,0,7);g.stroke();
+ g.fillStyle='#062337dd';g.fillRect(bx-38,v+23,76,7);g.fillStyle='#90ffd2';g.fillRect(bx-38,v+23,lightRun.progress*76,7);
+ g.restore()
+}
+
+function boost(){if(!active||act!=='sea')return;if(!lamp){say('先拾起前方的潮燈。');return}if(burst){burst=cool=0;if(!clearAt(x,y)){burst=.15;return}return}ping(x,y,'#ffe5aa');burst=5;cool=5;boostTime=2.2;lampAt=t;tone(392,.45)}
+function step(dt,W){
+ if(!active)return;run+=dt;
+ if(act==='sea'&&leg&&bellStage<3){
+  $('fork').hidden=$('path').hidden=true;$('pilot').hidden=false;
+  const next=Math.min(3,1+Math.floor((t-bellStart)/.48));
+  if(next>bellStage){bellStage=next;tone(next===2?330:523,.7);if(next===3){ping(x,y,'#fff6a3');say('第三聲鐘！向左過橋，從茶屋後門撤離。',1.6)}}
+  if(bellStage<3&&timeout>=limit){showHud('逆潮將至','聽見第三聲鐘，跟著回流撤離。');return}
+ }
+ if(act!=='fp')$('fork').hidden=$('path').hidden=true;else $('pilot').hidden=true;
+ $('pilot').toggleAttribute('data-on',auto);
+ $('pilot').hidden=act!=='sea';
+ if(act==='gate'){showHud('水閘 · 退潮','石階露出，通往水下的另一座燈港。');if(t-entered>2)dive(true);return}
+ if(act==='room'){if(burst){flight.hold+=dt;if(flight.hold>.65){interact();return}}showHud('茶屋 · 舊時光',burst?'舊窗亮起 · 線索顯影中':'F 照亮已熄滅的燈');return}
+ if(act==='sea'){surge=Math.max(0,surge-dt);seaTime+=dt;boostTime=Math.max(0,boostTime-dt);if(t-entered>1.9&&!whalePath){whalePath=true;routeKey='';tone(540)}}
+ if(act==='fp'){fp.frame(dt);return}splash=Math.max(0,splash-dt);cool=Math.max(0,cool-dt);burst=Math.max(0,burst-dt);inv=Math.max(0,inv-dt);flash=Math.max(0,flash-dt*3);
+ const right=keys.has('d')||keys.has('arrowright'),left=keys.has('a')||keys.has('arrowleft'),up=keys.has('w')||keys.has('arrowup'),down=keys.has('s')||keys.has('arrowdown');
+ if(act==='port'){portZ=clamp(portZ+(+up-+down)*dt*4.3,0,18);heading=clamp(heading+(+right-+left)*dt,-.52,.52);const next=portStops.find((p,i)=>!portLights.has(i));showHud('港燈 '+portLights.size+'／3',next?(Math.abs(portZ-next.z)<2?'按 E 點亮'+next.name+(next.z===4?'，閱讀那封信':''):'往'+(next.z<portZ?'後':'前')+'走，找'+next.name+'的港燈'):'到堤岸絞盤旁按 E 下潛');return}
+ if(act==='helm'){steerTower(dt);return}
+ if(act==='ending'){$('touch').hidden=true;$('pause').hidden=true;showHud('返航成功'+chapterBadge(),t-ending<1.2?'船長收到訊號，正在轉舵。':'燈塔已引導船進港。');if(t-ending>5.5)debrief();return}
+ if(!burst&&!clearAt(x,y)){burst=.15}
+ let dir=Number(right)-Number(left);const flow=tookCore?-1:1;
+ const lastX=drive(dt);discoveryStep(lastX,dt);gather();if(act!=='sea')return;
+ checkWake(lastX);$('touch').toggleAttribute?.('data-sea',true);
+ for(let i=0;i<gates.length;i++){let d=x-gates[i];if(Math.abs(d)<34&&y>225&&inv===0){if(phase(i)>=1.85&&!burst){hit++;inv=1.5;flash=.55;ox=Math.max(0,ox-4);flight.vx*=.55;ping(x,y,'#ffc3a0');tone(130,.25)}else if(Math.abs(d)<12)shortcut=true}}
+ if(!leg){
+  ox=Math.max(0,ox-dt*(tookCore?.44:.7));
+  if(airVents.some(a=>Math.hypot(a.x-x,a.y-y)<47))ox=Math.min(100,ox+dt*42);
+  for(const a of critters){
+   if(hunt()&&Math.hypot(x-a.x,y-a.y)<355){const d=Math.max(1,Math.hypot(x-a.x,y-a.y));a.x+=(x-a.x)/d*92*dt;a.y+=(y-a.y)/d*92*dt}
+   else{a.x+=(a.home+Math.sin(t*.9+a.home)*51-a.x)*dt*.7;a.y+=Math.sin(t*1.6+a.home)*21*dt}
+   if(Math.hypot(x-a.x,y-a.y)<22&&!inv){ox=Math.max(0,ox-7);inv=1.8;flash=.65;say('撞上深海生物！氧氣 −7%。',2);tone(130,.3)}
+  }
+  if(ox<=0){diveFailures++;panel('氧氣耗盡','從最近的安全點繼續，港燈與已取得的線索都會保留。','重試深潛',()=>dive(false));return}
+ }
+ if(rescued){
+  if(!which&&x<4360&&x>3770&&y>=283)which='貨艙';
+  if(!freed&&!stuck&&x<snagX+24&&x>snagX-39&&y>289){stuck=true;which='貨艙';escortX=snagX;escortY=snagY;say('船員的安全繩卡住了！靠近綠標就能扶他。',4);tone(200)}
+  if(!which&&x<wireX&&x>3770&&y<229)which='漏電捷徑';
+  if(liveWire()&&inWire()&&inv===0){ox=Math.max(0,ox-8);inv=1.8;flash=.65;say('漏電！氧氣 −8%，等藍光熄滅再游。',2);tone(130,.3)}
+  if(!stuck){const f=1-Math.exp(-5.8*dt);escortX+=(x+(dir||-1)*-22-escortX)*f;escortY+=(y+8-escortY)*f;}
+ }
+ cam=clamp(x-W*.43,0,Math.max(0,wreckEnd+100-W));
+ if(leg){ox=Math.max(0,ox-dt*.45);if(!returnSave&&x<2380&&!stuck){returnSave=[x,y];say('你和船員已越過斷橋。下次可從這裡繼續。',2)}
+ breakingWave(dt);timeout-=dt;if(timeout<=0||ox<=0){retries++;panel(ox<=0?'氧氣耗盡':'潮水追上來了',returnSave?'從橋後的安全點繼續，船員、燈芯和刻印都會保留。':'從觀景艙旁重試，船員已獲救，不用重新找燈芯。','重試撤離',()=>{[x,y]=returnSave||(immersive?[3500,185]:[crewX,crewY]);escortX=x;escortY=y;stuck=false;freed=!!returnSave;ox=100;armReturn(false);resume()});return}}
+ const m=marks.findIndex((a,i)=>!found.has(i)&&near(a.x,a.y));
+ const next=marks.find(a=>!found.has(marks.indexOf(a)));
+ const hint=leg?(near(tea,153)?'靠近茶屋後門即可上浮':'往左回茶屋 · 斷橋按 F · 紫橘色急流變青再過')
+ :!lamp?'靠近潮燈即可拾起':m>=0?'靠近讀取 '+marks[m].name+' 的航線刻印':near(core,260)?(found.size===3?'靠近取回燈芯':'先集齊三處航線刻印'):Math.abs(x-bridge)<155&&!burst?'按 F 讓舊橋重現，再游過去':next?'找 '+next.name+' 的刻印（'+(next.x<x?'左':'右')+'方）· 上層較安全':'前往最右側取回燈芯';
+ const wreckHint=wreckOpen?'觀景艙已打開 · 往右上找船員（E）':batteryTaken?'電池已取回 · 往右上的配電盤按 E':'往右進沉船 · 下層找電池，或直接到艙門旁轉旁通閥';
+ showHud(leg?'撤離 '+Math.ceil(timeout)+' 秒 · 氧氣 '+Math.ceil(ox)+'%':(tookCore?'沉船救援':'刻印 '+found.size+'／3')+' · 氧氣 '+Math.ceil(ox)+'%',stuck?'回貨架旁 · 靠近即可扶船員':leg&&x>3700?(y<229?(liveWire()?'捷徑：通電中，先等藍光熄滅':'捷徑：已斷電，可向左游'):'貨艙：跟綠燈繞過貨架，留意船員'):tookCore&&!rescued?wreckHint:hint);
+ $('scan').textContent=t-scanAt<5?'聲納 '+Math.ceil(5-t+scanAt):'聲納';
+ $('boost').textContent=act==='helm'?'換航線':burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F';
+}
+function loop(ms){const dt=Math.min(.04,(ms-last)/1000);last=ms;if(active||act==='port')t+=dt;let W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H)));if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);step(dt,W);scoreMusic();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();fade(W,H);requestAnimationFrame(loop)}
+function showHud(a,b){$('use').hidden=act==='helm'||act==='room'||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive);if(act==='sea'&&guide&&(guide.startsWith('E ')||guide.startsWith('F '))){noteUntil=0;b=guide}else if(act==='sea'&&guide)b=guide;
+ if(act==='sea'&&!leg&&guide.startsWith('E ')&&lamp&&x<1550&&!echo)b+='　·　Q 呼喚鯨魚';
+ if(act==='sea'&&guide.startsWith('E ')&&x>1000&&x<1250&&!leg)b+='　·　F 開暗道';$('boost').textContent=act==='fp'?'回正':act==='helm'?'換航線':'潮燈';$('touch').toggleAttribute('data-fp',act==='fp');$('touch').toggleAttribute?.('data-sea',act==='sea');$('touch').toggleAttribute?.('data-dive',act==='sea'&&!leg);$('hud').textContent=a;$('hint').toggleAttribute('data-ready',/^(E |F |按 E)/.test(b));const line=t<noteUntil?message:b;if($('hint').textContent!==line)$('hint').textContent=line}
+function resume(){$('header').hidden=$('hud').hidden=false;$('sound').hidden=false;$('music').hidden=false;$('pause').hidden=false;$('mode').hidden=true;keys.clear();active=true;$('cover').hidden=true;$('hint').hidden=false;$('touch').hidden=false}
+function panel(title,story,btn,fn){$('header').hidden=true;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';$('fork').hidden=$('sound').hidden=$('path').hidden=true;$('pilot').hidden=true;$('music').hidden=true;$('pause').hidden=true;$('mode').hidden=btn!=='再玩一次';active=false;keys.clear();$('touch').hidden=true;$('hint').hidden=true;$('cover').hidden=false;$('title').textContent=title;$('story').textContent=story;$('start').textContent=btn;menu=fn}
+function preferredReset(){bellStage=3;limit=36;forkSince=bellStart=-99;lane='';slingshot=wrong=0;scanAt=-99;paused=false}
+function reset(){
+ auto=true;$('pilot').textContent='順流輔助 ✓';resetFlight();preferredReset();breaker=0;surfed=false;rideAt=-99;trail=[];sweep=echo=clearPass=false;currentBonus=steps=surge=seaTime=0;callAt=-99;rings=[];$('medals').innerHTML='';$('cover').toggleAttribute('data-home',false);whalePath=secret=false;boostTime=manualUntil=rest=0;routeKey=guide='';leg=cool=burst=flash=inv=0;act='port';letter=false;earned=false;tookCore=rescued=stuck=freed=batteryTaken=wreckOpen=false;which=entryRoute='';ox=100;returnSave=surveySave=null;portZ=heading=run=retries=hit=diveFailures=noteUntil=0;portLights.clear();found.clear();lamp=0;shortcut=false;firstPerson(0);tone(220)}
+function armReturn(bells){resetSeaAssist();flight.vx=flight.vy=0;flight.goalKey='';flight.drag=null;flight.axisX=flight.axisY=0;
+ breaker=0;rideAt=-99;surfed=!!returnSave;boostTime=0;steps=0;routeKey='';leg=1;cool=burst=0;inv=.65;
+ returnWave=-1;bellStart=t;bellStage=bells?1:3;limit=bells?55:75;timeout=limit;rest=t+(bells?1.25:.6);
+ if(bells){returnSave=null;tone(262,.52)}
+ say(bells?'逆潮來了，準備撤離。':'安全點 · 75 秒。回到茶屋後門。',1.3)
+}
+function interact(){
+ if(!active||leg&&act==='sea'&&bellStage<3)return;if(act==='fp'){fp.interact();return}
+ if(act==='room'){if(!burst)return;found.add(1);secret=true;act='sea';surveySave=[x,y];burst=cool=0;rest=t+1.4;say('茶屋刻印：回程從後門離開。',1.4);tone(550);return}
+ if(act==='port'){
+  const i=portStops.findIndex((p,i)=>!portLights.has(i)&&Math.abs(p.z-portZ)<2);
+  if(i>=0){portLights.add(i);if(i===0){letter=true;say('信上寫：「第三聲鐘前，不要點亮燈塔。」署名是你。',4)}else say(portStops[i].name+'的港燈已亮。'+(portLights.size===3?'再按 E，啟動堤岸絞盤。':''),2.5);tone(330+i*95);return}
+  if(portLights.size===3&&portZ>14){dive(true);return}
+  say('先點亮魚市、茶屋和堤岸的三盞港燈。',2);return}
+ if(act==='helm'){if(helm!==2){wrong++;say('光照向了錯的地方。再轉一次，找堤岸入口。');tone(160);return}if(!lightRun.done){say('把光圈照在船上 · 上下鍵或拖動光束');return}act='ending';ending=t;[293.66,369.99,440,587.33,880].forEach((n,i)=>harmony(n,2,.021,i*.23));earned=retries===0&&diveFailures===0;tone(660,1.4);return}
+ if(act!=='sea')return;
+ if(stuck&&near(snagX,snagY,63)){stuck=false;freed=true;say('安全繩解開了。船員跟上，繼續往左。',3);tone(465);return}
+ if(leg&&near(tea,153,62)){if(stuck){say('不能把船員留在沉船。先回貨艙救他。');return}firstPerson(4);return}
+ if(leg)return;
+ if(!lamp&&near(410,252,63)){lamp=1;forkSince=Math.max(t,entered+1.9);lane='';rest=t+.75;surveySave=[410,252];tone(392);say('跟鯨尾流補氧，或向下衝刺穿過潮眼！');return}
+ const i=marks.findIndex((a,i)=>!found.has(i)&&near(a.x,a.y,56));
+ if(i===1){flight.hold=0;act='room';burst=cool=noteUntil=0;keys.clear();tone(295);return}
+ if(i>=0){found.add(i);rest=t+1.25;surveySave=[x,y];tone(350+i*95,.5);say(['魚市刻印：舊魚市已沉沒，不是入口。','茶屋刻印：回程可從茶屋後門上浮。','堤岸刻印：返航船隻從 C 航線進港。'][i],4);return}
+ if(!tookCore&&near(core,260,58)&&found.size===3){tookCore=true;surveySave=[core,260];if(immersive){firstPerson(1);return}say('拿到燈芯！沉船有人求救，先打開觀景艙的門。',4);tone(523);return}
+ if(tookCore&&!wreckOpen){
+  if(!batteryTaken&&near(battery.x,battery.y,60)){batteryTaken=true;surveySave=[x,y];ox=Math.min(100,ox+35);say('找到備用電池，氧氣 +35%。到右上方的配電盤裝上。',4);tone(460);return}
+  if(near(power.x,power.y,54)){if(!batteryTaken){say('配電盤沒有電。去找備用電池，或改走下方旁通閥。');return}wreckOpen=true;entryRoute='配電盤';ox=100;say('觀景艙已通電，氧氣補滿。快去救人！',3);tone(523);return}
+  if(near(bypass.x,bypass.y,52)){wreckOpen=true;entryRoute='旁通閥';ox=Math.max(30,ox-12);flash=1;say('旁通閥打開了，氧氣受損。往右上去找船員。',3);tone(240);return}
+ }
+ if(tookCore&&wreckOpen&&near(crewX,crewY,62)){rescued=true;escortX=x;escortY=y;ox=Math.max(ox,82);armReturn(true);return}
+}
+function alt(){if(!active||leg&&act==='sea'&&bellStage<3)return;if(act==='room'){burst=burst?0:4;tone(420);return}if(act==='fp'){fp.center();return}if(act==='helm'&&active){helm=(helm+1)%3;noteUntil=0;tone(390)}else boost()}
+const fpDown=c.onpointerdown,fpMove=c.onpointermove,fpUp=c.onpointerup;
+c.onpointerdown=e=>{
+ if(!active||!(act==='sea'||act==='helm')){fpDown?.(e);return}
+ if(flight.drag)return;capturePointer(c,e);flight.drag={id:e.pointerId,a:e.clientX,b:e.clientY};
+ if(act==='helm'){lightRun.aim=clamp(e.clientY/c.clientHeight,.18,.83);lightRun.engaged=true}
+};
+c.onpointermove=e=>{
+ if(!flight.drag||flight.drag.id!==e.pointerId){fpMove?.(e);return}
+ if(act==='helm'){lightRun.aim=clamp(e.clientY/c.clientHeight,.18,.83);lightRun.engaged=true;return}
+ flight.axisX=clamp((e.clientX-flight.drag.a)/40,-1,1);flight.axisY=clamp((e.clientY-flight.drag.b)/38,-1,1)
+};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{fpUp?.(e);if(flight.drag?.id===e.pointerId){flight.drag=null;flight.axisX=flight.axisY=0}};
+$('start').onclick=()=>{(menu||reset)()};
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!active&&!e.repeat&&(k==='enter'||k===' ')&&e.target?.tagName!=='BUTTON'){e.preventDefault();$('start').click();return}if(k==='p'&&!e.repeat){pauseGame();return}if(active&&['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d','e','f','q','g',' ','shift'].includes(k)){e.preventDefault();keys.add(k);if(!e.repeat){if(k==='e')interact();if(k==='f'||k===' ')alt();if(k==='q'){if(act==='fp')fp.pickRoute();else scan()}if(k==='g'&&act==='fp')fp.guideWalk()}}});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+function capturePointer(el,e){try{el.setPointerCapture(e.pointerId)}catch{}}
+for(const b of document.querySelectorAll('[data-k]')){
+ const press=e=>{if(e.cancelable)e.preventDefault();capturePointer(b,e);keys.add(b.dataset.k)};
+ const release=()=>keys.delete(b.dataset.k);
+ b.onpointerdown=press;b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
+ if(!window.PointerEvent){b.addEventListener('touchstart',e=>{e.preventDefault();keys.add(b.dataset.k)},{passive:false});b.addEventListener('touchend',release);b.addEventListener('touchcancel',release)}
+}
+
+$('boost').onclick=alt;$('use').onclick=interact;$('scan').onclick=scan;
+// Touchend fallback runs the same handlers directly; prevent the delayed synthetic click.
+for(const b of document.querySelectorAll('button:not([data-k])')){
+ let lastTouch=-1000,startTouch=null;const handler=b.onclick;if(!handler)continue;
+ b.addEventListener('touchstart',e=>{const q=e.changedTouches[0];startTouch=q?[q.clientX,q.clientY]:null;},{passive:true});
+ b.addEventListener('touchcancel',()=>{startTouch=null});
+ b.addEventListener('touchend',e=>{const q=e.changedTouches[0];if(!startTouch||!q||Math.hypot(q.clientX-startTouch[0],q.clientY-startTouch[1])>24){startTouch=null;return}startTouch=null;if(e.cancelable)e.preventDefault();lastTouch=performance.now();handler.call(b,e);},{passive:false});
+ b.onclick=e=>{if(performance.now()-lastTouch<500)return;handler.call(b,e)};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&act!=='ending')pauseGame()});
+$('runtime-status').hidden=true;requestAnimationFrame(loop);
+</script></html>
