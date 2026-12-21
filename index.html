@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.1</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0e3545 0%,#071b29 38%,#04131e 100%);color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px;box-shadow:0 12px 34px #00000030;backdrop-filter:saturate(120%) blur(8px)}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
 #hud{color:#ffe0ab;align-self:start;font-variant-numeric:tabular-nums}header{top:clamp(12px,3vh,25px);z-index:1}header strong{font-size:clamp(17px,3vw,25px)}article{border:1px solid #a4dbca66;border-radius:20px;background:linear-gradient(145deg,#102e3be8,#081e2ae8);padding:clamp(19px,4vw,36px);box-shadow:0 15px 60px #0008}h1{font-size:clamp(34px,7vw,66px);line-height:1.1;color:#fff2d0}#start{background:#ffe0a6}#hint{width:min(670px,94vw);max-width:none;pointer-events:none;min-height:44px}#note{color:#b8d8cf;font-size:.88rem}#touch{bottom:96px;gap:7px}#touch button{padding:9px;min-height:44px;min-width:36px;background:#183e48;color:#eafff3;border:1px solid #6cb8ae}#touch #boost{background:#7ed1b4;color:#112f39}canvas{touch-action:none}button:focus-visible{outline:2px solid #ffeab6}body{overflow:hidden}.cover{z-index:2}
@@ -160,7 +160,7 @@ header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{f
 <button type="button" data-plan-choice="air"><span class="plan-icon" aria-hidden="true">氧</span><span><strong class="plan-name">救援備氧</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="tide"><span class="plan-icon" aria-hidden="true">潮</span><span><strong class="plan-name">延緩逆潮</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="beam"><span class="plan-icon" aria-hidden="true">光</span><span><strong class="plan-name">穩定引航</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
-<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.1</span><script>
+<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.2</span><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set(),physicalKeys=new Set();
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value};
@@ -797,24 +797,43 @@ function destination(){
  return batteryTaken?[4375,190,'接上配電盤']:[3670,325,'取備用電池'];
 }
 // Route through free water using the same hitboxes as manual movement.
+const routeGridRows=28,routeGridCols=481,routeGridSize=routeGridRows*routeGridCols;
+const routeGridPass=new Uint8Array(routeGridSize),routeGridPrev=new Int32Array(routeGridSize),routeGridQueue=new Int32Array(routeGridSize);
+let routeGridTerrain=null;
+function routeGridPrepare(cells){
+ if(routeGridTerrain===cells)return;
+ routeGridTerrain=cells;
+ for(let i=0;i<routeGridCols;i++)for(let j=13;j<=40;j++){
+  const a=i*10,b=j*10;let clear=true;
+  for(const [u,v,w,h] of cells)if(a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9){clear=false;break}
+  routeGridPass[i*routeGridRows+j-13]=clear?1:0;
+ }
+}
 function plot(a,b){
- const cells=terrain(),pass=(a,b)=>!cells.some(([u,v,w,h])=>a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9);
- const q=[],prev=new Map(),id=(i,j)=>i*1000+j;
- let best=Infinity,start;
- for(let i=Math.floor(x/10)-2;i<=Math.ceil(x/10)+2;i++)for(let j=13;j<=40;j++){
- const d=Math.hypot(x-i*10,y-j*10);if(d<best&&pass(i*10,j*10)){start=id(i,j);best=d}}
- if(!start)return [];
- prev.set(start,null);q.push(start);
- for(let k=0;k<q.length;k++){
- const n=q[k],u=Math.floor(n/1000)*10,v=n%1000*10;
- if(Math.abs(u-a)<8&&Math.abs(v-b)<8){let path=[];for(let m=n;m!=null;m=prev.get(m))path.push([Math.floor(m/1000)*10,m%1000*10]);return path.reverse()}
- for(const delta of [a>u?1000:-1000,-1,1,a>u?-1000:1000]){
- const m=n+delta,i=Math.floor(m/1000)*10,j=m%1000*10;
- if(prev.has(m)||j<130||j>400||i<80||i>4730||!pass(i,j))continue;
- if(!burst&&!expeditionBridgeOpen(v)&&((u<=2416&&i>2416)||(u>=2484&&i<2484)))continue;
- if(leg&&!stuck&&x>4385&&i===4380&&j>220)continue;
- prev.set(m,n);q.push(m)
- }}return []
+ routeGridPrepare(terrain());const prev=routeGridPrev,q=routeGridQueue,R=routeGridRows;
+ let best=Infinity,start=-1;
+ for(let i=Math.max(0,Math.floor(x/10)-2);i<=Math.min(routeGridCols-1,Math.ceil(x/10)+2);i++)for(let j=13;j<=40;j++){
+  const n=i*R+j-13,d=Math.hypot(x-i*10,y-j*10);
+  if(d<best&&routeGridPass[n]){start=n;best=d}
+ }
+ if(start<0)return [];
+ prev.fill(-2);prev[start]=-1;q[0]=start;let end=1;
+ const tunnel=Array.from({length:R},(_,j)=>expeditionBridgeOpen((j+13)*10));
+ for(let k=0;k<end;k++){
+  const n=q[k],col=Math.floor(n/R),row=n%R,u=col*10,v=(row+13)*10;
+  if(Math.abs(u-a)<8&&Math.abs(v-b)<8){const path=[];for(let m=n;m>=0;m=prev[m])path.push([Math.floor(m/R)*10,(m%R+13)*10]);return path.reverse()}
+  const dir=a>u?1:-1;
+  for(let z=0;z<4;z++){
+   const ci=col+(z===0?dir:z===3?-dir:0),rj=row+(z===1?-1:z===2?1:0);
+   if(ci<8||ci>473||rj<0||rj>=R)continue;
+   const m=ci*R+rj,i=ci*10,j=(rj+13)*10;
+   if(prev[m]!==-2||!routeGridPass[m])continue;
+   if(!burst&&!tunnel[row]&&((u<=2416&&i>2416)||(u>=2484&&i<2484)))continue;
+   if(leg&&!stuck&&x>4385&&i===4380&&j>220)continue;
+   prev[m]=n;q[end++]=m;
+  }
+ }
+ return [];
 }
 // A short, optional current-surfing lane. The same gate clock drives the sign and the hit.
 function forkReady(){return !leg&&lamp&&!found.has(0)&&forkSince>=0&&x<840&&auto&&t>=manualUntil&&whalePath}
@@ -2412,7 +2431,43 @@ function stepCore(dt,W){
  setText($('boost'),act==='helm'?'換航線':burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F');
 }
 let pausedFrame=false,frameClockReset=false,idleFrameKey="";
-function loop(ms){const dt=frameClockReset?0:clamp((ms-last)/1000,0,.04);last=ms;frameClockReset=false;if(document.hidden){frameClockReset=true;requestAnimationFrame(loop);return}let W=c.clientWidth,H=c.clientHeight;if(W<=0||H<=0){frameClockReset=true;requestAnimationFrame(loop);return}const d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H))),resize=c.width!==Math.round(W*d)||c.height!==Math.round(H*d);if(resize){c.width=Math.round(W*d);c.height=Math.round(H*d)}const idleKey=!active?($('journal-dialog').open?'journal':act!=='port'?'result:'+act:''):'';if(!resize&&((paused&&!active&&pausedFrame)||(idleKey&&idleKey===idleFrameKey))){requestAnimationFrame(loop);return}idleFrameKey=idleKey;pausedFrame=paused&&!active;if(active||act==='port'&&!$('journal-dialog').open)t+=dt;g.setTransform(d,0,0,d,0,0);step(dt,W);livingStep(dt,W,H);audioState();scoreMusic();livingAudio();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();drawStageCard(W,H);fade(W,H);requestAnimationFrame(loop)}
+const renderQuality={level:0,slow:0,fast:0,lastW:0,lastH:0};
+const renderScales=[1,.85,.70,.56];
+function adaptRender(raw,W,H){
+ if(W!==renderQuality.lastW||H!==renderQuality.lastH){
+  renderQuality.lastW=W;renderQuality.lastH=H;renderQuality.slow=renderQuality.fast=0;return;
+ }
+ if(!active||raw<=0||raw>.25)return;
+ if(raw>.033){renderQuality.slow++;renderQuality.fast=0;}
+ else if(raw<.022){renderQuality.fast++;renderQuality.slow=Math.max(0,renderQuality.slow-1);}
+ else{renderQuality.slow=Math.max(0,renderQuality.slow-1);renderQuality.fast=0;}
+ if(renderQuality.slow>=40&&renderQuality.level<renderScales.length-1){renderQuality.level++;renderQuality.slow=renderQuality.fast=0;}
+ if(renderQuality.fast>=360&&renderQuality.level>0){renderQuality.level--;renderQuality.slow=renderQuality.fast=0;}
+}
+function loop(ms){
+ const raw=frameClockReset?0:Math.max(0,(ms-last)/1000);last=ms;frameClockReset=false;
+ if(document.hidden){frameClockReset=true;requestAnimationFrame(loop);return}
+ const W=c.clientWidth,H=c.clientHeight;if(W<=0||H<=0){frameClockReset=true;requestAnimationFrame(loop);return}
+ adaptRender(raw,W,H);
+ const d=Math.min(devicePixelRatio||1,1.7,Math.sqrt(2450000/Math.max(1,W*H)))*renderScales[renderQuality.level];
+ const dw=Math.max(1,Math.round(W*d)),dh=Math.max(1,Math.round(H*d)),resize=c.width!==dw||c.height!==dh;
+ if(resize){c.width=dw;c.height=dh}
+ const idleKey=!active?($('journal-dialog').open?'journal':act!=='port'?'result:'+act:''):'';
+ if(!resize&&((paused&&!active&&pausedFrame)||(idleKey&&idleKey===idleFrameKey))){requestAnimationFrame(loop);return}
+ idleFrameKey=idleKey;pausedFrame=paused&&!active;
+ // Typical 10–60 FPS uses elapsed time in bounded physics slices; a suspended/stalled tab never jumps time.
+ const dt=raw>.25?.04:Math.min(raw,.10);
+ let remain=dt;
+ do{
+  const part=Math.min(.025,remain);
+  if(active||act==='port'&&!$('journal-dialog').open)t+=part;
+  step(part,W);remain-=part;
+ }while(remain>1e-6&&active);
+ g.setTransform(d,0,0,d,0,0);
+ livingStep(dt,W,H);audioState();scoreMusic();livingAudio();
+ g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();
+ drawStageCard(W,H);fade(W,H);requestAnimationFrame(loop)
+}
 function showHud(a,b){
  setHidden($('use'),act==='helm'||(act==='room'&&!burst)||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive));
  const critical=directorFocus(),live=t<noteUntil&&director.noticeScope===directorScope(),help=live&&director.noticeRank===5;
@@ -2443,15 +2498,15 @@ function showHud(a,b){
  setAttr($('hint'),'data-attention',attention);$('hud').toggleAttribute('data-urgent',attention==='urgent');
  setText($('boost'),act==='fp'?'回正':act==='helm'?'換航線':act==='sea'?(burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F'):'潮燈');
  $('touch').toggleAttribute('data-fp',act==='fp');$('touch').toggleAttribute('data-sea',act==='sea');$('touch').toggleAttribute('data-dive',act==='sea'&&!leg);
- if(coach.device==='touch')line=line.replace(/E 互動/g,'點互動').replace(/按 E/g,'點互動').replace(/F 潮燈/g,'點潮燈').replace(/按 F 切到/g,'點換航線切到').replace(/按 F/g,'點潮燈').replace(/F 換航線/g,'點換航線').replace(/← → ＋ E，或直接點窗/g,'直接點選亮窗').replace(/再點互動 或直接點窗/g,'直接點窗').replace(/按住 Shift/g,'按住衝刺').replace(/F 回收/g,'點潮燈回收').replace(/再按 F/g,'再點潮燈').replace(/聲納 Q/g,'聲納').replace(/潮燈 F/g,'潮燈').replace(/按 Shift/g,'點衝刺');
+ if(coach.device==='touch')line=line.replace(/E 互動/g,'點互動').replace(/按 E/g,'點互動').replace(/F 潮燈/g,'點潮燈').replace(/按 F 切到/g,'點換航線切到').replace(/按 F/g,'點潮燈').replace(/F 換航線/g,'點換航線').replace(/← → ＋ E，或直接點窗/g,'依序點窗').replace(/再點互動 或直接點窗/g,'直接點窗').replace(/按住 Shift/g,'按住衝刺').replace(/F 回收/g,'點潮燈回收').replace(/再按 F/g,'再點潮燈').replace(/聲納 Q/g,'聲納').replace(/潮燈 F/g,'潮燈').replace(/按 Shift/g,'點衝刺');
  if($('hint').textContent!==line)$('hint').textContent=line;
 }
 function resume(){hideVoyageChoice();if($('journal-dialog').open)$('journal-dialog').close();$('journal-open').hidden=$('card-open').hidden=true;$('journal-summary').textContent='';pausedFrame=false;idleFrameKey="";clearControls();$('header').hidden=$('hud').hidden=false;$('sound').hidden=false;$('music').hidden=false;$('pause').hidden=false;$('mode').hidden=true;keys.clear();active=true;$('cover').hidden=true;$('replay-menu').hidden=true;$('homeback').hidden=true;$('hint').hidden=false;$('touch').hidden=false}
 function panel(title,story,btn,fn){hideVoyageChoice();idleFrameKey="";pausedFrame=false;$('journal-open').hidden=$('card-open').hidden=true;$('journal-summary').textContent='';hideCoach();coach.tip='';coach.until=0;$('replay-menu').hidden=true;$('replay-results').textContent='';$('homeback').hidden=btn==='開始領航';$('log').hidden=!!challengeChapter;clearControls();$('header').hidden=true;$('chapter').textContent='潮汐燈港　 /　THE TIDEKEEPER';$('fork').hidden=$('sound').hidden=$('path').hidden=$('rescue').hidden=true;$('pilot').hidden=true;$('music').hidden=true;$('pause').hidden=true;$('mode').hidden=true;active=false;keys.clear();$('touch').hidden=true;$('hint').hidden=true;$('cover').hidden=false;$('title').textContent=title;$('story').textContent=story;$('start').textContent=btn;menu=fn}
 function preferredReset(){bellStage=3;limit=36;forkSince=bellStart=-99;lane='';slingshot=wrong=0;scanAt=-99;paused=false}
-function reset(keepChapter=false){rescuePressed=rescueTowerUntil=-99;rescueScene='';resetCoach();scoreScene='';nextBeat=0;beat=0;
+function reset(keepChapter=false){demoTaps=[];rescuePressed=rescueTowerUntil=-99;rescueScene='';resetCoach();scoreScene='';nextBeat=0;beat=0;
  if(keepChapter!==true)challengeChapter='';resetVoyage();replayResult=false;stats={loss:0,collisions:0,fpHits:0};$('replay-results').textContent='';$('replay-menu').hidden=true;$('homeback').hidden=true;auto=true;$('pilot').textContent='順流輔助 ✓';resetFlight();preferredReset();breaker=0;surfed=false;rideAt=-99;trail=[];sweep=echo=clearPass=false;currentBonus=steps=surge=seaTime=0;callAt=-99;rings=[];$('medals').innerHTML='';$('cover').toggleAttribute('data-home',false);whalePath=secret=false;boostTime=manualUntil=rest=0;routeKey=guide='';leg=cool=burst=flash=inv=0;act='port';letter=false;earned=false;tookCore=rescued=stuck=freed=batteryTaken=wreckOpen=false;which=entryRoute='';ox=100;returnSave=surveySave=null;portZ=heading=run=retries=hit=diveFailures=noteUntil=0;portLights.clear();found.clear();lamp=0;shortcut=false;firstPerson(0);tone(220)}
-function armReturn(bells,alreadyRang=false,aid=0){balance.seaUntil=-99;director.quietUntil=director.waveAfter=director.pulseAfter=-99;director.noticeScope='';expeditionClearAttempt();phaseClear();clearCrisis();resetSeaAssist();clearSkillAttempt();flight.vx=flight.vy=0;flight.goalKey='';flight.drag=null;flight.axisX=flight.axisY=0;
+function armReturn(bells,alreadyRang=false,aid=0){if(voyagePlan.pending)chooseVoyagePlan('air');balance.seaUntil=-99;director.quietUntil=director.waveAfter=director.pulseAfter=-99;director.noticeScope='';expeditionClearAttempt();phaseClear();clearCrisis();resetSeaAssist();clearSkillAttempt();flight.vx=flight.vy=0;flight.goalKey='';flight.drag=null;flight.axisX=flight.axisY=0;
  breaker=0;rideAt=-99;surfed=!!returnSave;boostTime=0;steps=0;routeKey='';leg=1;cool=burst=0;inv=.65;
  returnWave=-1;bellStart=t;bellStage=bells&&!alreadyRang?1:3;const extra=bells?reserveTide():0;limit=(bells?55:rules().retryBase)*rules().seconds+extra+(bells?0:aid);timeout=limit;rest=t+(bells&&!alreadyRang?1.25:.6);shipDrama.returnAt=-99;shipDrama.returnHit=false;shipDrama.returnDone=false;if(!bells||alreadyRang)shipBell(3,false);else shipBell(1);
  if(bells){returnSave=null;if(!alreadyRang)tone(262,.52)}
@@ -2537,8 +2592,15 @@ for(const b of document.querySelectorAll('[data-k]')){
  b.onpointerdown=press;b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;
  if(!window.PointerEvent){b.addEventListener('touchstart',e=>{e.preventDefault();if(active){if(act==='fp')fp.cancelRescue('已恢復手動操作。');for(const q of e.changedTouches)heldPointers.set(q.identifier,b);keys.add(b.dataset.k)}},{passive:false});const end=e=>{for(const q of e.changedTouches)releaseHeld(q.identifier)};b.addEventListener('touchend',end);b.addEventListener('touchcancel',end)}
 }
+if(!window.PointerEvent){
+ for(const [event,handler] of [['touchstart','onpointerdown'],['touchmove','onpointermove'],['touchend','onpointerup'],['touchcancel','onpointercancel']]){
+  c.addEventListener(event,e=>{if(e.cancelable)e.preventDefault();for(const q of e.changedTouches)c[handler]?.({pointerId:q.identifier,clientX:q.clientX,clientY:q.clientY,pointerType:'touch',target:c});},{passive:false});
+ }
+}
 const releaseAny=e=>{releaseHeld(e.pointerId);if(e.target!==c)c.onpointerup?.(e)};addEventListener('pointerup',releaseAny,true);addEventListener('pointercancel',releaseAny,true);
-addEventListener('pagehide',clearControls);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearControls()});
+addEventListener('pagehide',()=>{clearControls();frameClockReset=true;if(active&&act!=='ending')pauseGame();audioState()});
+addEventListener('pageshow',()=>{frameClockReset=true;pausedFrame=false;idleFrameKey='';clearControls()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearControls()});
 
 
 for(const [id,cfg] of Object.entries(chapters)){const b=document.createElement('button');b.dataset.chapter=id;b.textContent=cfg.name;const small=document.createElement('span');b.appendChild(small);b.onclick=()=>startChapter(id);$('chapter-buttons').appendChild(b)}
