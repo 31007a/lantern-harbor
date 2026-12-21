@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.2.1</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.1.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0e3545 0%,#071b29 38%,#04131e 100%);color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px;box-shadow:0 12px 34px #00000030;backdrop-filter:saturate(120%) blur(8px)}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
 #hud{color:#ffe0ab;align-self:start;font-variant-numeric:tabular-nums}header{top:clamp(12px,3vh,25px);z-index:1}header strong{font-size:clamp(17px,3vw,25px)}article{border:1px solid #a4dbca66;border-radius:20px;background:linear-gradient(145deg,#102e3be8,#081e2ae8);padding:clamp(19px,4vw,36px);box-shadow:0 15px 60px #0008}h1{font-size:clamp(34px,7vw,66px);line-height:1.1;color:#fff2d0}#start{background:#ffe0a6}#hint{width:min(670px,94vw);max-width:none;pointer-events:none;min-height:44px}#note{color:#b8d8cf;font-size:.88rem}#touch{bottom:96px;gap:7px}#touch button{padding:9px;min-height:44px;min-width:36px;background:#183e48;color:#eafff3;border:1px solid #6cb8ae}#touch #boost{background:#7ed1b4;color:#112f39}canvas{touch-action:none}button:focus-visible{outline:2px solid #ffeab6}body{overflow:hidden}.cover{z-index:2}
@@ -160,7 +160,7 @@ header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{f
 <button type="button" data-plan-choice="air"><span class="plan-icon" aria-hidden="true">氧</span><span><strong class="plan-name">救援備氧</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="tide"><span class="plan-icon" aria-hidden="true">潮</span><span><strong class="plan-name">延緩逆潮</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="beam"><span class="plan-icon" aria-hidden="true">光</span><span><strong class="plan-name">穩定引航</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
-<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.2.1</span><script>
+<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.1.1</span><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set(),physicalKeys=new Set();
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value};
@@ -797,43 +797,24 @@ function destination(){
  return batteryTaken?[4375,190,'接上配電盤']:[3670,325,'取備用電池'];
 }
 // Route through free water using the same hitboxes as manual movement.
-const routeGridRows=28,routeGridCols=481,routeGridSize=routeGridRows*routeGridCols;
-const routeGridPass=new Uint8Array(routeGridSize),routeGridPrev=new Int32Array(routeGridSize),routeGridQueue=new Int32Array(routeGridSize);
-let routeGridTerrain=null;
-function routeGridPrepare(cells){
- if(routeGridTerrain===cells)return;
- routeGridTerrain=cells;
- for(let i=0;i<routeGridCols;i++)for(let j=13;j<=40;j++){
-  const a=i*10,b=j*10;let clear=true;
-  for(const [u,v,w,h] of cells)if(a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9){clear=false;break}
-  routeGridPass[i*routeGridRows+j-13]=clear?1:0;
- }
-}
 function plot(a,b){
- routeGridPrepare(terrain());const prev=routeGridPrev,q=routeGridQueue,R=routeGridRows;
- let best=Infinity,start=-1;
- for(let i=Math.max(0,Math.floor(x/10)-2);i<=Math.min(routeGridCols-1,Math.ceil(x/10)+2);i++)for(let j=13;j<=40;j++){
-  const n=i*R+j-13,d=Math.hypot(x-i*10,y-j*10);
-  if(d<best&&routeGridPass[n]){start=n;best=d}
- }
- if(start<0)return [];
- prev.fill(-2);prev[start]=-1;q[0]=start;let end=1;
- const tunnel=Array.from({length:R},(_,j)=>expeditionBridgeOpen((j+13)*10));
- for(let k=0;k<end;k++){
-  const n=q[k],col=Math.floor(n/R),row=n%R,u=col*10,v=(row+13)*10;
-  if(Math.abs(u-a)<8&&Math.abs(v-b)<8){const path=[];for(let m=n;m>=0;m=prev[m])path.push([Math.floor(m/R)*10,(m%R+13)*10]);return path.reverse()}
-  const dir=a>u?1:-1;
-  for(let z=0;z<4;z++){
-   const ci=col+(z===0?dir:z===3?-dir:0),rj=row+(z===1?-1:z===2?1:0);
-   if(ci<8||ci>473||rj<0||rj>=R)continue;
-   const m=ci*R+rj,i=ci*10,j=(rj+13)*10;
-   if(prev[m]!==-2||!routeGridPass[m])continue;
-   if(!burst&&!tunnel[row]&&((u<=2416&&i>2416)||(u>=2484&&i<2484)))continue;
-   if(leg&&!stuck&&x>4385&&i===4380&&j>220)continue;
-   prev[m]=n;q[end++]=m;
-  }
- }
- return [];
+ const cells=terrain(),pass=(a,b)=>!cells.some(([u,v,w,h])=>a>u-9&&a<u+w+9&&b>v-9&&b<v+h+9);
+ const q=[],prev=new Map(),id=(i,j)=>i*1000+j;
+ let best=Infinity,start;
+ for(let i=Math.floor(x/10)-2;i<=Math.ceil(x/10)+2;i++)for(let j=13;j<=40;j++){
+ const d=Math.hypot(x-i*10,y-j*10);if(d<best&&pass(i*10,j*10)){start=id(i,j);best=d}}
+ if(!start)return [];
+ prev.set(start,null);q.push(start);
+ for(let k=0;k<q.length;k++){
+ const n=q[k],u=Math.floor(n/1000)*10,v=n%1000*10;
+ if(Math.abs(u-a)<8&&Math.abs(v-b)<8){let path=[];for(let m=n;m!=null;m=prev.get(m))path.push([Math.floor(m/1000)*10,m%1000*10]);return path.reverse()}
+ for(const delta of [a>u?1000:-1000,-1,1,a>u?-1000:1000]){
+ const m=n+delta,i=Math.floor(m/1000)*10,j=m%1000*10;
+ if(prev.has(m)||j<130||j>400||i<80||i>4730||!pass(i,j))continue;
+ if(!burst&&!expeditionBridgeOpen(v)&&((u<=2416&&i>2416)||(u>=2484&&i<2484)))continue;
+ if(leg&&!stuck&&x>4385&&i===4380&&j>220)continue;
+ prev.set(m,n);q.push(m)
+ }}return []
 }
 // A short, optional current-surfing lane. The same gate clock drives the sign and the hit.
 function forkReady(){return !leg&&lamp&&!found.has(0)&&forkSince>=0&&x<840&&auto&&t>=manualUntil&&whalePath}
