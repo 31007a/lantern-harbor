@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.2</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>潮汐燈港：第三聲鐘 · 正式版 1.2.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0e3545 0%,#071b29 38%,#04131e 100%);color:#eef9eb;font:15px system-ui}canvas{width:100vw;height:100dvh;display:block}header{position:fixed;top:18px;left:5%;right:5%;display:flex;justify-content:space-between;gap:8px;pointer-events:none}small{letter-spacing:.2em;color:#a9ded1}#hud,#hint{background:#071b2de8;padding:10px 14px;border:1px solid #99d4c44c;border-radius:12px;box-shadow:0 12px 34px #00000030;backdrop-filter:saturate(120%) blur(8px)}#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center}.cover{position:fixed;inset:0;display:grid;align-items:end;justify-items:start;padding:5vw;background:linear-gradient(0deg,#04131ee8,transparent 80%)}[hidden]{display:none!important}article{max-width:490px}h1{font:700 clamp(42px,9vw,94px) Georgia,serif;margin:6px 0}p{line-height:1.7}button{padding:12px 18px;background:#bae8d5;color:#102932;border:0;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer;touch-action:none}#touch{position:fixed;bottom:76px;left:5%;right:5%;display:none;justify-content:space-between}#touch div{display:flex;gap:4px}@media(pointer:coarse){#touch{display:flex}.cover{padding:6vw 6vw 12vh}button{padding:13px}}
 #hud{color:#ffe0ab;align-self:start;font-variant-numeric:tabular-nums}header{top:clamp(12px,3vh,25px);z-index:1}header strong{font-size:clamp(17px,3vw,25px)}article{border:1px solid #a4dbca66;border-radius:20px;background:linear-gradient(145deg,#102e3be8,#081e2ae8);padding:clamp(19px,4vw,36px);box-shadow:0 15px 60px #0008}h1{font-size:clamp(34px,7vw,66px);line-height:1.1;color:#fff2d0}#start{background:#ffe0a6}#hint{width:min(670px,94vw);max-width:none;pointer-events:none;min-height:44px}#note{color:#b8d8cf;font-size:.88rem}#touch{bottom:96px;gap:7px}#touch button{padding:9px;min-height:44px;min-width:36px;background:#183e48;color:#eafff3;border:1px solid #6cb8ae}#touch #boost{background:#7ed1b4;color:#112f39}canvas{touch-action:none}button:focus-visible{outline:2px solid #ffeab6}body{overflow:hidden}.cover{z-index:2}
@@ -160,7 +160,7 @@ header{left:10px;right:10px;top:10px}header strong{font-size:15px}header small{f
 <button type="button" data-plan-choice="air"><span class="plan-icon" aria-hidden="true">氧</span><span><strong class="plan-name">救援備氧</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="tide"><span class="plan-icon" aria-hidden="true">潮</span><span><strong class="plan-name">延緩逆潮</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
 <button type="button" data-plan-choice="beam"><span class="plan-icon" aria-hidden="true">光</span><span><strong class="plan-name">穩定引航</strong><span class="plan-effect"></span><span class="plan-proof"></span></span></button>
-<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.2</span><script>
+<button id="plan-skip" type="button">略過</button></section><dialog id="journal-dialog" aria-labelledby="journal-title"><div class="j-head"><div><small>THE TIDEKEEPER / ARCHIVE</small><h2 id="journal-title">潮汐航海日誌</h2></div><button id="journal-close" autofocus>關閉</button></div><div id="journal-body"><section id="journal-collection"><p id="journal-count"></p><div class="j-progress" aria-hidden="true"><span id="journal-progress"></span></div><p id="journal-storage" role="status"></p><div id="journal-grid"></div><h3>最近完整航程</h3><p id="journal-last"></p><button id="journal-view-card" hidden>查看最近通關紀念卡</button><h3>近期航程紀錄（最多 5 次）</h3><div id="journal-history"></div></section><section id="journal-card" hidden><p id="journal-card-caption"></p><img id="journal-card-img" alt="潮汐燈港通關紀念卡"><a id="journal-download" download="Tidekeeper-voyage.png">儲存 PNG</a> <button id="journal-card-back">返回日誌</button><p id="journal-save-note">若手機未直接儲存，可長按圖片並選擇儲存影像。卡片不包含個人資料。</p></section></div></dialog><div id="actions"><button id="fork" hidden>選路 Q</button><button id="path" hidden>路線提示 G</button><button id="rescue" aria-pressed="false" aria-hidden="true" hidden></button><button id="pilot" style="position:fixed;right:12px;top:164px;padding:7px;background:#b1e9d5;font-size:13px" hidden>順流輔助 ✓</button><button id="music" style="position:fixed;right:12px;top:120px;padding:6px 11px;background:#092432c9;color:#d5fff1;font-size:13px" hidden>♫ 配樂</button><button id="pause" hidden>Ⅱ 暫停</button><button id="sound" hidden>♪ 音效</button></div><span id="build-id">FINAL · 1.2.1</span><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),keys=new Set(),physicalKeys=new Set();
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value};
@@ -2431,43 +2431,7 @@ function stepCore(dt,W){
  setText($('boost'),act==='helm'?'換航線':burst>0?'潮燈 '+Math.ceil(burst):'潮燈 F');
 }
 let pausedFrame=false,frameClockReset=false,idleFrameKey="";
-const renderQuality={level:0,slow:0,fast:0,lastW:0,lastH:0};
-const renderScales=[1,.85,.70,.56];
-function adaptRender(raw,W,H){
- if(W!==renderQuality.lastW||H!==renderQuality.lastH){
-  renderQuality.lastW=W;renderQuality.lastH=H;renderQuality.slow=renderQuality.fast=0;return;
- }
- if(!active||raw<=0||raw>.25)return;
- if(raw>.033){renderQuality.slow++;renderQuality.fast=0;}
- else if(raw<.022){renderQuality.fast++;renderQuality.slow=Math.max(0,renderQuality.slow-1);}
- else{renderQuality.slow=Math.max(0,renderQuality.slow-1);renderQuality.fast=0;}
- if(renderQuality.slow>=40&&renderQuality.level<renderScales.length-1){renderQuality.level++;renderQuality.slow=renderQuality.fast=0;}
- if(renderQuality.fast>=360&&renderQuality.level>0){renderQuality.level--;renderQuality.slow=renderQuality.fast=0;}
-}
-function loop(ms){
- const raw=frameClockReset?0:Math.max(0,(ms-last)/1000);last=ms;frameClockReset=false;
- if(document.hidden){frameClockReset=true;requestAnimationFrame(loop);return}
- const W=c.clientWidth,H=c.clientHeight;if(W<=0||H<=0){frameClockReset=true;requestAnimationFrame(loop);return}
- adaptRender(raw,W,H);
- const d=Math.min(devicePixelRatio||1,1.7,Math.sqrt(2450000/Math.max(1,W*H)))*renderScales[renderQuality.level];
- const dw=Math.max(1,Math.round(W*d)),dh=Math.max(1,Math.round(H*d)),resize=c.width!==dw||c.height!==dh;
- if(resize){c.width=dw;c.height=dh}
- const idleKey=!active?($('journal-dialog').open?'journal':act!=='port'?'result:'+act:''):'';
- if(!resize&&((paused&&!active&&pausedFrame)||(idleKey&&idleKey===idleFrameKey))){requestAnimationFrame(loop);return}
- idleFrameKey=idleKey;pausedFrame=paused&&!active;
- // Typical 10–60 FPS uses elapsed time in bounded physics slices; a suspended/stalled tab never jumps time.
- const dt=raw>.25?.04:Math.min(raw,.10);
- let remain=dt;
- do{
-  const part=Math.min(.025,remain);
-  if(active||act==='port'&&!$('journal-dialog').open)t+=part;
-  step(part,W);remain-=part;
- }while(remain>1e-6&&active);
- g.setTransform(d,0,0,d,0,0);
- livingStep(dt,W,H);audioState();scoreMusic();livingAudio();
- g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();
- drawStageCard(W,H);fade(W,H);requestAnimationFrame(loop)
-}
+function loop(ms){const dt=frameClockReset?0:clamp((ms-last)/1000,0,.04);last=ms;frameClockReset=false;if(document.hidden){frameClockReset=true;requestAnimationFrame(loop);return}let W=c.clientWidth,H=c.clientHeight;if(W<=0||H<=0){frameClockReset=true;requestAnimationFrame(loop);return}const d=Math.min(devicePixelRatio,1.7,Math.sqrt(2450000/Math.max(1,W*H))),resize=c.width!==Math.round(W*d)||c.height!==Math.round(H*d);if(resize){c.width=Math.round(W*d);c.height=Math.round(H*d)}const idleKey=!active?($('journal-dialog').open?'journal':act!=='port'?'result:'+act:''):'';if(!resize&&((paused&&!active&&pausedFrame)||(idleKey&&idleKey===idleFrameKey))){requestAnimationFrame(loop);return}idleFrameKey=idleKey;pausedFrame=paused&&!active;if(active||act==='port'&&!$('journal-dialog').open)t+=dt;g.setTransform(d,0,0,d,0,0);step(dt,W);livingStep(dt,W,H);audioState();scoreMusic();livingAudio();g.save();if(act==='sea'&&t<discovery.impactUntil){g.translate(Math.sin(t*92)*2,Math.cos(t*84)*1.5)}draw(W,H);g.restore();drawStageCard(W,H);fade(W,H);requestAnimationFrame(loop)}
 function showHud(a,b){
  setHidden($('use'),act==='helm'||(act==='room'&&!burst)||act==='sea'&&!(stuck||tookCore&&!leg&&!immersive));
  const critical=directorFocus(),live=t<noteUntil&&director.noticeScope===directorScope(),help=live&&director.noticeRank===5;
